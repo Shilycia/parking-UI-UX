@@ -1,17 +1,200 @@
 {
   "stats": {
-    "kedatangan": { "value": "2.500", "footer": "+30% dari minggu lalu" },
-    "pjpLama": { "value": "2.000", "footer": "+20% dari minggu lalu" },
-    "pjpBaru": { "value": "500", "footer": "-5% dari minggu lalu" },
-    "keluar": { "value": "1.500", "footer": "-15% dari minggu lalu" }
+    "kedatangan": {
+      "value": "2.500",
+      "footer": "+30% dari minggu lalu"
+    },
+    "pjpLama": {
+      "value": "2.000",
+      "footer": "+20% dari minggu lalu"
+    },
+    "pjpBaru": {
+      "value": "500",
+      "footer": "-5% dari minggu lalu"
+    },
+    "keluar": {
+      "value": "1.500",
+      "footer": "-15% dari minggu lalu"
+    }
+  },
+  "locationStats": {
+    "Lokir Kemang": {
+      "kedatangan": {
+        "value": "680",
+        "footer": "+15% dari minggu lalu"
+      },
+      "pjpLama": {
+        "value": "540",
+        "footer": "+22% dari minggu lalu"
+      },
+      "pjpBaru": {
+        "value": "140",
+        "footer": "-2% dari minggu lalu"
+      },
+      "keluar": {
+        "value": "430",
+        "footer": "-8% dari minggu lalu"
+      }
+    },
+    "Lokir Senopati": {
+      "kedatangan": {
+        "value": "520",
+        "footer": "+18% dari minggu lalu"
+      },
+      "pjpLama": {
+        "value": "410",
+        "footer": "+14% dari minggu lalu"
+      },
+      "pjpBaru": {
+        "value": "110",
+        "footer": "+5% dari minggu lalu"
+      },
+      "keluar": {
+        "value": "310",
+        "footer": "-4% dari minggu lalu"
+      }
+    },
+    "Lokir Blok M": {
+      "kedatangan": {
+        "value": "850",
+        "footer": "+35% dari minggu lalu"
+      },
+      "pjpLama": {
+        "value": "690",
+        "footer": "+25% dari minggu lalu"
+      },
+      "pjpBaru": {
+        "value": "160",
+        "footer": "+10% dari minggu lalu"
+      },
+      "keluar": {
+        "value": "520",
+        "footer": "-12% dari minggu lalu"
+      }
+    },
+    "Lokir Menteng": {
+      "kedatangan": {
+        "value": "210",
+        "footer": "+5% dari minggu lalu"
+      },
+      "pjpLama": {
+        "value": "170",
+        "footer": "+8% dari minggu lalu"
+      },
+      "pjpBaru": {
+        "value": "40",
+        "footer": "-12% dari minggu lalu"
+      },
+      "keluar": {
+        "value": "120",
+        "footer": "-20% dari minggu lalu"
+      }
+    },
+    "Lokir Sudirman": {
+      "kedatangan": {
+        "value": "980",
+        "footer": "+40% dari minggu lalu"
+      },
+      "pjpLama": {
+        "value": "790",
+        "footer": "+30% dari minggu lalu"
+      },
+      "pjpBaru": {
+        "value": "190",
+        "footer": "+15% dari minggu lalu"
+      },
+      "keluar": {
+        "value": "640",
+        "footer": "-10% dari minggu lalu"
+      }
+    }
   },
   "chartData": [
-    { "label": "Sen", "value": 55, "isToday": false },
-    { "label": "Sel", "value": 68, "isToday": false },
-    { "label": "Rab", "value": 47, "isToday": false },
-    { "label": "Kam", "value": 74, "isToday": false },
-    { "label": "Jum", "value": 88, "isToday": false },
-    { "label": "Sab", "value": 96, "isToday": false },
-    { "label": "Min", "value": 62, "isToday": true }
+    {
+      "label": "Sen",
+      "value": 35,
+      "isToday": false
+    },
+    {
+      "label": "Sel",
+      "value": 45,
+      "isToday": false
+    },
+    {
+      "label": "Rab",
+      "value": 30,
+      "isToday": false
+    },
+    {
+      "label": "Kam",
+      "value": 60,
+      "isToday": false
+    },
+    {
+      "label": "Jum",
+      "value": 80,
+      "isToday": false
+    },
+    {
+      "label": "Sab",
+      "value": 95,
+      "isToday": false
+    },
+    {
+      "label": "Min",
+      "value": 70,
+      "isToday": true
+    }
+  ],
+  "timeline": [
+    {
+      "id": 1,
+      "color": "green",
+      "lokir": "Lokir Kemang",
+      "text": "<strong>B 1234 XYZ</strong> masuk melalui Gate A1",
+      "time": "2 menit lalu"
+    },
+    {
+      "id": 2,
+      "color": "red",
+      "lokir": "Lokir Senopati",
+      "text": "<strong>B 5678 ABC</strong> keluar dari Gate B1",
+      "time": "9 menit lalu"
+    },
+    {
+      "id": 3,
+      "color": "blue",
+      "lokir": "Lokir Kemang",
+      "text": "Member baru terdaftar: <strong>Agus Setiawan</strong>",
+      "time": "15 menit lalu"
+    },
+    {
+      "id": 4,
+      "color": "amber",
+      "lokir": "Lokir Blok M",
+      "text": "Pemutihan diajukan untuk <strong>B 9012 DEF</strong>",
+      "time": "30 menit lalu"
+    },
+    {
+      "id": 5,
+      "color": "green",
+      "lokir": "Lokir Sudirman",
+      "text": "<strong>B 4411 RTY</strong> masuk melalui Gate E1",
+      "time": "42 menit lalu"
+    },
+    {
+      "id": 6,
+      "color": "green",
+      "lokir": "Lokir Menteng",
+      "text": "<strong>B 7890 JKL</strong> masuk melalui Gate D1",
+      "time": "55 menit lalu"
+    },
+    {
+      "id": 7,
+      "color": "red",
+      "lokir": "Lokir Sudirman",
+      "text": "<strong>B 2255 JKL</strong> keluar dari Gate E2",
+      "time": "1 jam lalu"
+    }
   ]
 }

@@ -283,7 +283,20 @@
                     { id: 4, color: "amber", lokir: "Lokir Blok M", text: "Pemutihan diajukan untuk <strong>B 9012 DEF</strong>", time: "30 menit lalu" },
                     { id: 5, color: "green", lokir: "Lokir Sudirman", text: "<strong>B 4411 RTY</strong> masuk melalui Gate E1", time: "42 menit lalu" }
                 ],
-                init() {
+                async init() {
+                    try {
+                        const res = await fetch('../data/dashboard.json');
+                        if (res.ok) {
+                            const json = await res.json();
+                            if (json.stats) this.baseStats = json.stats;
+                            if (json.locationStats) this.locationStats = json.locationStats;
+                            if (json.chartData) this.chartData = json.chartData;
+                            if (json.timeline) this.timeline = json.timeline;
+                        }
+                    } catch (e) {
+                        console.warn('Loaded fallback data for Dashboard');
+                    }
+
                     window.addEventListener('message', (event) => {
                         if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
                             this.selectedLokir = event.data.lokir;

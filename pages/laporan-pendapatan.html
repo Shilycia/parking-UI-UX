@@ -166,6 +166,11 @@
                         const res = await fetch('../data/laporan-pendapatan.json');
                         if (res.ok) {
                             const json = await res.json();
+                            if (json.stats) {
+                                if (json.stats.hariIni) this.stats.hariIni = json.stats.hariIni;
+                                if (json.stats.bulanIni) this.stats.bulanIni = json.stats.bulanIni;
+                                if (json.stats.rataRata) this.stats.rataRata = json.stats.rataRata;
+                            }
                             if (json.data) this.rows = json.data;
                         }
                     } catch (e) {

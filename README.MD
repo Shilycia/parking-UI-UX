@@ -1,253 +1,210 @@
-================================================================================
-                    PARKING MANAGEMENT SYSTEM — REDESIGN
-       Tugas 1: Praktikum & Proyek Pemrograman Web Lanjut (Frontend Remake)
-================================================================================
+<div align="center">
 
-[ INFORMASI MAHASISWA / PENGEMBANG ]
---------------------------------------------------------------------------------
-Nama Lengkap      : Bintang Putra Adryan
-NIM               : 2507411069
-Program Studi     : Teknik Informatika dan Komputer
-Jurusan           : D4 - Teknik Informatika
-Kelas             : TI - 3A
-Mata Kuliah       : Pemrograman Web Lanjut
-Dosen Pengampu    : Ikbal Maulana
-Status Deployment : LIVE ON AIR (Vercel)
-Repository        : Private Git Repository
+# 🚗 PARKING MANAGEMENT SYSTEM — REDESIGN
+### Tugas 1: Praktikum & Proyek Pemrograman Web Lanjut (Frontend Remake)
 
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![Bootstrap 5](https://img.shields.io/badge/Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![Alpine.js](https://img.shields.io/badge/Alpine.js-8BC0D0?style=for-the-badge&logo=alpinedotjs&logoColor=black)](https://alpinejs.dev/)
+[![FontAwesome](https://img.shields.io/badge/FontAwesome_6-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white)](https://fontawesome.com/)
+[![SweetAlert2](https://img.shields.io/badge/SweetAlert2-8549BA?style=for-the-badge&logo=sweetalert2&logoColor=white)](https://sweetalert2.github.io/)
+[![Vercel](https://img.shields.io/badge/Vercel_Deployment-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-================================================================================
-1. TENTANG PROYEK
-================================================================================
-Proyek ini merupakan hasil perancangan ulang (Redesign & Frontend Remake) sistem 
-antarmuka web "Parking Management Dashboard" yang diadaptasi dari referensi 
-gambar / mockup desain yang diberikan. Proyek ini dikembangkan secara komprehensif 
-guna memenuhi Tugas Pertama mata kuliah Pemrograman Web Lanjut.
+<br>
 
-Fokus utama dari proyek redesign ini adalah:
-1. Mentransformasikan tampilan statis menjadi antarmuka modern yang fungsional, 
-   responsif, dinamis, dan berstandar enterprise (Enterprise-Grade UI/UX).
-2. Memisahkan data mock ke dalam arsitektur berkas JSON terstruktur sehingga 
-   memudahkan integrasi API (RESTful endpoint ready).
-3. Menerapkan sistem Single-Shell Application berbasis Iframe responsif dengan 
-   komunikasi data lintas-jendela (cross-window message dispatching).
-4. Menyediakan fitur interaktif lengkap seperti CRUD data, penugasan staf, 
-   pagination dinamis, filter multi-lokasi, dan konfirmasi aksi berbasis SweetAlert2.
+**Enterprise-Grade UI/UX • Reactive Micro-Framework • Pure JSON Architecture • Cross-Window Shell Dispatch**
 
+</div>
 
-================================================================================
-2. TECH STACK & ALASAN PEMILIHAN TEKNOLOGI
-================================================================================
-1. HTML5 (Semantic Standard)
-   - Alasan: Memberikan struktur semantik yang kokoh, mudah diakses (accessible), 
-     dan ramah bagi mesin pencari serta parser browser modern.
+---
 
-2. CSS3 & Bootstrap 5 (Custom Design System & Utilities)
-   - Alasan: Mempercepat penyusunan grid sistem responsif, fleksibilitas flexbox, 
-     dan pemanfaatan CSS Custom Properties (CSS Variables) untuk tema warna, 
-     spacing token, dan elevasi bayangan yang konsisten di seluruh modul.
+## 👨‍💻 Informasi Mahasiswa / Pengembang
 
-3. Alpine.js (Reactive Frontend Micro-Framework)
-   - Alasan: Menyediakan kemampuan reaktif (Two-way Data Binding, Computed Getters, 
-     Conditional Rendering, dan State Management) yang sangat ringan tanpa 
-     memerlukan build-step atau konfigurasi bundler yang kompleks (Zero Build Overhead).
+| Atribut | Keterangan |
+| :--- | :--- |
+| **Nama Lengkap** | **Bintang Putra Adryan** |
+| **NIM** | `2507411069` |
+| **Jurusan** | D4 - Teknik Informatika |
+| **Program Studi** | Teknik Informatika dan Komputer |
+| **Kelas** | TI - 3A |
+| **Mata Kuliah** | Pemrograman Web Lanjut |
+| **Dosen Pengampu** | Ikbal Maulana |
+| **Status Deployment** | 🚀 **Live on Vercel** |
 
-4. FontAwesome 6 (Enterprise Vector Icons)
-   - Alasan: Menggantikan seluruh elemen emoji informal menjadi ikon vektor 
-     profesional yang seragam, scalable, dan memiliki semantik visual yang jelas.
+---
 
-5. SweetAlert2 (Interactive Modal & Action Confirmation Card)
-   - Alasan: Menggantikan fungsi dialog bawaan browser yang kaku (`confirm()` / `alert()`) 
-     menjadi kartu konfirmasi modern dengan animasi halus, aksen warna kontekstual 
-     (danger, brand warning, success), dan ramah pengguna.
+## 📖 1. Tentang Proyek
 
-6. Asynchronous Fetch API & Pure JSON Data Architecture
-   - Alasan: Menstimulasi pengambilan data asinkronus layaknya terhubung dengan 
-     backend server sungguhan, mempermudah pemeliharaan data tanpa menyentuh kode HTML.
+Proyek ini merupakan hasil perancangan ulang (**Redesign & Frontend Remake**) sistem antarmuka web **Parking Management Dashboard** yang diadaptasi dari referensi gambar / *mockup* desain yang diberikan. Proyek ini dikembangkan secara komprehensif guna memenuhi Tugas Pertama mata kuliah **Pemrograman Web Lanjut**.
 
+### 🎯 Fokus Utama Perancangan:
+1. **Enterprise-Grade UI/UX**: Mentransformasikan tampilan statis menjadi antarmuka modern yang fungsional, responsif, dinamis, dan berstandar korporasi.
+2. **RESTful-Ready JSON Architecture**: Memisahkan data mock ke dalam arsitektur berkas JSON modular di direktori `data/` sehingga memudahkan integrasi API backend di masa mendatang.
+3. **Single-Shell Reactive Container**: Mengadopsi arsitektur *Single-Shell Application* berbasis Iframe dengan komunikasi data lintas-jendela (*cross-window message dispatching via `postMessage`*).
+4. **Interaktivitas Penuh**: Menyediakan alur kerja lengkap (CRUD, penugasan staf lapangan, filter multi-cabang, pencarian real-time, paginasi dinamis, dan modal konfirmasi SweetAlert2).
 
-================================================================================
-3. FITUR-FITUR SISTEM
-================================================================================
-A. DASHBOARD & OVERVIEW
-   - Stat Cards Real-time: Kedatangan, PJP Lama, PJP Baru, dan Kendaraan Keluar.
-   - Grafik Batang Interaktif: Volume trafik kendaraan selama 7 hari terakhir.
-   - Live Activity Timeline: Rekam jejak aktivitas pintu masuk/keluar secara live.
+---
 
-B. KELOMPOK PELAPORAN (REPORTING)
-   - Laporan Member: Pemantauan member bulanan/tahunan, status aktif/expired, 
-     fitur pencarian, pagination, dan ekspor data.
-   - Laporan GasKir (Gate Scanner): Rekap log pemindaian masuk/keluar kendaraan.
-   - Laporan Aplikasi: Log transaksi dan aktivitas pengguna mobile app.
-   - Laporan Trafik & Laporan Pendapatan: Analisis volume kendaraan dan arus kas.
-   - Pengaduan & Keluhan: Manajemen penanganan tiket keluhan fasilitas dan layanan.
+## 🛠️ 2. Tech Stack & Alasan Pemilihan
 
-C. KELOMPOK PENGATURAN LOKASI (LOCATION MANAGEMENT)
-   - GasKir (Gate Management): Kontrol scanner gate, toggle online/offline, edit mode.
-   - Manajemen Shift & Operator Lapangan: Penjadwalan jam kerja shift serta fitur 
-     penugasan spesifik nama-nama Operator Lapangan yang bertugas dengan badge tag 
-     dan modal kelola petugas.
-   - Skema Tarif Parkir: Konfigurasi tarif jam pertama, jam berikutnya, dan tarif maksimal.
-   - Produk & Paket Parkir: Katalog paket langganan dan parkir inap (Grid Card Layout).
-   - Aktivasi Member: Alur verifikasi pendaftaran member baru (Setujui / Tolak).
-   - Pemutihan Kendaraan: Pembebasan denda/tunggakan kendaraan overstay.
-   - Info Lokir: Ringkasan kapasitas, slot terisi, dan okupansi parkir per cabang.
+| Teknologi | Peran | Alasan & Keunggulan |
+| :--- | :--- | :--- |
+| **HTML5** | *Structure* | Struktur semantik yang kokoh, aksesibel (*a11y*), dan ramah terhadap *browser rendering engine*. |
+| **CSS3 & Bootstrap 5** | *Styling & Grid* | Flexbox & Grid responsif, dikombinasikan dengan **CSS Custom Properties** (CSS Variables) untuk token warna brand, elevasi shadow, dan spacing yang seragam. |
+| **Alpine.js** | *Reactive Engine* | Micro-framework reaktif (*Two-way data binding, computed properties, dynamic loops*) dengan **Zero Build Overhead** (tanpa Webpack/Vite). |
+| **FontAwesome 6** | *Vector Icons* | Menggantikan emoji informal dengan ikon vektor enterprise yang tajam, seragam, dan scalable. |
+| **SweetAlert2** | *Interactive Dialog* | Menggantikan dialog native browser (`alert()` / `confirm()`) dengan kartu konfirmasi interaktif bertema modern sesuai status aksi. |
+| **Vanilla Fetch API** | *Data Fetching* | Simulasi pemanggilan endpoint asynchronous dari berkas JSON terstruktur secara non-blocking. |
 
-D. KELOMPOK SISTEM ADMIN (ADMINISTRATION & SECURITY)
-   - Master Lokir: Manajemen master cabang lokasi parkir DKI Jakarta.
-   - Pengguna Sistem: Pengaturan akun operator, kasir, admin lokir, dan super admin.
-   - Resolution Center: Pusat penanganan eskalasi tiket masalah teknis & operasional.
-   - Inventaris Hardware: Monitoring perangkat CCTV, barrier gate, printer, dan LED display.
-   - Profil Pengguna & Keamanan: Pusat kontrol akun (Cover Banner, Tab Info Pribadi, 
-     Ubah Password dengan validasi, Switch 2FA, Riwayat Sesi Aktif, dan Hak Akses).
+---
 
-E. FITUR GLOBAL & INTERAKSI
-   - Filter Lokasi Header: Mengubah tampilan data seluruh halaman sesuai cabang lokir terpilih.
-   - Pagination Dinamis: Pembagian data per 5 baris, tombol navigasi, dan auto-reset filter.
-   - SweetAlert2 Confirmation Card: Verifikasi konfirmasi sebelum data disimpan atau dihapus.
+## ✨ 3. Fitur-Fitur Sistem
 
+```
+📦 Modul Aplikasi
+ ├── 📊 Dashboard Overview
+ ├── 📑 Kelompok Pelaporan (6 Modul)
+ ├── 📍 Kelompok Pengaturan Lokasi (8 Modul)
+ └── 🛡️ Kelompok Sistem Admin (4 Modul)
+```
 
-================================================================================
-4. ALUR & TAHAPAN DALAM PEMBUATAN
-================================================================================
-1. Tahap 1: Analisis Desain & Dekonstruksi Mockup
-   - Mengamati struktur visual pada gambar acuan.
-   - Mengidentifikasi skema warna Parking sistem (Dark Slate #1e293b, Orange #f97316).
-   - Menentukan pembagian menu menjadi 4 grup utama: Dashboard, Pelaporan, 
-     Pengaturan Lokasi, dan Sistem Admin.
+### A. Dashboard Overview
+* **Stat Cards Real-time**: Monitoring metrik Kedatangan, PJP Lama, PJP Baru, dan Kendaraan Keluar.
+* **Grafik Trafik 7 Hari**: Visualisasi volume pergerakan harian kendaraan masuk dan keluar.
+* **Live Feed Activity Timeline**: Log aktivitas kendaraan pada gerbang masuk/keluar secara *real-time*.
 
-2. Tahap 2: Pembangunan Arsitektur Shell & Layout Sistem
-   - Membuat shell utama (`index.html`) dengan sidebar navigasi multi-level dan 
-     header topbar dinamis.
-   - Mengatur perataan CSS edge-to-edge agar tidak ada ruang/gap putih yang tidak diinginkan.
+### B. Kelompok Pelaporan (*Reporting*)
+* **Laporan Member**: Rekapitulasi member aktif, expired, dan pengajuan baru dengan filter pencarian & ekspor data.
+* **Laporan GasKir (*Gate Scanner*)**: Rekap log pemindaian barcode/QR pada gerbang masuk dan keluar.
+* **Laporan Aplikasi**: Log transaksi digital mobile app, performa versi rilis, dan status crash rate.
+* **Laporan Trafik & Pendapatan**: Rekapitulasi durasi parkir kendaraan serta ringkasan pendapatan harian & bulanan.
+* **Pengaduan Pelanggan**: Sistem tiket keluhan fasilitas, pelayanan, dan keamanan per cabang lokasi.
 
-3. Tahap 3: Penyusunan Desain Sistem Bersama (`pages/shared.css`)
-   - Mendefinisikan variabel warna, radius sudut, bayangan elevasi, dan spacing.
-   - Mengatur padding dan typography berstandar enterprise agar konten memiliki 
-     breathing room yang lapang (16px - 32px).
+### C. Kelompok Pengaturan Lokasi (*Location Management*)
+* **GasKir Scanner**: Monitoring status gate barrier (Online, Offline, Maintenance) dan pemilihan mode scanner.
+* **Manajemen Shift & Petugas**: Penjadwalan jam kerja shift dan fitur penugasan langsung nama-nama Operator Lapangan.
+* **Skema Tarif**: Konfigurasi tarif progresif (jam pertama, jam berikutnya, batas maksimal) per jenis kendaraan.
+* **Produk & Paket Parkir**: Katalog kartu langganan bulanan/tahunan dan paket parkir inap (Overnight).
+* **Aktivasi Member**: Alur verifikasi pendaftaran member baru dengan aksi *Setujui* atau *Tolak*.
+* **Pemutihan Kendaraan**: Manajemen pembebasan denda dan tunggakan kendaraan overstay > 24 jam.
+* **Info Lokir**: Indikator persentase okupansi slot parkir yang terisi vs total kapasitas per lokasi.
 
-4. Tahap 4: Pembuatan Modul Halaman & Dataset JSON
-   - Membangun 18+ subhalaman dalam folder `pages/`.
-   - Membuat berkas data JSON pada folder `data/` dengan data realistis multi-lokasi.
+### D. Kelompok Sistem Admin (*Administration & Security*)
+* **Master Lokir**: Pengelolaan data master cabang lokasi parkir se-DKI Jakarta.
+* **Pengguna Sistem**: Manajemen akun role Super Admin, Admin Lokir, Operator Lapangan, dan Kasir.
+* **Resolution Center**: Pusat eskalasi tiket masalah teknis, operasional, dan komplain berprioritas tinggi.
+* **Inventaris Hardware**: Monitoring status perangkat keras (Kamera CCTV, Barrier Gate, Printer, Scanner, LED Display).
+* **Profil Pengguna**: Pengaturan akun, cover banner, ganti password, 2FA toggle, dan riwayat sesi login.
 
-5. Tahap 5: Implementasi Logika Interaktif & Komunikasi Antar-Frame
-   - Memasang Alpine.js untuk reactive data rendering, search filter, dan dynamic pagination.
-   - Menghubungkan dropdown lokasi di shell utama dengan iframe melalui `window.postMessage`.
-   - Menambahkan integrasi dialog SweetAlert2 (`swal-helper.js`) pada aksi simpan dan hapus.
+---
 
-6. Tahap 6: Pengujian, Validasi Sintaks, dan Deployment
-   - Memastikan seluruh berkas HTML, CSS, JS, dan JSON bebas dari galat sintaks.
-   - Men-deploy aplikasi ke platform Vercel agar dapat diakses publik secara live.
+## 🏗️ 4. Struktur Folder & Direktori
 
+```tree
+d:/eksplor/TUGAS_PEMOGRAMANWEBLANJUT_1/
+├── index.html                     # Shell Utama (Sidebar, Header, Dynamic Frame)
+├── login.html                     # Halaman Autentikasi Pengguna
+├── README.MD                      # Dokumentasi Proyek
+│
+├── data/                          # Arsitektur Dataset JSON Terstruktur
+│   ├── admin-lokir.json           # Data master cabang lokir
+│   ├── admin-pengguna.json        # Data master pengguna & hak akses
+│   ├── aktivasi-member.json       # Data pengajuan verifikasi member
+│   ├── dashboard.json             # Data statistik ringkasan & linimasa
+│   ├── gaskir.json                # Data inventaris gate scanner
+│   ├── hardware.json              # Data perangkat keras & IoT
+│   ├── info-lokir.json            # Data kapasitas & okupansi slot
+│   ├── laporan-aplikasi.json      # Data log transaksi mobile app
+│   ├── laporan-gaskir.json        # Data log pemindaian barcode gate
+│   ├── laporan-member.json        # Data rekapitulasi keanggotaan
+│   ├── laporan-pendapatan.json    # Data laporan finansial & metode bayar
+│   ├── laporan-trafik.json        # Data log keluar-masuk kendaraan
+│   ├── pemutihan-kendaraan.json   # Data pengajuan pemutihan overstay
+│   ├── pengaduan.json             # Data tiket aduan fasilitas & layanan
+│   ├── pengaturan-pengguna.json   # Data staf operator per cabang
+│   ├── produk.json                # Data katalog paket & tarif parkir
+│   ├── resolution-center.json     # Data tiket eskalasi kendala teknis
+│   ├── shift.json                 # Data jadwal shift & penugasan staf
+│   └── tarif.json                 # Data skema nominal tarif per jam
+│
+└── pages/                         # Modul Tampilan Antarmuka
+    ├── shared.css                 # Master Design System & CSS Variables
+    ├── swal-helper.js             # Utility konfirmasi SweetAlert2
+    ├── dashboard.html             # Halaman Dashboard Overview
+    ├── laporan-trafik.html        # Halaman Laporan Trafik
+    ├── laporan-pendapatan.html    # Halaman Laporan Pendapatan
+    ├── laporan-member.html        # Halaman Laporan Member
+    ├── laporan-gaskir.html        # Halaman Laporan GasKir
+    ├── laporan-aplikasi.html      # Halaman Laporan Aplikasi
+    ├── pengaduan.html             # Halaman Pengaduan
+    ├── info-lokir.html            # Halaman Info & Okupansi Lokir
+    ├── tarif.html                 # Halaman Skema Tarif
+    ├── gaskir.html                # Halaman Kontrol Scanner Gate
+    ├── shift.html                 # Halaman Shift & Operator Lapangan
+    ├── produk.html                # Halaman Katalog Produk Parkir
+    ├── pemutihan-kendaraan.html   # Halaman Pemutihan Kendaraan
+    ├── aktivasi-member.html       # Halaman Aktivasi Member
+    ├── pengaturan-pengguna.html   # Halaman Staf Pengguna
+    ├── admin-lokir.html           # Halaman Master Lokir
+    ├── admin-pengguna.html        # Halaman Master Admin Pengguna
+    ├── resolution-center.html     # Halaman Resolution Center
+    ├── hardware.html              # Halaman Inventaris Hardware
+    ├── profil.html                # Halaman Profil & Keamanan Akun
+    └── placeholder.html           # Halaman Fallback / Transition
+```
 
-================================================================================
-5. STRUKTUR FOLDER PROYEK
-================================================================================
-auth/
-├── README.txt                     <- Dokumentasi lengkap proyek
-├── index.html                     <- Shell utama aplikasi (Sidebar, Header, Iframe container)
-├── login.html                     <- Halaman login autentikasi pengguna
-├── data/                          <- Direktori berkas data JSON dinamis
-│   ├── admin-lokir.json           <- Data master cabang lokir
-│   ├── admin-pengguna.json        <- Data master pengguna sistem
-│   ├── aktivasi-member.json       <- Data pengajuan aktivasi member
-│   ├── dashboard.json             <- Data statistik overview & grafik
-│   ├── gaskir.json                <- Data gate barrier scanner
-│   ├── hardware.json              <- Data inventaris perangkat keras
-│   ├── info-lokir.json            <- Data okupansi & kapasitas cabang
-│   ├── laporan-aplikasi.json      <- Data log transaksi aplikasi mobile
-│   ├── laporan-gaskir.json        <- Data log pemindaian gate
-│   ├── laporan-member.json        <- Data rekapitulasi member
-│   ├── laporan-pendapatan.json    <- Data laporan keuangan harian
-│   ├── laporan-trafik.json        <- Data rekap keluar-masuk kendaraan
-│   ├── pemutihan-kendaraan.json   <- Data pemutihan denda overstay
-│   ├── pengaduan.json             <- Data tiket pengaduan pelanggan
-│   ├── pengaturan-pengguna.json   <- Data staf per cabang lokir
-│   ├── produk.json                <- Data katalog paket parkir
-│   ├── resolution-center.json     <- Data tiket eskalasi masalah
-│   ├── shift.json                 <- Data jadwal shift & operator lapangan
-│   └── tarif.json                 <- Data skema tarif kendaraan
-└── pages/                         <- Direktori modul antarmuka halaman
-    ├── shared.css                 <- Master stylesheet & design tokens
-    ├── swal-helper.js             <- Helper modul SweetAlert2 confirmation
-    ├── dashboard.html             <- Modul Dashboard
-    ├── laporan-member.html        <- Modul Laporan Member
-    ├── laporan-gaskir.html        <- Modul Laporan GasKir
-    ├── laporan-aplikasi.html      <- Modul Laporan Aplikasi
-    ├── laporan-trafik.html        <- Modul Laporan Trafik
-    ├── laporan-pendapatan.html    <- Modul Laporan Pendapatan
-    ├── pengaduan.html             <- Modul Pengaduan
-    ├── gaskir.html                <- Modul GasKir Scanner
-    ├── shift.html                 <- Modul Shift & Petugas
-    ├── tarif.html                 <- Modul Skema Tarif
-    ├── produk.html                <- Modul Produk Parkir
-    ├── pemutihan-kendaraan.html   <- Modul Pemutihan Kendaraan
-    ├── aktivasi-member.html       <- Modul Aktivasi Member
-    ├── info-lokir.html            <- Modul Info Lokir
-    ├── admin-lokir.html           <- Modul Master Lokir
-    ├── admin-pengguna.html        <- Modul Pengguna Admin
-    ├── pengaturan-pengguna.html   <- Modul Pengguna Lokir
-    ├── resolution-center.html     <- Modul Resolution Center
-    ├── hardware.html              <- Modul Hardware
-    ├── profil.html                <- Modul Profil Pengguna
-    └── placeholder.html           <- Modul Halaman Transisi
+---
 
+## 🚀 5. Panduan Menjalankan Aplikasi
 
-================================================================================
-6. PANDUAN PENGGUNAAN APLIKASI
-================================================================================
-1. Membuka Aplikasi:
-   - Buka berkas `index.html` langsung melalui browser atau akses URL live di Vercel.
-2. Navigasi Antarmuka:
-   - Gunakan sidebar di sebelah kiri untuk berpindah menu antarmuka. Menu grup dapat 
-     di-expand atau di-collapse dengan mengklik judul grup.
-3. Filter Lokasi Cabang:
-   - Pilih nama lokasi (contoh: "Lokir Kemang", "Lokir Senopati", dll.) pada dropdown 
-     di header atas untuk menyaring data seluruh tabel secara langsung.
-4. Menambah / Mengubah Data:
-   - Klik tombol aksi utama (misal: "Tambah Lokir", "Tambah Shift", "Tambah Pengguna").
-   - Isi formulir yang muncul pada modal dialog.
-   - Pada saat menyimpan perubahan, sistem SweetAlert2 akan memunculkan kartu 
-     konfirmasi verifikasi sebelum data disimpan.
-5. Menghapus Data:
-   - Klik ikon tempat sampah pada baris tabel yang ingin dihapus.
-   - SweetAlert2 akan memunculkan dialog konfirmasi bahaya (merah) untuk mencegah 
-     penghapusan yang tidak disengaja.
-6. Penugasan Operator pada Menu Shift:
-   - Buka menu "Shift", lihat tag operator yang bertugas pada setiap shift.
-   - Klik tombol "+ Tambah Orang" untuk membuka modal khusus penugasan operator.
-7. Mengelola Profil Akun:
-   - Klik avatar profil di sudut kanan atas atau navigasi ke "Profil Saya" untuk 
-     mengatur informasi akun, ganti password, atau memeriksa riwayat sesi aktif.
+### Opsi 1: Menjalankan Secara Lokal (Local Development)
+1. **Clone / Unduh Repository**:
+   ```bash
+   git clone <url-repository-anda>
+   cd TUGAS_PEMOGRAMANWEBLANJUT_1
+   ```
+2. **Buka Menggunakan Local Server (Direkomendasikan)**:
+   Karena aplikasi memuat berkas JSON melalui `fetch()`, gunakan local server seperti **Live Server** (VS Code extension) atau Python built-in server untuk menghindari pembatasan CORS lokal (`file://` protocol):
+   ```bash
+   # Menggunakan Python 3:
+   python -m http.server 3000
+   ```
+3. Akses aplikasi melalui browser di `http://localhost:3000/login.html` atau `http://localhost:3000/index.html?auth=1`.
 
+### Opsi 2: Live Deployment
+Aplikasi telah di-deploy secara publik dan dapat langsung diuji coba pada tautan Vercel yang tersedia.
 
-================================================================================
-7. BATASAN DALAM PENGGUNAAN ARTIFICIAL INTELLIGENCE (AI STATEMENT)
-================================================================================
-Dalam pengerjaan proyek ini, penggunaan Artificial Intelligence (AI) dibatasi 
-secara etis dan bertanggung jawab dengan ketentuan sebagai berikut:
+---
 
-- FUNGSI UTAMA AI:
-  AI digunakan semata-mata sebagai sarana pembantu brainstorming ide/konsep, 
-  referensi struktur boilerplate, dan akselerasi proses pengetikan kode (coding 
-  acceleration) guna memotong waktu pengerjaan berulang yang memakan banyak waktu 
-  (rapid prototyping).
+## 🧭 6. Alur & Petunjuk Penggunaan
 
-- KONTROL & VALIDASI PENUH OLEH PENGEMBANG:
-  Seluruh arsitektur sistem, pemilihan dependensi teknologi, perancangan antarmuka, 
-  alur logika bisnis, integrasi antarmodul, serta pengujian fungsionalitas tetap 
-  dipandu, ditinjau, divalidasi, dan disempurnakan secara manual oleh mahasiswa/
-  pengembang proyek ini.
+1. **Autentikasi & Login**:
+   * Buka `login.html`, masukkan kredensial yang sesuai untuk masuk ke dalam *dashboard shell*.
+2. **Navigasi Sidebar**:
+   * Pilih modul melalui sidebar di sisi kiri. Menu dikelompokkan secara rapi dan dapat di-*expand*/*collapse*.
+3. **Filter Lokasi Global**:
+   * Gunakan dropdown **Pilih Lokasi** pada header atas untuk menyaring data operasional per cabang (*Kemang, Senopati, Blok M, Menteng, Sudirman*, dll.).
+4. **Operasi CRUD & SweetAlert2**:
+   * Menambah/mengedit data memicu modal responsif.
+   * Menyimpan atau menghapus data akan mengaktifkan konfirmasi dialog SweetAlert2 berstandar tema Soul Parking.
+5. **Penugasan Operator pada Shift**:
+   * Masuk ke menu **Shift**, klik tombol **+ Tambah Orang** untuk membuka modal penugasan operator lapangan pada shift yang bersangkutan.
 
+---
 
-================================================================================
-8. INFORMASI DEPLOYMENT & REPOSITORY
-================================================================================
-- Platform Hosting : Vercel (Production Live Deployment)
-- URL Deployment   : [URL Vercel Anda, contoh: https://soul-parking-redesign.vercel.app]
-- Repository Git   : Private Repository (GitHub)
-- Status Akses     : On Air & Siap Ditinjau
+## 🤖 7. Pernyataan Penggunaan Artificial Intelligence (AI Statement)
 
-================================================================================
-                                 TERIMA KASIH
-================================================================================
+> [!NOTE]
+> Dalam pengerjaan tugas proyek ini, pemanfaatan teknologi Artificial Intelligence (AI) dilakukan secara **etis, bertanggung jawab, dan terukur**:
+>
+> * **Eksplorasi & Akselerasi**: AI dimanfaatkan sebagai asisten brainstorming konsep, referensi boilerplate markup, dan percepatan pengetikan kode (*rapid prototyping*).
+> * **Kontrol Penuh Pengembang**: Seluruh arsitektur sistem, rancangan visual UI/UX, hierarki basis data JSON, integrasi antar-komponen, dan pengujian fungsionalitas dirancang, ditinjau, dan divalidasi secara langsung oleh pengembang.
+
+---
+
+<div align="center">
+
+**Soul Parking Management System — Redesign**  
+Dibuat dengan ❤️ oleh **Bintang Putra Adryan** • 2026
+
+</div>

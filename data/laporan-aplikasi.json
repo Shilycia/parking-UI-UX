@@ -1,20 +1,132 @@
 {
   "stats": {
-    "penggunaAktif": { "value": "3.420", "footer": "+12% dari bulan lalu" },
-    "transaksiApp": { "value": "1.856", "footer": "54.2% dari total transaksi" },
-    "ratingAplikasi": { "value": "4.6", "footer": "Dari 1.250 ulasan" },
-    "crashRate": { "value": "0.12%", "footer": "Tingkat stabilitas 99.88%" }
+    "penggunaAktif": {
+      "value": "3.420",
+      "footer": "+12% dari bulan lalu"
+    },
+    "transaksiApp": {
+      "value": "1.856",
+      "footer": "54.2% dari total transaksi"
+    },
+    "ratingAplikasi": {
+      "value": "4.6",
+      "footer": "Dari 1.250 ulasan"
+    },
+    "crashRate": {
+      "value": "0.12%",
+      "footer": "Tingkat stabilitas 99.88%"
+    }
   },
   "data": [
-    { "id": 1, "tanggal": "22 Agu 2026, 09:30", "pengguna": "Rudi Hermawan", "aktivitas": "Pembayaran QRIS", "platform": "Android", "platformClass": "badge badge-soft-success", "versi": "v2.4.1", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
-    { "id": 2, "tanggal": "22 Agu 2026, 09:12", "pengguna": "Siti Rahayu", "aktivitas": "Top-up Saldo", "platform": "iOS", "platformClass": "badge badge-soft-info", "versi": "v2.4.0", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
-    { "id": 3, "tanggal": "22 Agu 2026, 08:45", "pengguna": "Agus Setiawan", "aktivitas": "Booking Parkir", "platform": "Android", "platformClass": "badge badge-soft-success", "versi": "v2.4.1", "status": "Pending", "statusClass": "badge badge-soft-warning" },
-    { "id": 4, "tanggal": "21 Agu 2026, 21:10", "pengguna": "Dewi Lestari", "aktivitas": "Perpanjang Member", "platform": "iOS", "platformClass": "badge badge-soft-info", "versi": "v2.4.0", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
-    { "id": 5, "tanggal": "21 Agu 2026, 18:25", "pengguna": "Hendri Kurnia", "aktivitas": "Registrasi Member", "platform": "Android", "platformClass": "badge badge-soft-success", "versi": "v2.3.9", "status": "Gagal", "statusClass": "badge badge-soft-danger" },
-    { "id": 6, "tanggal": "21 Agu 2026, 14:15", "pengguna": "Maya Putri", "aktivitas": "Pembayaran QRIS", "platform": "iOS", "platformClass": "badge badge-soft-info", "versi": "v2.4.0", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
-    { "id": 7, "tanggal": "21 Agu 2026, 11:00", "pengguna": "Budi Santoso", "aktivitas": "Top-up Saldo", "platform": "Android", "platformClass": "badge badge-soft-success", "versi": "v2.4.1", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
-    { "id": 8, "tanggal": "20 Agu 2026, 16:40", "pengguna": "Citra Kirana", "aktivitas": "Pembayaran QRIS", "platform": "Android", "platformClass": "badge badge-soft-success", "versi": "v2.4.1", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
-    { "id": 9, "tanggal": "20 Agu 2026, 13:20", "pengguna": "Eko Prasetyo", "aktivitas": "Booking Parkir", "platform": "iOS", "platformClass": "badge badge-soft-info", "versi": "v2.4.0", "status": "Gagal", "statusClass": "badge badge-soft-danger" },
-    { "id": 10, "tanggal": "20 Agu 2026, 10:15", "pengguna": "Fauzi Rahman", "aktivitas": "Perpanjang Member", "platform": "Android", "platformClass": "badge badge-soft-success", "versi": "v2.4.1", "status": "Berhasil", "statusClass": "badge badge-soft-success" }
+    {
+      "id": 1,
+      "tanggal": "22 Agu 2026, 14:32",
+      "pengguna": "Ahmad Fauzi",
+      "aktivitas": "Pembayaran QRIS",
+      "platform": "Android",
+      "platformClass": "badge badge-soft-success",
+      "versi": "v2.4.1",
+      "status": "Berhasil",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 2,
+      "tanggal": "22 Agu 2026, 11:15",
+      "pengguna": "Siti Rahma",
+      "aktivitas": "Registrasi Member",
+      "platform": "iOS",
+      "platformClass": "badge badge-soft-info",
+      "versi": "v2.4.0",
+      "status": "Berhasil",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 3,
+      "tanggal": "22 Agu 2026, 09:45",
+      "pengguna": "Budi Pratama",
+      "aktivitas": "Top-up Saldo",
+      "platform": "Android",
+      "platformClass": "badge badge-soft-success",
+      "versi": "v2.4.1",
+      "status": "Pending",
+      "statusClass": "badge badge-soft-warning"
+    },
+    {
+      "id": 4,
+      "tanggal": "21 Agu 2026, 21:10",
+      "pengguna": "Dewi Lestari",
+      "aktivitas": "Perpanjang Member",
+      "platform": "iOS",
+      "platformClass": "badge badge-soft-info",
+      "versi": "v2.4.0",
+      "status": "Berhasil",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 5,
+      "tanggal": "21 Agu 2026, 18:25",
+      "pengguna": "Hendri Kurnia",
+      "aktivitas": "Registrasi Member",
+      "platform": "Android",
+      "platformClass": "badge badge-soft-success",
+      "versi": "v2.3.9",
+      "status": "Gagal",
+      "statusClass": "badge badge-soft-danger"
+    },
+    {
+      "id": 6,
+      "tanggal": "21 Agu 2026, 14:15",
+      "pengguna": "Maya Putri",
+      "aktivitas": "Pembayaran QRIS",
+      "platform": "iOS",
+      "platformClass": "badge badge-soft-info",
+      "versi": "v2.4.0",
+      "status": "Berhasil",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 7,
+      "tanggal": "21 Agu 2026, 11:00",
+      "pengguna": "Budi Santoso",
+      "aktivitas": "Top-up Saldo",
+      "platform": "Android",
+      "platformClass": "badge badge-soft-success",
+      "versi": "v2.4.1",
+      "status": "Berhasil",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 8,
+      "tanggal": "20 Agu 2026, 16:40",
+      "pengguna": "Citra Kirana",
+      "aktivitas": "Pembayaran QRIS",
+      "platform": "Android",
+      "platformClass": "badge badge-soft-success",
+      "versi": "v2.4.1",
+      "status": "Berhasil",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 9,
+      "tanggal": "20 Agu 2026, 13:20",
+      "pengguna": "Eko Prasetyo",
+      "aktivitas": "Booking Parkir",
+      "platform": "iOS",
+      "platformClass": "badge badge-soft-info",
+      "versi": "v2.4.0",
+      "status": "Gagal",
+      "statusClass": "badge badge-soft-danger"
+    },
+    {
+      "id": 10,
+      "tanggal": "20 Agu 2026, 10:15",
+      "pengguna": "Fauzi Rahman",
+      "aktivitas": "Perpanjang Member",
+      "platform": "Android",
+      "platformClass": "badge badge-soft-success",
+      "versi": "v2.4.1",
+      "status": "Berhasil",
+      "statusClass": "badge badge-soft-success"
+    }
   ]
 }

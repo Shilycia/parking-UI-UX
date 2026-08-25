@@ -188,7 +188,7 @@
                     this.formData = JSON.parse(JSON.stringify(item));
                     this.modalOpen = true;
                 },
-                saveLokir() {
+                async saveLokir() {
                     if (!this.formData.nama || !this.formData.alamat) {
                         this.showToast('Lengkapi nama dan alamat lokir!', 'danger');
                         return;

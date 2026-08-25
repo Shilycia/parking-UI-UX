@@ -1,18 +1,118 @@
 {
   "stats": {
-    "totalLokir": { "value": 8, "footer": "Di DKI Jakarta" },
-    "lokirAktif": { "value": 6, "footer": "Beroperasi normal" },
-    "lokirNonaktif": { "value": 2, "footer": "Perlu perhatian" },
-    "totalKapasitas": { "value": "980 slot", "footer": "Daya tampung total" }
+    "totalLokir": {
+      "value": 8,
+      "footer": "Di DKI Jakarta"
+    },
+    "lokirAktif": {
+      "value": 6,
+      "footer": "Beroperasi normal"
+    },
+    "lokirNonaktif": {
+      "value": 2,
+      "footer": "Perlu perhatian"
+    },
+    "totalKapasitas": {
+      "value": "980 slot",
+      "footer": "Daya tampung total"
+    }
   },
   "data": [
-    { "id": 1, "kode": "LKR-001", "nama": "Lokir Kemang", "alamat": "Jl. Kemang Raya No. 12", "kota": "Jakarta Selatan", "kapasitas": 120, "gate": 3, "pic": "Agus Setiawan", "status": "Aktif", "statusClass": "badge badge-soft-success" },
-    { "id": 2, "kode": "LKR-002", "nama": "Lokir Senopati", "alamat": "Jl. Senopati No. 45", "kota": "Jakarta Selatan", "kapasitas": 90, "gate": 2, "pic": "Budi Santoso", "status": "Aktif", "statusClass": "badge badge-soft-success" },
-    { "id": 3, "kode": "LKR-003", "nama": "Lokir Blok M", "alamat": "Jl. Melawai Raya No. 8", "kota": "Jakarta Selatan", "kapasitas": 150, "gate": 4, "pic": "Candra Wijaya", "status": "Aktif", "statusClass": "badge badge-soft-success" },
-    { "id": 4, "kode": "LKR-004", "nama": "Lokir Menteng", "alamat": "Jl. HOS Cokroaminoto No. 22", "kota": "Jakarta Pusat", "kapasitas": 80, "gate": 2, "pic": "Dedi Kurniawan", "status": "Maintenance", "statusClass": "badge badge-soft-warning" },
-    { "id": 5, "kode": "LKR-005", "nama": "Lokir Sudirman", "alamat": "Jl. Jend. Sudirman Kav. 52", "kota": "Jakarta Pusat", "kapasitas": 200, "gate": 5, "pic": "Eko Prasetyo", "status": "Aktif", "statusClass": "badge badge-soft-success" },
-    { "id": 6, "kode": "LKR-006", "nama": "Lokir Kelapa Gading", "alamat": "Jl. Boulevard Raya Blok LB", "kota": "Jakarta Utara", "kapasitas": 140, "gate": 3, "pic": "Fauzi Rahman", "status": "Nonaktif", "statusClass": "badge badge-soft-danger" },
-    { "id": 7, "kode": "LKR-007", "nama": "Lokir Kuningan", "alamat": "Jl. Prof. DR. Satrio No. 18", "kota": "Jakarta Selatan", "kapasitas": 110, "gate": 3, "pic": "Gilang Ramadhan", "status": "Aktif", "statusClass": "badge badge-soft-success" },
-    { "id": 8, "kode": "LKR-008", "nama": "Lokir Tanjung Duren", "alamat": "Jl. Tanjung Duren Barat No. 5", "kota": "Jakarta Barat", "kapasitas": 90, "gate": 2, "pic": "Hadi Subroto", "status": "Aktif", "statusClass": "badge badge-soft-success" }
+    {
+      "id": 1,
+      "kode": "LKR-001",
+      "nama": "Lokir Kemang",
+      "alamat": "Jl. Kemang Raya No. 12",
+      "kota": "Jakarta Selatan",
+      "kapasitas": 120,
+      "gate": 3,
+      "pic": "Agus Setiawan",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 2,
+      "kode": "LKR-002",
+      "nama": "Lokir Senopati",
+      "alamat": "Jl. Senopati No. 45",
+      "kota": "Jakarta Selatan",
+      "kapasitas": 90,
+      "gate": 2,
+      "pic": "Budi Santoso",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 3,
+      "kode": "LKR-003",
+      "nama": "Lokir Blok M",
+      "alamat": "Jl. Melawai Raya No. 8",
+      "kota": "Jakarta Selatan",
+      "kapasitas": 150,
+      "gate": 4,
+      "pic": "Candra Wijaya",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 4,
+      "kode": "LKR-004",
+      "nama": "Lokir Menteng",
+      "alamat": "Jl. HOS Cokroaminoto No. 22",
+      "kota": "Jakarta Pusat",
+      "kapasitas": 80,
+      "gate": 2,
+      "pic": "Dedi Kurniawan",
+      "status": "Maintenance",
+      "statusClass": "badge badge-soft-warning"
+    },
+    {
+      "id": 5,
+      "kode": "LKR-005",
+      "nama": "Lokir Sudirman",
+      "alamat": "Jl. Jend. Sudirman Kav. 52",
+      "kota": "Jakarta Pusat",
+      "kapasitas": 200,
+      "gate": 5,
+      "pic": "Eko Prasetyo",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 6,
+      "kode": "LKR-006",
+      "nama": "Lokir Kelapa Gading",
+      "alamat": "Jl. Boulevard Raya Blok LB",
+      "kota": "Jakarta Utara",
+      "kapasitas": 140,
+      "gate": 3,
+      "pic": "Fauzi Rahman",
+      "status": "Nonaktif",
+      "statusClass": "badge badge-soft-danger"
+    },
+    {
+      "id": 7,
+      "kode": "LKR-007",
+      "nama": "Lokir Kuningan",
+      "alamat": "Jl. Prof. DR. Satrio No. 18",
+      "kota": "Jakarta Selatan",
+      "kapasitas": 110,
+      "gate": 3,
+      "pic": "Gilang Ramadhan",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 8,
+      "kode": "LKR-008",
+      "nama": "Lokir Tanjung Duren",
+      "alamat": "Jl. Tanjung Duren Barat No. 5",
+      "kota": "Jakarta Barat",
+      "kapasitas": 90,
+      "gate": 2,
+      "pic": "Hadi Subroto",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    }
   ]
 }

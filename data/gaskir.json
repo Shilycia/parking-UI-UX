@@ -1,19 +1,138 @@
 {
   "stats": {
-    "totalGate": { "value": 12, "footer": "Terdaftar di 6 lokir" },
-    "gateAktif": { "value": 10, "footer": "Beroperasi normal" },
-    "gateNonaktif": { "value": 2, "footer": "Perlu perhatian" }
+    "totalGate": {
+      "value": 12,
+      "footer": "Terdaftar di 6 lokir"
+    },
+    "gateAktif": {
+      "value": 10,
+      "footer": "Beroperasi normal"
+    },
+    "gateNonaktif": {
+      "value": 2,
+      "footer": "Perlu perhatian"
+    }
   },
   "data": [
-    { "id": 1, "nama": "Gate A1-Kemang", "kode": "GK-A1-001", "lokir": "Lokir Kemang", "tipe": "Masuk", "tipeBadge": "badge-soft-info", "mode": "Otomatis", "status": "Online", "statusBadge": "badge-soft-success", "terakhirOnline": "23 Agu 2026, 07:28" },
-    { "id": 2, "nama": "Gate A2-Kemang", "kode": "GK-A2-002", "lokir": "Lokir Kemang", "tipe": "Keluar", "tipeBadge": "badge-soft-purple", "mode": "Otomatis", "status": "Online", "statusBadge": "badge-soft-success", "terakhirOnline": "23 Agu 2026, 07:30" },
-    { "id": 3, "nama": "Gate B1-Senopati", "kode": "GS-B1-003", "lokir": "Lokir Senopati", "tipe": "Dua Arah", "tipeBadge": "badge-soft-warning", "mode": "Hybrid", "status": "Online", "statusBadge": "badge-soft-success", "terakhirOnline": "23 Agu 2026, 07:25" },
-    { "id": 4, "nama": "Gate B2-Senopati", "kode": "GS-B2-004", "lokir": "Lokir Senopati", "tipe": "Masuk", "tipeBadge": "badge-soft-info", "mode": "Manual", "status": "Maintenance", "statusBadge": "badge-soft-warning", "terakhirOnline": "21 Agu 2026, 14:10" },
-    { "id": 5, "nama": "Gate C1-Blok M", "kode": "GM-C1-005", "lokir": "Lokir Blok M", "tipe": "Keluar", "tipeBadge": "badge-soft-purple", "mode": "Otomatis", "status": "Offline", "statusBadge": "badge-soft-danger", "terakhirOnline": "19 Agu 2026, 22:45" },
-    { "id": 6, "nama": "Gate C2-Blok M", "kode": "GM-C2-006", "lokir": "Lokir Blok M", "tipe": "Masuk", "tipeBadge": "badge-soft-info", "mode": "Otomatis", "status": "Online", "statusBadge": "badge-soft-success", "terakhirOnline": "23 Agu 2026, 08:00" },
-    { "id": 7, "nama": "Gate D1-Menteng", "kode": "GN-D1-007", "lokir": "Lokir Menteng", "tipe": "Dua Arah", "tipeBadge": "badge-soft-warning", "mode": "Otomatis", "status": "Online", "statusBadge": "badge-soft-success", "terakhirOnline": "23 Agu 2026, 07:15" },
-    { "id": 8, "nama": "Gate E1-Sudirman", "kode": "GS-E1-008", "lokir": "Lokir Sudirman", "tipe": "Masuk", "tipeBadge": "badge-soft-info", "mode": "Otomatis", "status": "Online", "statusBadge": "badge-soft-success", "terakhirOnline": "23 Agu 2026, 07:45" },
-    { "id": 9, "nama": "Gate E2-Sudirman", "kode": "GS-E2-009", "lokir": "Lokir Sudirman", "tipe": "Keluar", "tipeBadge": "badge-soft-purple", "mode": "Otomatis", "status": "Online", "statusBadge": "badge-soft-success", "terakhirOnline": "23 Agu 2026, 07:48" },
-    { "id": 10, "nama": "Gate A3-Kemang", "kode": "GK-A3-010", "lokir": "Lokir Kemang", "tipe": "Dua Arah", "tipeBadge": "badge-soft-warning", "mode": "Hybrid", "status": "Online", "statusBadge": "badge-soft-success", "terakhirOnline": "23 Agu 2026, 07:55" }
+    {
+      "id": 1,
+      "nama": "Gate A1-Kemang",
+      "kode": "GK-A1-001",
+      "lokir": "Lokir Kemang",
+      "tipe": "Masuk",
+      "tipeBadge": "badge-soft-info",
+      "mode": "Otomatis",
+      "status": "Online",
+      "statusBadge": "badge-soft-success",
+      "terakhirOnline": "23 Agu 2026, 07:28"
+    },
+    {
+      "id": 2,
+      "nama": "Gate A2-Kemang",
+      "kode": "GK-A2-002",
+      "lokir": "Lokir Kemang",
+      "tipe": "Keluar",
+      "tipeBadge": "badge-soft-purple",
+      "mode": "Otomatis",
+      "status": "Online",
+      "statusBadge": "badge-soft-success",
+      "terakhirOnline": "23 Agu 2026, 07:30"
+    },
+    {
+      "id": 3,
+      "nama": "Gate B1-Senopati",
+      "kode": "GS-B1-003",
+      "lokir": "Lokir Senopati",
+      "tipe": "Dua Arah",
+      "tipeBadge": "badge-soft-warning",
+      "mode": "Hybrid",
+      "status": "Online",
+      "statusBadge": "badge-soft-success",
+      "terakhirOnline": "23 Agu 2026, 07:25"
+    },
+    {
+      "id": 4,
+      "nama": "Gate B2-Senopati",
+      "kode": "GS-B2-004",
+      "lokir": "Lokir Senopati",
+      "tipe": "Masuk",
+      "tipeBadge": "badge-soft-info",
+      "mode": "Manual",
+      "status": "Maintenance",
+      "statusBadge": "badge-soft-warning",
+      "terakhirOnline": "21 Agu 2026, 14:10"
+    },
+    {
+      "id": 5,
+      "nama": "Gate C1-Blok M",
+      "kode": "GM-C1-005",
+      "lokir": "Lokir Blok M",
+      "tipe": "Keluar",
+      "tipeBadge": "badge-soft-purple",
+      "mode": "Otomatis",
+      "status": "Offline",
+      "statusBadge": "badge-soft-danger",
+      "terakhirOnline": "19 Agu 2026, 22:45"
+    },
+    {
+      "id": 6,
+      "nama": "Gate C2-Blok M",
+      "kode": "GM-C2-006",
+      "lokir": "Lokir Blok M",
+      "tipe": "Masuk",
+      "tipeBadge": "badge-soft-info",
+      "mode": "Otomatis",
+      "status": "Online",
+      "statusBadge": "badge-soft-success",
+      "terakhirOnline": "23 Agu 2026, 08:00"
+    },
+    {
+      "id": 7,
+      "nama": "Gate D1-Menteng",
+      "kode": "GN-D1-007",
+      "lokir": "Lokir Menteng",
+      "tipe": "Dua Arah",
+      "tipeBadge": "badge-soft-warning",
+      "mode": "Otomatis",
+      "status": "Online",
+      "statusBadge": "badge-soft-success",
+      "terakhirOnline": "23 Agu 2026, 07:15"
+    },
+    {
+      "id": 8,
+      "nama": "Gate E1-Sudirman",
+      "kode": "GS-E1-008",
+      "lokir": "Lokir Sudirman",
+      "tipe": "Masuk",
+      "tipeBadge": "badge-soft-info",
+      "mode": "Otomatis",
+      "status": "Online",
+      "statusBadge": "badge-soft-success",
+      "terakhirOnline": "23 Agu 2026, 07:45"
+    },
+    {
+      "id": 9,
+      "nama": "Gate E2-Sudirman",
+      "kode": "GS-E2-009",
+      "lokir": "Lokir Sudirman",
+      "tipe": "Keluar",
+      "tipeBadge": "badge-soft-purple",
+      "mode": "Otomatis",
+      "status": "Online",
+      "statusBadge": "badge-soft-success",
+      "terakhirOnline": "23 Agu 2026, 07:48"
+    },
+    {
+      "id": 10,
+      "nama": "Gate A3-Kemang",
+      "kode": "GK-A3-010",
+      "lokir": "Lokir Kemang",
+      "tipe": "Dua Arah",
+      "tipeBadge": "badge-soft-warning",
+      "mode": "Hybrid",
+      "status": "Online",
+      "statusBadge": "badge-soft-success",
+      "terakhirOnline": "23 Agu 2026, 07:55"
+    }
   ]
 }

@@ -8,7 +8,12 @@
       "jamSelesai": "14:00",
       "durasi": "8 jam",
       "petugas": 4,
-      "petugasList": ["Agus Setiawan", "Siti Rahma", "Joko Widodo", "Rian Hidayat"],
+      "petugasList": [
+        "Agus Setiawan",
+        "Siti Rahma",
+        "Joko Widodo",
+        "Rian Hidayat"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-sun",
       "iconBg": "var(--sp-warning-bg)",
@@ -22,7 +27,12 @@
       "jamSelesai": "22:00",
       "durasi": "8 jam",
       "petugas": 4,
-      "petugasList": ["Eko Prasetyo", "Budi Santoso", "Fajar Nugraha", "Rizal Pratama"],
+      "petugasList": [
+        "Eko Prasetyo",
+        "Budi Santoso",
+        "Fajar Nugraha",
+        "Rizal Pratama"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-cloud-sun",
       "iconBg": "var(--sp-info-bg)",
@@ -36,7 +46,11 @@
       "jamSelesai": "06:00",
       "durasi": "8 jam",
       "petugas": 3,
-      "petugasList": ["Gunawan Santoso", "Hendra Wijaya", "Farhan Maulana"],
+      "petugasList": [
+        "Gunawan Santoso",
+        "Hendra Wijaya",
+        "Farhan Maulana"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-moon",
       "iconBg": "var(--sp-purple-bg)",
@@ -50,7 +64,10 @@
       "jamSelesai": "16:00",
       "durasi": "8 jam",
       "petugas": 2,
-      "petugasList": ["Indra Pratama", "Doni Prasetyo"],
+      "petugasList": [
+        "Indra Pratama",
+        "Doni Prasetyo"
+      ],
       "status": "Nonaktif",
       "icon": "fa-solid fa-calendar-day",
       "iconBg": "var(--sp-danger-bg)",
@@ -64,7 +81,12 @@
       "jamSelesai": "14:00",
       "durasi": "8 jam",
       "petugas": 4,
-      "petugasList": ["Ahmad Fauzi", "Candra Wijaya", "Dimas Pratama", "Surya Saputra"],
+      "petugasList": [
+        "Ahmad Fauzi",
+        "Candra Wijaya",
+        "Dimas Pratama",
+        "Surya Saputra"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-sun",
       "iconBg": "var(--sp-warning-bg)",
@@ -78,7 +100,11 @@
       "jamSelesai": "22:00",
       "durasi": "8 jam",
       "petugas": 3,
-      "petugasList": ["Dewi Lestari", "Anita Wijaya", "Bambang Supriyanto"],
+      "petugasList": [
+        "Dewi Lestari",
+        "Anita Wijaya",
+        "Bambang Supriyanto"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-cloud-sun",
       "iconBg": "var(--sp-info-bg)",
@@ -92,7 +118,11 @@
       "jamSelesai": "14:00",
       "durasi": "8 jam",
       "petugas": 3,
-      "petugasList": ["Ratna Sari", "Gunawan Santoso", "Rian Hidayat"],
+      "petugasList": [
+        "Ratna Sari",
+        "Gunawan Santoso",
+        "Rian Hidayat"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-sun",
       "iconBg": "var(--sp-warning-bg)",
@@ -106,7 +136,12 @@
       "jamSelesai": "22:00",
       "durasi": "8 jam",
       "petugas": 4,
-      "petugasList": ["Candra Wijaya", "Hendra Wijaya", "Maya Sartika", "Rizal Pratama"],
+      "petugasList": [
+        "Candra Wijaya",
+        "Hendra Wijaya",
+        "Maya Sartika",
+        "Rizal Pratama"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-cloud-sun",
       "iconBg": "var(--sp-info-bg)",
@@ -120,7 +155,11 @@
       "jamSelesai": "06:00",
       "durasi": "8 jam",
       "petugas": 3,
-      "petugasList": ["Joko Widodo", "Eko Prasetyo", "Agus Setiawan"],
+      "petugasList": [
+        "Joko Widodo",
+        "Eko Prasetyo",
+        "Agus Setiawan"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-moon",
       "iconBg": "var(--sp-purple-bg)",
@@ -134,7 +173,13 @@
       "jamSelesai": "14:00",
       "durasi": "8 jam",
       "petugas": 5,
-      "petugasList": ["Fajar Nugroho", "Indra Pratama", "Farhan Maulana", "Citra Kirana", "Doni Prasetyo"],
+      "petugasList": [
+        "Fajar Nugroho",
+        "Indra Pratama",
+        "Farhan Maulana",
+        "Citra Kirana",
+        "Doni Prasetyo"
+      ],
       "status": "Aktif",
       "icon": "fa-solid fa-sun",
       "iconBg": "var(--sp-warning-bg)",

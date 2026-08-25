@@ -1,14 +1,94 @@
 {
   "data": [
-    { "plat": "B 1234 XYZ", "lokir": "Lokir Kemang", "masuk": "08:12", "keluar": "10:45", "durasi": "2j 33m", "status": "Selesai", "statusClass": "badge-soft-success" },
-    { "plat": "B 5678 ABC", "lokir": "Lokir Senopati", "masuk": "08:40", "keluar": "—", "durasi": "—", "status": "Masih Parkir", "statusClass": "badge-soft-warning" },
-    { "plat": "B 9012 QWE", "lokir": "Lokir Blok M", "masuk": "09:02", "keluar": "09:58", "durasi": "56m", "status": "Selesai", "statusClass": "badge-soft-success" },
-    { "plat": "B 3345 LOP", "lokir": "Lokir Kemang", "masuk": "09:15", "keluar": "—", "durasi": "—", "status": "Masih Parkir", "statusClass": "badge-soft-warning" },
-    { "plat": "B 7788 UIO", "lokir": "Lokir Menteng", "masuk": "07:55", "keluar": "08:40", "durasi": "45m", "status": "Selesai", "statusClass": "badge-soft-success" },
-    { "plat": "B 4432 PLM", "lokir": "Lokir Sudirman", "masuk": "08:50", "keluar": "11:20", "durasi": "2j 30m", "status": "Selesai", "statusClass": "badge-soft-success" },
-    { "plat": "B 8899 ZXC", "lokir": "Lokir Kemang", "masuk": "09:30", "keluar": "12:15", "durasi": "2j 45m", "status": "Selesai", "statusClass": "badge-soft-success" },
-    { "plat": "B 2233 TYU", "lokir": "Lokir Senopati", "masuk": "09:45", "keluar": "—", "durasi": "—", "status": "Masih Parkir", "statusClass": "badge-soft-warning" },
-    { "plat": "B 6655 GHK", "lokir": "Lokir Blok M", "masuk": "10:00", "keluar": "11:30", "durasi": "1j 30m", "status": "Selesai", "statusClass": "badge-soft-success" },
-    { "plat": "B 1144 VBN", "lokir": "Lokir Sudirman", "masuk": "10:15", "keluar": "—", "durasi": "—", "status": "Masih Parkir", "statusClass": "badge-soft-warning" }
+    {
+      "plat": "B 1234 XYZ",
+      "lokir": "Lokir Kemang",
+      "masuk": "08:12",
+      "keluar": "10:45",
+      "durasi": "2j 33m",
+      "status": "Selesai",
+      "statusClass": "badge-soft-success"
+    },
+    {
+      "plat": "B 5678 ABC",
+      "lokir": "Lokir Senopati",
+      "masuk": "08:40",
+      "keluar": "—",
+      "durasi": "—",
+      "status": "Masih Parkir",
+      "statusClass": "badge-soft-warning"
+    },
+    {
+      "plat": "B 9012 QWE",
+      "lokir": "Lokir Blok M",
+      "masuk": "09:02",
+      "keluar": "09:58",
+      "durasi": "56m",
+      "status": "Selesai",
+      "statusClass": "badge-soft-success"
+    },
+    {
+      "plat": "B 3345 LOP",
+      "lokir": "Lokir Kemang",
+      "masuk": "09:15",
+      "keluar": "—",
+      "durasi": "—",
+      "status": "Masih Parkir",
+      "statusClass": "badge-soft-warning"
+    },
+    {
+      "plat": "B 7788 UIO",
+      "lokir": "Lokir Menteng",
+      "masuk": "07:55",
+      "keluar": "08:40",
+      "durasi": "45m",
+      "status": "Selesai",
+      "statusClass": "badge-soft-success"
+    },
+    {
+      "plat": "B 4432 PLM",
+      "lokir": "Lokir Sudirman",
+      "masuk": "08:50",
+      "keluar": "11:20",
+      "durasi": "2j 30m",
+      "status": "Selesai",
+      "statusClass": "badge-soft-success"
+    },
+    {
+      "plat": "B 8899 ZXC",
+      "lokir": "Lokir Kemang",
+      "masuk": "09:30",
+      "keluar": "12:15",
+      "durasi": "2j 45m",
+      "status": "Selesai",
+      "statusClass": "badge-soft-success"
+    },
+    {
+      "plat": "B 2233 TYU",
+      "lokir": "Lokir Senopati",
+      "masuk": "09:45",
+      "keluar": "—",
+      "durasi": "—",
+      "status": "Masih Parkir",
+      "statusClass": "badge-soft-warning"
+    },
+    {
+      "plat": "B 6655 GHK",
+      "lokir": "Lokir Blok M",
+      "masuk": "10:00",
+      "keluar": "11:30",
+      "durasi": "1j 30m",
+      "status": "Selesai",
+      "statusClass": "badge-soft-success"
+    },
+    {
+      "plat": "B 1144 VBN",
+      "lokir": "Lokir Sudirman",
+      "masuk": "10:15",
+      "keluar": "—",
+      "durasi": "—",
+      "status": "Masih Parkir",
+      "statusClass": "badge-soft-warning"
+    }
   ]
 }

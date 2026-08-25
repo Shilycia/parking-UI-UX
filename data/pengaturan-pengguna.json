@@ -1,14 +1,74 @@
 {
   "data": [
-    { "nama": "Budi Pratama", "email": "budi.p@soulparking.id", "peran": "Admin Lokir", "lokir": "Lokir Kemang", "status": "Aktif" },
-    { "nama": "Siti Rahma", "email": "siti.r@soulparking.id", "peran": "Operator Lapangan", "lokir": "Lokir Kemang", "status": "Aktif" },
-    { "nama": "Rian Hidayat", "email": "rian.h@soulparking.id", "peran": "Kasir", "lokir": "Lokir Senopati", "status": "Aktif" },
-    { "nama": "Ahmad Fauzi", "email": "ahmad.f@soulparking.id", "peran": "Admin Lokir", "lokir": "Lokir Blok M", "status": "Aktif" },
-    { "nama": "Dewi Lestari", "email": "dewi.l@soulparking.id", "peran": "Operator Lapangan", "lokir": "Lokir Menteng", "status": "Aktif" },
-    { "nama": "Fajar Nugroho", "email": "fajar.n@soulparking.id", "peran": "Admin Lokir", "lokir": "Lokir Sudirman", "status": "Aktif" },
-    { "nama": "Gunawan Santoso", "email": "gunawan.s@soulparking.id", "peran": "Operator Lapangan", "lokir": "Lokir Senopati", "status": "Aktif" },
-    { "nama": "Hendra Wijaya", "email": "hendra.w@soulparking.id", "peran": "Kasir", "lokir": "Lokir Blok M", "status": "Aktif" },
-    { "nama": "Indra Pratama", "email": "indra.p@soulparking.id", "peran": "Operator Lapangan", "lokir": "Lokir Sudirman", "status": "Aktif" },
-    { "nama": "Joko Widodo", "email": "joko.w@soulparking.id", "peran": "Operator Lapangan", "lokir": "Lokir Kemang", "status": "Aktif" }
+    {
+      "nama": "Budi Pratama",
+      "email": "budi.p@soulparking.id",
+      "peran": "Admin Lokir",
+      "lokir": "Lokir Kemang",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Siti Rahma",
+      "email": "siti.r@soulparking.id",
+      "peran": "Operator Lapangan",
+      "lokir": "Lokir Kemang",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Rian Hidayat",
+      "email": "rian.h@soulparking.id",
+      "peran": "Kasir",
+      "lokir": "Lokir Senopati",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Ahmad Fauzi",
+      "email": "ahmad.f@soulparking.id",
+      "peran": "Admin Lokir",
+      "lokir": "Lokir Blok M",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Dewi Lestari",
+      "email": "dewi.l@soulparking.id",
+      "peran": "Operator Lapangan",
+      "lokir": "Lokir Menteng",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Fajar Nugroho",
+      "email": "fajar.n@soulparking.id",
+      "peran": "Admin Lokir",
+      "lokir": "Lokir Sudirman",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Gunawan Santoso",
+      "email": "gunawan.s@soulparking.id",
+      "peran": "Operator Lapangan",
+      "lokir": "Lokir Senopati",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Hendra Wijaya",
+      "email": "hendra.w@soulparking.id",
+      "peran": "Kasir",
+      "lokir": "Lokir Blok M",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Indra Pratama",
+      "email": "indra.p@soulparking.id",
+      "peran": "Operator Lapangan",
+      "lokir": "Lokir Sudirman",
+      "status": "Aktif"
+    },
+    {
+      "nama": "Joko Widodo",
+      "email": "joko.w@soulparking.id",
+      "peran": "Operator Lapangan",
+      "lokir": "Lokir Kemang",
+      "status": "Aktif"
+    }
   ]
 }
