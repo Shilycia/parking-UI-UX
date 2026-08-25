@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Member — Soul Parking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="swal-helper.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body x-data="laporanMemberApp()" x-cloak>
+    <!-- --- Page Header --- -->
+    <div class="page-header d-flex justify-content-between align-items-center animate-in">
+        <div>
+            <div class="page-eyebrow">Pelaporan</div>
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="page-title">Laporan Member</h1>
+                <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
+                    <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
+                </span>
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-brand btn-sm" @click="exportData()">
+                <i class="fa-solid fa-download me-1"></i> Export Data
+            </button>
+        </div>
+    </div>
+
+    <!-- --- Stat Cards --- -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 animate-in animate-in-delay-1">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Total Member</div>
+                        <div class="stat-value" style="color: var(--sp-dark);" x-text="filteredByLokir.length * 128">1.284</div>
+                    </div>
+                    <div class="stat-icon" style="color: var(--sp-accent);"><i class="fa-solid fa-id-card"></i></div>
+                </div>
+                <div class="stat-footer" style="background: var(--sp-accent-bg); color: var(--sp-accent);">
+                    <i class="fa-solid fa-arrow-up me-1"></i> +5.2% dari bulan lalu
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-2">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Member Aktif</div>
+                        <div class="stat-value text-sp-success" x-text="filteredByLokir.filter(d => d.status === 'Aktif').length * 110">1.102</div>
+                    </div>
+                    <div class="stat-icon text-sp-success"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+                <div class="stat-footer bg-success-soft">
+                    <i class="fa-solid fa-check me-1"></i> 85.8% aktif
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-3">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Member Expired</div>
+                        <div class="stat-value text-sp-danger" x-text="filteredByLokir.filter(d => d.status === 'Expired').length * 14">142</div>
+                    </div>
+                    <div class="stat-icon text-sp-danger"><i class="fa-solid fa-circle-xmark"></i></div>
+                </div>
+                <div class="stat-footer bg-danger-soft">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i> Perlu perpanjangan
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-4">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Member Baru</div>
+                        <div class="stat-value text-sp-info" x-text="Math.round(filteredByLokir.length * 6.8)">68</div>
+                    </div>
+                    <div class="stat-icon text-sp-info"><i class="fa-solid fa-user-plus"></i></div>
+                </div>
+                <div class="stat-footer bg-info-soft">
+                    <i class="fa-solid fa-arrow-up me-1"></i> +14% bulan ini
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Content Card --- -->
+    <div class="content-card animate-in animate-in-delay-4" style="padding: 0;">
+        <!-- --- Toolbar --- -->
+        <div class="toolbar">
+            <div class="d-flex gap-2 flex-wrap">
+                <div class="input-group" style="max-width: 260px;">
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" class="form-control" placeholder="Cari nama, plat..." x-model="search" @input="currentPage = 1">
+                </div>
+                <select class="form-select" style="max-width: 160px;" x-model="filterTipe" @change="currentPage = 1">
+                    <option value="">Semua Tipe</option>
+                    <option value="Bulanan">Bulanan</option>
+                    <option value="Tahunan">Tahunan</option>
+                </select>
+                <select class="form-select" style="max-width: 160px;" x-model="filterStatus" @change="currentPage = 1">
+                    <option value="">Semua Status</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Expired">Expired</option>
+                    <option value="Hampir Habis">Hampir Habis</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- --- Table --- -->
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">No</th>
+                        <th>Nama Member</th>
+                        <th>No. Plat</th>
+                        <th>Tipe Member</th>
+                        <th>Lokir</th>
+                        <th>Mulai Berlaku</th>
+                        <th>Berakhir</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="(item, idx) in paginatedData" :key="item.id">
+                        <tr>
+                            <td class="ps-4 fw-medium" x-text="(currentPage - 1) * pageSize + idx + 1"></td>
+                            <td class="fw-semibold text-dark" x-text="item.nama"></td>
+                            <td class="fw-medium text-sp-accent" x-text="item.plat"></td>
+                            <td>
+                                <span :class="item.tipeClass" x-text="item.tipe"></span>
+                            </td>
+                            <td x-text="item.lokir"></td>
+                            <td class="text-muted" style="font-size: 12.5px;" x-text="item.mulai"></td>
+                            <td class="text-muted" style="font-size: 12.5px;" x-text="item.berakhir"></td>
+                            <td>
+                                <span :class="item.statusClass" x-text="item.status"></span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="d-flex gap-1 justify-content-end">
+                                    <button class="btn btn-sm btn-light text-sp-accent" title="Detail Member" @click="openDetail(item)">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-danger" title="Hapus Member" @click="deleteItem(item)">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    <template x-if="paginatedData.length === 0">
+                        <tr>
+                            <td colspan="9" class="text-center py-4 text-muted">
+                                Tidak ada member terdaftar untuk lokasi ini.
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- --- Table Footer Pagination --- -->
+        <div class="table-footer p-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-muted small">
+            <div>
+                Menampilkan <strong x-text="filteredData.length === 0 ? 0 : ((currentPage - 1) * pageSize + 1)"></strong> - <strong x-text="Math.min(currentPage * pageSize, filteredData.length)"></strong> dari <strong x-text="filteredData.length"></strong> member
+            </div>
+            <nav x-show="totalPages > 1">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item" :class="{ 'disabled': currentPage === 1 }">
+                        <a class="page-link" href="javascript:void(0)" @click="prevPage()"><i class="fa-solid fa-chevron-left" style="font-size: 11px;"></i></a>
+                    </li>
+                    <template x-for="p in totalPages" :key="p">
+                        <li class="page-item" :class="{ 'active': currentPage === p }">
+                            <a class="page-link" href="javascript:void(0)" @click="setPage(p)" x-text="p"></a>
+                        </li>
+                    </template>
+                    <li class="page-item" :class="{ 'disabled': currentPage === totalPages }">
+                        <a class="page-link" href="javascript:void(0)" @click="nextPage()"><i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- --- Modal Detail Member --- -->
+    <template x-if="detailModal && selectedMember">
+        <div class="sp-modal-backdrop" @click.self="detailModal = false">
+            <div class="sp-modal">
+                <div class="sp-modal-header">
+                    <h5 class="sp-modal-title"><i class="fa-solid fa-id-card text-sp-accent"></i> Detail Member</h5>
+                    <button class="sp-modal-close" @click="detailModal = false"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sp-modal-body">
+                    <div class="p-3 bg-light rounded mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span :class="selectedMember.tipeClass" x-text="selectedMember.tipe"></span>
+                            <span :class="selectedMember.statusClass" x-text="selectedMember.status"></span>
+                        </div>
+                        <div class="fw-bold text-dark fs-5" x-text="selectedMember.nama"></div>
+                        <div class="text-sp-accent fw-bold" x-text="selectedMember.plat"></div>
+                    </div>
+                    <div class="row g-2 small">
+                        <div class="col-6 text-muted">Lokir Akses:</div>
+                        <div class="col-6 fw-semibold text-end" x-text="selectedMember.lokir"></div>
+                        <div class="col-6 text-muted">Mulai Berlaku:</div>
+                        <div class="col-6 fw-semibold text-end" x-text="selectedMember.mulai"></div>
+                        <div class="col-6 text-muted">Berakhir:</div>
+                        <div class="col-6 fw-semibold text-end" x-text="selectedMember.berakhir"></div>
+                    </div>
+                </div>
+                <div class="sp-modal-footer">
+                    <button type="button" class="btn btn-sm btn-light" @click="detailModal = false">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- --- Toast Notification --- -->
+    <template x-if="toast.show">
+        <div class="sp-toast" :class="'sp-toast-' + toast.type">
+            <i class="fa-solid fa-circle-check"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </template>
+
+    <script>
+        function laporanMemberApp() {
+            return {
+                search: '',
+                filterTipe: '',
+                filterStatus: '',
+                selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
+                currentPage: 1,
+                pageSize: 5,
+                detailModal: false,
+                selectedMember: null,
+                toast: { show: false, message: '', type: 'success' },
+                stats: {
+                    totalMember: { value: "1.284", footer: "+5.2% dari bulan lalu" },
+                    memberAktif: { value: "1.102", footer: "85.8% dari total member" },
+                    memberExpired: { value: "142", footer: "11.1% dari total member" },
+                    memberBaru: { value: "68", footer: "+14% dari bulan lalu" }
+                },
+                data: [],
+                async init() {
+                    try {
+                        const res = await fetch('../data/laporan-member.json');
+                        if (res.ok) {
+                            const json = await res.json();
+                            if (json.stats) this.stats = json.stats;
+                            if (json.data) this.data = json.data;
+                        }
+                    } catch (e) {
+                        console.warn('Loaded fallback data for Laporan Member');
+                    }
+
+                    window.addEventListener('message', (event) => {
+                        if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
+                            this.selectedLokir = event.data.lokir;
+                            this.currentPage = 1;
+                        }
+                    });
+                },
+                showToast(message, type = 'success') {
+                    this.toast = { show: true, message, type };
+                    setTimeout(() => { this.toast.show = false; }, 3000);
+                },
+                exportData() {
+                    this.showToast('Data member berhasil diexport ke CSV/Excel!', 'success');
+                },
+                openDetail(item) {
+                    this.selectedMember = item;
+                    this.detailModal = true;
+                },
+                async deleteItem(item) {
+                    const res = await SPAlert.confirmDelete('Hapus Data Member?', `Apakah Anda yakin ingin menghapus data member "${item.nama}" (${item.plat})?`);
+                    if (res.isConfirmed) {
+                        this.data = this.data.filter(d => d.id !== item.id);
+                        this.showToast(`Member ${item.nama} telah dihapus.`, 'danger');
+                    }
+                },
+                setPage(p) {
+                    if (p >= 1 && p <= this.totalPages) this.currentPage = p;
+                },
+                prevPage() {
+                    if (this.currentPage > 1) this.currentPage--;
+                },
+                nextPage() {
+                    if (this.currentPage < this.totalPages) this.currentPage++;
+                },
+                get filteredByLokir() {
+                    return this.data.filter(item => {
+                        return !this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta' || item.lokir.toLowerCase().includes(this.selectedLokir.toLowerCase()) || this.selectedLokir.toLowerCase().includes(item.lokir.toLowerCase());
+                    });
+                },
+                get filteredData() {
+                    return this.filteredByLokir.filter(item => {
+                        const matchSearch = this.search === '' ||
+                            item.nama.toLowerCase().includes(this.search.toLowerCase()) ||
+                            item.plat.toLowerCase().includes(this.search.toLowerCase());
+                        const matchTipe = this.filterTipe === '' || item.tipe === this.filterTipe;
+                        const matchStatus = this.filterStatus === '' || item.status === this.filterStatus;
+                        return matchSearch && matchTipe && matchStatus;
+                    });
+                },
+                get totalPages() {
+                    return Math.ceil(this.filteredData.length / this.pageSize) || 1;
+                },
+                get paginatedData() {
+                    if (this.currentPage > this.totalPages) this.currentPage = 1;
+                    const start = (this.currentPage - 1) * this.pageSize;
+                    return this.filteredData.slice(start, start + this.pageSize);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

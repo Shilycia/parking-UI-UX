@@ -1,0 +1,19 @@
+{
+  "stats": {
+    "pendapatanHariIni": { "value": "Rp 12.480.000", "trend": "+8,2%", "footer": "+8,2% dari kemarin" },
+    "pendapatanBulanIni": { "value": "Rp 348.920.000", "trend": "+12,5%", "footer": "+12,5% dari bulan lalu" },
+    "rataRata": { "value": "Rp 5.750", "trend": "-1,1%", "footer": "-1,1% dari bulan lalu" }
+  },
+  "data": [
+    { "tanggal": "24 Agu 2026", "lokir": "Lokir Kemang", "transaksi": "245", "metode": "QRIS", "pendapatan": "Rp 3.680.000" },
+    { "tanggal": "24 Agu 2026", "lokir": "Lokir Senopati", "transaksi": "190", "metode": "QRIS", "pendapatan": "Rp 2.450.000" },
+    { "tanggal": "23 Agu 2026", "lokir": "Lokir Blok M", "transaksi": "310", "metode": "e-Money", "pendapatan": "Rp 4.650.000" },
+    { "tanggal": "23 Agu 2026", "lokir": "Lokir Sudirman", "transaksi": "380", "metode": "QRIS", "pendapatan": "Rp 5.720.000" },
+    { "tanggal": "23 Agu 2026", "lokir": "Lokir Menteng", "transaksi": "145", "metode": "Tunai", "pendapatan": "Rp 1.850.000" },
+    { "tanggal": "22 Agu 2026", "lokir": "Lokir Kemang", "transaksi": "214", "metode": "QRIS", "pendapatan": "Rp 3.210.000" },
+    { "tanggal": "22 Agu 2026", "lokir": "Lokir Senopati", "transaksi": "178", "metode": "Tunai", "pendapatan": "Rp 2.005.000" },
+    { "tanggal": "21 Agu 2026", "lokir": "Lokir Blok M", "transaksi": "260", "metode": "QRIS", "pendapatan": "Rp 3.980.000" },
+    { "tanggal": "21 Agu 2026", "lokir": "Lokir Menteng", "transaksi": "130", "metode": "e-Money", "pendapatan": "Rp 1.620.000" },
+    { "tanggal": "21 Agu 2026", "lokir": "Lokir Sudirman", "transaksi": "320", "metode": "QRIS", "pendapatan": "Rp 4.800.000" }
+  ]
+}

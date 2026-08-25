@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Pendapatan — Soul Parking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body x-data="laporanPendapatanData()" x-cloak>
+    <div class="page-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <div class="page-eyebrow text-uppercase text-muted fw-bold small tracking-wide">Pelaporan</div>
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="page-title h3 fw-bold mb-0 text-dark">Laporan Pendapatan</h1>
+                <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
+                    <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
+                </span>
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-brand btn-sm d-flex align-items-center gap-2" @click="exportData()">
+                <i class="fa-solid fa-download"></i> Export Data
+            </button>
+        </div>
+    </div>
+
+    <!-- --- Stats --- -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="card-body">
+                    <div class="stat-label">Pendapatan Hari Ini</div>
+                    <div class="stat-value text-success" x-text="stats.hariIni">Rp 12.480.000</div>
+                    <div class="stat-footer bg-success-soft text-success">
+                        <i class="fa-solid fa-arrow-trend-up me-1"></i> +8,2% dari kemarin
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="card-body">
+                    <div class="stat-label">Pendapatan Bulan Ini</div>
+                    <div class="stat-value text-sp-accent" x-text="stats.bulanIni">Rp 348.920.000</div>
+                    <div class="stat-footer" style="background: var(--sp-accent-bg); color: var(--sp-accent);">
+                        <i class="fa-solid fa-arrow-trend-up me-1"></i> +12,5% dari bulan lalu
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="card-body">
+                    <div class="stat-label">Rata-rata / Kendaraan</div>
+                    <div class="stat-value text-dark" x-text="stats.rataRata">Rp 5.750</div>
+                    <div class="stat-footer bg-warning-soft text-warning">
+                        <i class="fa-solid fa-arrow-trend-down me-1"></i> -1,1% dari bulan lalu
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Table Card --- -->
+    <div class="content-card overflow-hidden">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h6 class="fw-bold mb-0 text-dark">Rincian Transaksi Pendapatan</h6>
+            <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" style="width: 140px;" x-model="filterMetode" @change="currentPage = 1">
+                    <option value="">Semua Metode</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="e-Money">e-Money</option>
+                    <option value="Tunai">Tunai</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light text-muted small text-uppercase">
+                    <tr>
+                        <th class="ps-4 fw-semibold py-3">Tanggal</th>
+                        <th class="fw-semibold py-3">Lokir</th>
+                        <th class="fw-semibold py-3">Jumlah Transaksi</th>
+                        <th class="fw-semibold py-3">Metode Pembayaran</th>
+                        <th class="pe-4 fw-semibold py-3 text-end">Total Pendapatan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="(row, index) in paginatedData" :key="index">
+                        <tr>
+                            <td class="ps-4 text-muted" x-text="row.tanggal"></td>
+                            <td class="fw-medium text-dark" x-text="row.lokir"></td>
+                            <td class="text-muted" x-text="row.transaksi + ' Transaksi'"></td>
+                            <td>
+                                <span class="badge" :class="{
+                                    'badge-soft-info': row.metode === 'QRIS',
+                                    'badge-soft-purple': row.metode === 'e-Money',
+                                    'badge-soft-success': row.metode === 'Tunai'
+                                }" x-text="row.metode"></span>
+                            </td>
+                            <td class="pe-4 text-end fw-semibold text-dark" x-text="row.pendapatan"></td>
+                        </tr>
+                    </template>
+                    <template x-if="paginatedData.length === 0">
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">
+                                Tidak ada transaksi pendapatan untuk lokasi ini.
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- --- Table Footer Pagination --- -->
+        <div class="table-footer p-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-muted small">
+            <div>
+                Menampilkan <strong x-text="filteredData.length === 0 ? 0 : ((currentPage - 1) * pageSize + 1)"></strong> - <strong x-text="Math.min(currentPage * pageSize, filteredData.length)"></strong> dari <strong x-text="filteredData.length"></strong> catatan
+            </div>
+            <nav x-show="totalPages > 1">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item" :class="{ 'disabled': currentPage === 1 }">
+                        <a class="page-link" href="javascript:void(0)" @click="prevPage()"><i class="fa-solid fa-chevron-left" style="font-size: 11px;"></i></a>
+                    </li>
+                    <template x-for="p in totalPages" :key="p">
+                        <li class="page-item" :class="{ 'active': currentPage === p }">
+                            <a class="page-link" href="javascript:void(0)" @click="setPage(p)" x-text="p"></a>
+                        </li>
+                    </template>
+                    <li class="page-item" :class="{ 'disabled': currentPage === totalPages }">
+                        <a class="page-link" href="javascript:void(0)" @click="nextPage()"><i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- --- Toast Notification --- -->
+    <template x-if="toast.show">
+        <div class="sp-toast" :class="'sp-toast-' + toast.type">
+            <i class="fa-solid fa-circle-check"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </template>
+
+    <script>
+        function laporanPendapatanData() {
+            return {
+                filterMetode: '',
+                selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
+                currentPage: 1,
+                pageSize: 5,
+                toast: { show: false, message: '', type: 'success' },
+                stats: {
+                    hariIni: "Rp 12.480.000",
+                    bulanIni: "Rp 348.920.000",
+                    rataRata: "Rp 5.750"
+                },
+                rows: [],
+                async init() {
+                    try {
+                        const res = await fetch('../data/laporan-pendapatan.json');
+                        if (res.ok) {
+                            const json = await res.json();
+                            if (json.data) this.rows = json.data;
+                        }
+                    } catch (e) {
+                        console.warn('Loaded fallback data for Laporan Pendapatan');
+                    }
+
+                    window.addEventListener('message', (event) => {
+                        if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
+                            this.selectedLokir = event.data.lokir;
+                            this.currentPage = 1;
+                            this.updateStats();
+                        }
+                    });
+                },
+                updateStats() {
+                    if (!this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta') {
+                        this.stats.hariIni = "Rp 12.480.000";
+                        this.stats.bulanIni = "Rp 348.920.000";
+                        this.stats.rataRata = "Rp 5.750";
+                    } else {
+                        const factor = this.filteredByLokir.length;
+                        this.stats.hariIni = `Rp ${(factor * 1.85).toFixed(3).replace('.', ',')}0.000`;
+                        this.stats.bulanIni = `Rp ${(factor * 48.5).toFixed(3).replace('.', ',')}0.000`;
+                        this.stats.rataRata = "Rp 5.500";
+                    }
+                },
+                showToast(message, type = 'success') {
+                    this.toast = { show: true, message, type };
+                    setTimeout(() => { this.toast.show = false; }, 3000);
+                },
+                exportData() {
+                    this.showToast('Laporan pendapatan berhasil diexport ke format XLSX/CSV!', 'success');
+                },
+                setPage(p) {
+                    if (p >= 1 && p <= this.totalPages) this.currentPage = p;
+                },
+                prevPage() {
+                    if (this.currentPage > 1) this.currentPage--;
+                },
+                nextPage() {
+                    if (this.currentPage < this.totalPages) this.currentPage++;
+                },
+                get filteredByLokir() {
+                    return this.rows.filter(r => {
+                        return !this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta' || r.lokir.toLowerCase().includes(this.selectedLokir.toLowerCase()) || this.selectedLokir.toLowerCase().includes(r.lokir.toLowerCase());
+                    });
+                },
+                get filteredData() {
+                    return this.filteredByLokir.filter(r => {
+                        const matchMetode = this.filterMetode === '' || r.metode === this.filterMetode;
+                        return matchMetode;
+                    });
+                },
+                get totalPages() {
+                    return Math.ceil(this.filteredData.length / this.pageSize) || 1;
+                },
+                get paginatedData() {
+                    if (this.currentPage > this.totalPages) this.currentPage = 1;
+                    const start = (this.currentPage - 1) * this.pageSize;
+                    return this.filteredData.slice(start, start + this.pageSize);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

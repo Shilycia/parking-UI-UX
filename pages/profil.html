@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pengguna — Soul Parking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="swal-helper.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .profile-cover {
+            height: 160px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #ea580c 100%);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            position: relative;
+            padding: 20px;
+        }
+        .profile-avatar-wrap {
+            position: relative;
+            margin-top: -65px;
+            margin-left: 32px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .profile-avatar {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: var(--shadow-lg);
+            object-fit: cover;
+            background: #ffffff;
+        }
+        .avatar-badge-status {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 20px;
+            height: 20px;
+            background: #10b981;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+        }
+        .profile-info-bar {
+            padding: 16px 32px 24px 32px;
+        }
+        .nav-profile-tabs {
+            border-top: 1px solid var(--sp-border-light);
+            padding: 0 32px;
+            gap: 28px;
+            background: #ffffff;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+        .nav-profile-tab {
+            padding: 16px 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--sp-text-light);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-bottom: 2.5px solid transparent;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-profile-tab:hover {
+            color: var(--sp-dark);
+        }
+        .nav-profile-tab.active {
+            color: var(--sp-accent);
+            border-bottom-color: var(--sp-accent);
+        }
+        .session-item {
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            background: var(--sp-bg);
+            border: 1px solid var(--sp-border-light);
+            margin-bottom: 12px;
+        }
+        .privilege-chip {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid var(--sp-border);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            margin-right: 8px;
+        }
+        .preference-row {
+            padding: 20px 24px;
+            border: 1px solid var(--sp-border);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            background: #ffffff;
+            transition: border-color var(--transition);
+        }
+        .preference-row:hover {
+            border-color: var(--sp-accent-light);
+        }
+        .stat-item-row {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--sp-border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stat-item-row:last-child {
+            border-bottom: none;
+            padding-bottom: 4px;
+        }
+        .btn-action-panel {
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            transition: all var(--transition);
+        }
+    </style>
+</head>
+<body x-data="profilApp()" x-cloak>
+    <!-- --- Page Header --- -->
+    <div class="page-header d-flex justify-content-between align-items-center animate-in mb-4">
+        <div>
+            <div class="page-eyebrow">Pengaturan Akun</div>
+            <h1 class="page-title">Profil Pengguna &amp; Keamanan</h1>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge badge-soft-success py-2 px-3">
+                <i class="fa-solid fa-circle-check me-1"></i> Akun Terverifikasi
+            </span>
+        </div>
+    </div>
+
+    <!-- --- Main Profile Card --- -->
+    <div class="content-card p-0 mb-4 animate-in">
+        <!-- --- Cover Banner --- -->
+        <div class="profile-cover d-flex justify-content-end align-items-start">
+            <button class="btn btn-sm btn-light bg-white bg-opacity-90 text-dark fw-medium border-0 px-3 py-2 shadow-sm" @click="changeCoverPhoto()">
+                <i class="fa-solid fa-camera me-1 text-sp-accent"></i> Ganti Banner
+            </button>
+        </div>
+
+        <!-- --- Profile Bar --- -->
+        <div class="profile-info-bar d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-4">
+            <div class="d-flex flex-column flex-sm-row align-items-sm-end gap-4">
+                <div class="profile-avatar-wrap">
+                    <img :src="`https://ui-avatars.com/api/?name=${encodeURIComponent(user.nama)}&background=f97316&color=fff&size=128&font-size=0.38&bold=true`" class="profile-avatar" alt="Avatar">
+                    <span class="avatar-badge-status" title="Status: Online"></span>
+                </div>
+                <div class="mb-2">
+                    <div class="d-flex align-items-center gap-3 flex-wrap mb-2">
+                        <h3 class="fw-bold text-dark mb-0 fs-4" x-text="user.nama"></h3>
+                        <span class="badge badge-soft-danger px-3 py-1"><i class="fa-solid fa-user-shield me-1"></i> <span x-text="user.peran"></span></span>
+                    </div>
+                    <div class="text-muted small d-flex align-items-center gap-4 flex-wrap mt-2">
+                        <span><i class="fa-regular fa-envelope me-1 text-sp-accent"></i> <span x-text="user.email"></span></span>
+                        <span><i class="fa-solid fa-id-badge me-1 text-sp-info"></i> ID: <span x-text="user.idUser"></span></span>
+                        <span><i class="fa-solid fa-location-dot me-1 text-sp-accent"></i> <span x-text="user.lokasiUtama"></span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex gap-3 mb-2 flex-shrink-0">
+                <button class="btn btn-light px-4 py-2" @click="resetForm()">
+                    <i class="fa-solid fa-rotate-left me-1"></i> Batal
+                </button>
+                <button class="btn btn-brand px-4 py-2" @click="saveProfile()">
+                    <i class="fa-solid fa-check me-1"></i> Simpan Perubahan
+                </button>
+            </div>
+        </div>
+
+        <!-- --- Navigation Tabs --- -->
+        <div class="nav-profile-tabs d-flex flex-wrap">
+            <button class="nav-profile-tab" :class="{ 'active': activeTab === 'pribadi' }" @click="activeTab = 'pribadi'">
+                <i class="fa-regular fa-user"></i> Informasi Pribadi
+            </button>
+            <button class="nav-profile-tab" :class="{ 'active': activeTab === 'keamanan' }" @click="activeTab = 'keamanan'">
+                <i class="fa-solid fa-shield-halved"></i> Keamanan &amp; Password
+            </button>
+            <button class="nav-profile-tab" :class="{ 'active': activeTab === 'akses' }" @click="activeTab = 'akses'">
+                <i class="fa-solid fa-key"></i> Hak Akses &amp; Lokir
+            </button>
+            <button class="nav-profile-tab" :class="{ 'active': activeTab === 'preferensi' }" @click="activeTab = 'preferensi'">
+                <i class="fa-solid fa-sliders"></i> Preferensi Sistem
+            </button>
+        </div>
+    </div>
+
+    <!-- --- Content Sections Based on Active Tab --- -->
+    <div class="row g-4 mb-4">
+        <!-- --- TAB 1: INFORMASI PRIBADI --- -->
+        <div class="col-lg-8" x-show="activeTab === 'pribadi'">
+            <div class="content-card p-4 p-md-5 animate-in">
+                <div class="mb-4">
+                    <h5 class="fw-bold text-dark mb-1">Informasi Akun &amp; Kontak</h5>
+                    <p class="text-muted small mb-0">Kelola informasi identitas akun personal Anda.</p>
+                </div>
+                <form @submit.prevent="saveProfile()">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-dark mb-2">Nama Lengkap</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted px-3"><i class="fa-regular fa-user"></i></span>
+                                <input type="text" class="form-control py-2 px-3" x-model="user.nama" required placeholder="Husein Damar">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-dark mb-2">Username Akun</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted px-3"><i class="fa-solid fa-at"></i></span>
+                                <input type="text" class="form-control py-2 px-3" x-model="user.username" required placeholder="husein.damar">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-dark mb-2">Alamat Email Resmi</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted px-3"><i class="fa-regular fa-envelope"></i></span>
+                                <input type="email" class="form-control py-2 px-3" x-model="user.email" required placeholder="admin@soulparking.id">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-dark mb-2">Nomor WhatsApp / HP</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted px-3"><i class="fa-solid fa-phone"></i></span>
+                                <input type="text" class="form-control py-2 px-3" x-model="user.phone" required placeholder="+62 812-3456-7890">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-dark mb-2">Departemen / Divisi</label>
+                            <select class="form-select py-2 px-3" x-model="user.departemen">
+                                <option value="Executive & IT Ops">Executive &amp; IT Ops</option>
+                                <option value="Regional Operations">Regional Operations</option>
+                                <option value="Finance & Accounting">Finance &amp; Accounting</option>
+                                <option value="Field Support">Field Support</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-dark mb-2">Kantor / Wilayah Penugasan</label>
+                            <input type="text" class="form-control py-2 px-3" x-model="user.lokasiUtama" placeholder="Head Office Jakarta">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold text-dark mb-2">Catatan / Bio Singkat</label>
+                            <textarea class="form-control p-3" rows="3" x-model="user.bio" placeholder="Tuliskan catatan atau deskripsi peran Anda..."></textarea>
+                        </div>
+                        <div class="col-12 text-end pt-3 border-top mt-4">
+                            <button type="submit" class="btn btn-brand px-4 py-2">
+                                <i class="fa-solid fa-floppy-disk me-2"></i> Simpan Informasi Pribadi
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- --- TAB 2: KEAMANAN & PASSWORD --- -->
+        <div class="col-lg-8" x-show="activeTab === 'keamanan'">
+            <div class="content-card p-4 p-md-5 animate-in mb-4">
+                <div class="mb-4">
+                    <h5 class="fw-bold text-dark mb-1">Ubah Kata Sandi</h5>
+                    <p class="text-muted small mb-0">Pastikan kata sandi minimal 8 karakter dan mengandung kombinasi huruf besar, angka, dan simbol.</p>
+                </div>
+                <form @submit.prevent="changePassword()">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold text-dark mb-2">Kata Sandi Saat Ini</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted px-3"><i class="fa-solid fa-lock"></i></span>
+                                <input :type="showPass.old ? 'text' : 'password'" class="form-control py-2 px-3" x-model="passwords.old" required placeholder="••••••••">
+                                <button class="btn btn-outline-secondary px-3" type="button" @click="showPass.old = !showPass.old">
+                                    <i class="fa-solid" :class="showPass.old ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-dark mb-2">Kata Sandi Baru</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted px-3"><i class="fa-solid fa-key"></i></span>
+                                <input :type="showPass.new ? 'text' : 'password'" class="form-control py-2 px-3" x-model="passwords.new" required placeholder="••••••••">
+                                <button class="btn btn-outline-secondary px-3" type="button" @click="showPass.new = !showPass.new">
+                                    <i class="fa-solid" :class="showPass.new ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-dark mb-2">Konfirmasi Kata Sandi Baru</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted px-3"><i class="fa-solid fa-check-double"></i></span>
+                                <input :type="showPass.confirm ? 'text' : 'password'" class="form-control py-2 px-3" x-model="passwords.confirm" required placeholder="••••••••">
+                                <button class="btn btn-outline-secondary px-3" type="button" @click="showPass.confirm = !showPass.confirm">
+                                    <i class="fa-solid" :class="showPass.confirm ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-12 text-end pt-3 border-top mt-3">
+                            <button type="submit" class="btn btn-brand px-4 py-2">
+                                <i class="fa-solid fa-shield-halved me-2"></i> Perbarui Kata Sandi
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- --- Two-Factor Authentication & Sessions --- -->
+            <div class="content-card p-4 p-md-5 animate-in">
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-1">Autentikasi Dua Faktor (2FA)</h5>
+                        <p class="text-muted small mb-0">Lapisan keamanan tambahan menggunakan aplikasi Authenticator.</p>
+                    </div>
+                    <div class="form-check form-switch fs-4">
+                        <input class="form-check-input" type="checkbox" checked role="switch" @change="toggle2FA()">
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-dark mb-3">Riwayat Sesi Login Aktif</h6>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="session-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-laptop text-sp-accent fs-3"></i>
+                                <div>
+                                    <div class="fw-semibold text-dark small">Windows 11 • Google Chrome (Sesi Ini)</div>
+                                    <div class="text-muted" style="font-size: 12px;">Jakarta, Indonesia • IP: 192.168.1.45 • Aktif sekarang</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-soft-success px-3 py-1">Aktif</span>
+                        </div>
+                        <div class="session-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-mobile-screen text-muted fs-3"></i>
+                                <div>
+                                    <div class="fw-semibold text-dark small">iPhone 15 Pro • Soul Parking Ops App</div>
+                                    <div class="text-muted" style="font-size: 12px;">Jakarta, Indonesia • IP: 182.253.11.20 • 2 jam lalu</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-light text-danger px-3 py-1" title="Putus sesi ini" @click="revokeSession('iPhone 15 Pro')">
+                                <i class="fa-solid fa-right-from-bracket me-1"></i> Putus Sesi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- --- TAB 3: HAK AKSES & LOKIR --- -->
+        <div class="col-lg-8" x-show="activeTab === 'akses'">
+            <div class="content-card p-4 p-md-5 animate-in">
+                <div class="mb-4">
+                    <h5 class="fw-bold text-dark mb-1">Hak Akses Sistem &amp; Peran</h5>
+                    <p class="text-muted small mb-0">Tingkat wewenang Anda diatur oleh level <strong class="text-danger">Super Admin</strong>.</p>
+                </div>
+                
+                <label class="form-label small fw-semibold text-dark mb-3">Matriks Hak Akses &amp; Wewenang Akun:</label>
+                <div class="d-flex flex-wrap mb-4">
+                    <span class="privilege-chip"><i class="fa-solid fa-check text-success"></i> Kelola Master Lokir</span>
+                    <span class="privilege-chip"><i class="fa-solid fa-check text-success"></i> Manajemen Akun &amp; Role</span>
+                    <span class="privilege-chip"><i class="fa-solid fa-check text-success"></i> Approval Pemutihan Kendaraan</span>
+                    <span class="privilege-chip"><i class="fa-solid fa-check text-success"></i> Konfigurasi Gate &amp; Tarif</span>
+                    <span class="privilege-chip"><i class="fa-solid fa-check text-success"></i> Akses Laporan Keuangan</span>
+                    <span class="privilege-chip"><i class="fa-solid fa-check text-success"></i> Kontrol Hardware &amp; CCTV</span>
+                </div>
+
+                <hr class="my-4">
+
+                <label class="form-label small fw-semibold text-dark mb-3">Cakupan Wilayah / Lokir yang Terbuka:</label>
+                <div class="p-4 bg-light rounded d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="fw-bold text-dark fs-6 mb-1"><i class="fa-solid fa-earth-asia text-sp-accent me-2"></i>Semua Lokir (All Regions)</div>
+                        <div class="text-muted small">Mencakup seluruh lokasi di DKI Jakarta (Kemang, Senopati, Blok M, Menteng, Sudirman, Kelapa Gading, dll.)</div>
+                    </div>
+                    <span class="badge badge-soft-info px-3 py-2 fs-6">Full Access</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- --- TAB 4: PREFERENSI --- -->
+        <div class="col-lg-8" x-show="activeTab === 'preferensi'">
+            <div class="content-card p-4 p-md-5 animate-in">
+                <div class="mb-4">
+                    <h5 class="fw-bold text-dark mb-1">Pengaturan Preferensi &amp; Notifikasi</h5>
+                    <p class="text-muted small mb-0">Sesuaikan preferensi notifikasi dan bahasa sistem.</p>
+                </div>
+                <div class="d-flex flex-column">
+                    <div class="preference-row d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-semibold text-dark fs-6">Notifikasi Email Tiket Baru</div>
+                            <div class="text-muted small mt-1">Terima email instan ketika ada tiket pengaduan / komplain baru dari lokir.</div>
+                        </div>
+                        <div class="form-check form-switch fs-4">
+                            <input class="form-check-input" type="checkbox" checked role="switch">
+                        </div>
+                    </div>
+                    <div class="preference-row d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-semibold text-dark fs-6">Alert Hardware Offline</div>
+                            <div class="text-muted small mt-1">Dapatkan peringatan ketika Gate Barrier / CCTV terdeteksi offline.</div>
+                        </div>
+                        <div class="form-check form-switch fs-4">
+                            <input class="form-check-input" type="checkbox" checked role="switch">
+                        </div>
+                    </div>
+                    <div class="preference-row d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-semibold text-dark fs-6">Bahasa Tampilan</div>
+                            <div class="text-muted small mt-1">Pilih bahasa antarmuka sistem manajemen.</div>
+                        </div>
+                        <select class="form-select" style="max-width: 180px;">
+                            <option value="id" selected>Bahasa Indonesia</option>
+                            <option value="en">English (US)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- --- RIGHT SIDEBAR: RINGKASAN AKTIVITAS --- -->
+        <div class="col-lg-4">
+            <div class="content-card p-4 mb-4 animate-in">
+                <h6 class="fw-bold text-dark mb-3 pb-2 border-bottom"><i class="fa-solid fa-chart-pie text-sp-accent me-2"></i>Statistik Akun</h6>
+                <div class="stat-item-row">
+                    <span class="text-muted small">Status Akun:</span>
+                    <span class="badge badge-soft-success px-3 py-1">Aktif Normal</span>
+                </div>
+                <div class="stat-item-row">
+                    <span class="text-muted small">Tanggal Terdaftar:</span>
+                    <span class="fw-semibold text-dark small">12 Jan 2026</span>
+                </div>
+                <div class="stat-item-row">
+                    <span class="text-muted small">Total Sesi Login:</span>
+                    <span class="fw-semibold text-dark small">148 Sesi</span>
+                </div>
+                <div class="stat-item-row">
+                    <span class="text-muted small">Level Keamanan:</span>
+                    <span class="text-success fw-bold small"><i class="fa-solid fa-shield-check me-1"></i>Sangat Tinggi (2FA)</span>
+                </div>
+            </div>
+
+            <!-- --- Fast Actions Card --- -->
+            <div class="content-card p-4 animate-in">
+                <h6 class="fw-bold text-dark mb-3 pb-2 border-bottom"><i class="fa-solid fa-bolt text-sp-accent me-2"></i>Tindakan Cepat</h6>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-light btn-action-panel text-start" @click="activeTab = 'keamanan'">
+                        <span><i class="fa-solid fa-key me-2 text-warning"></i>Ganti Password</span>
+                        <i class="fa-solid fa-chevron-right text-muted" style="font-size: 11px;"></i>
+                    </button>
+                    <button class="btn btn-light btn-action-panel text-start" @click="downloadAuditLog()">
+                        <span><i class="fa-solid fa-file-arrow-down me-2 text-primary"></i>Unduh Log Aktivitas</span>
+                        <i class="fa-solid fa-chevron-right text-muted" style="font-size: 11px;"></i>
+                    </button>
+                    <button class="btn btn-light btn-action-panel text-start text-danger" @click="logout()">
+                        <span><i class="fa-solid fa-right-from-bracket me-2 text-danger"></i>Keluar dari Akun</span>
+                        <i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Toast Notification --- -->
+    <template x-if="toast.show">
+        <div class="sp-toast" :class="'sp-toast-' + toast.type">
+            <i class="fa-solid" :class="toast.type === 'success' ? 'fa-circle-check' : toast.type === 'danger' ? 'fa-triangle-exclamation' : 'fa-circle-info'"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </template>
+
+    <script>
+        function profilApp() {
+            return {
+                activeTab: 'pribadi',
+                toast: { show: false, message: '', type: 'success' },
+                user: {
+                    idUser: 'USR-ADM-001',
+                    nama: 'Husein Damar',
+                    username: 'husein.damar',
+                    email: 'admin@soulparking.id',
+                    phone: '+62 812-3456-7890',
+                    peran: 'Super Admin',
+                    departemen: 'Executive & IT Ops',
+                    lokasiUtama: 'Head Office Jakarta',
+                    bio: 'Super Administrator sistem operasional Soul Parking untuk seluruh wilayah DKI Jakarta.'
+                },
+                passwords: {
+                    old: '',
+                    new: '',
+                    confirm: ''
+                },
+                showPass: {
+                    old: false,
+                    new: false,
+                    confirm: false
+                },
+                init() {
+                    const savedUser = localStorage.getItem('sp_user');
+                    if (savedUser) this.user.nama = savedUser;
+                },
+                showToast(message, type = 'success') {
+                    this.toast = { show: true, message, type };
+                    setTimeout(() => { this.toast.show = false; }, 3000);
+                },
+                async saveProfile() {
+                    if (!this.user.nama || !this.user.email) {
+                        this.showToast('Lengkapi nama dan email Anda!', 'danger');
+                        return;
+                    }
+                    const res = await SPAlert.confirmSave('Simpan Perubahan Profil?', `Apakah Anda yakin ingin memperbarui data profil akun "${this.user.nama}"?`);
+                    if (!res.isConfirmed) return;
+
+                    localStorage.setItem('sp_user', this.user.nama);
+                    this.showToast('Informasi profil berhasil diperbarui!', 'success');
+                },
+                resetForm() {
+                    this.user.nama = localStorage.getItem('sp_user') || 'Husein Damar';
+                    this.showToast('Perubahan dibatalkan.', 'info');
+                },
+                async changePassword() {
+                    if (!this.passwords.old || !this.passwords.new || !this.passwords.confirm) {
+                        this.showToast('Lengkapi seluruh field kata sandi!', 'danger');
+                        return;
+                    }
+                    if (this.passwords.new.length < 8) {
+                        this.showToast('Kata sandi baru minimal 8 karakter!', 'danger');
+                        return;
+                    }
+                    if (this.passwords.new !== this.passwords.confirm) {
+                        this.showToast('Konfirmasi kata sandi baru tidak cocok!', 'danger');
+                        return;
+                    }
+                    const res = await SPAlert.confirmAction('Perbarui Kata Sandi?', 'Pastikan Anda mengingat kata sandi baru Anda.', '<i class="fa-solid fa-key me-1"></i> Ya, Ubah Password', '#f97316', 'warning');
+                    if (!res.isConfirmed) return;
+
+                    this.passwords = { old: '', new: '', confirm: '' };
+                    this.showToast('Kata sandi berhasil diperbarui dengan aman!', 'success');
+                },
+                toggle2FA() {
+                    this.showToast('Pengaturan autentikasi 2FA berhasil disimpan!', 'success');
+                },
+                async revokeSession(device) {
+                    const res = await SPAlert.confirmAction('Putuskan Sesi Perangkat?', `Apakah Anda yakin ingin memutuskan sesi login pada perangkat "${device}"?`, '<i class="fa-solid fa-right-from-bracket me-1"></i> Putus Sesi', '#ef4444', 'warning');
+                    if (res.isConfirmed) {
+                        this.showToast(`Sesi perangkat ${device} telah diputuskan.`, 'danger');
+                    }
+                },
+                changeCoverPhoto() {
+                    this.showToast('Fitur unggah banner akan segera tersedia.', 'info');
+                },
+                downloadAuditLog() {
+                    this.showToast('Log aktivitas akun Anda sedang diunduh (PDF)...', 'success');
+                },
+                async logout() {
+                    const res = await SPAlert.confirmAction('Konfirmasi Keluar', 'Apakah Anda yakin ingin keluar dari sistem operasional Soul Parking?', '<i class="fa-solid fa-right-from-bracket me-1"></i> Ya, Keluar', '#ef4444', 'question');
+                    if (res.isConfirmed) {
+                        window.parent.location.href = '../login.html';
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

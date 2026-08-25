@@ -1,0 +1,17 @@
+{
+  "stats": {
+    "kedatangan": { "value": "2.500", "footer": "+30% dari minggu lalu" },
+    "pjpLama": { "value": "2.000", "footer": "+20% dari minggu lalu" },
+    "pjpBaru": { "value": "500", "footer": "-5% dari minggu lalu" },
+    "keluar": { "value": "1.500", "footer": "-15% dari minggu lalu" }
+  },
+  "chartData": [
+    { "label": "Sen", "value": 55, "isToday": false },
+    { "label": "Sel", "value": 68, "isToday": false },
+    { "label": "Rab", "value": 47, "isToday": false },
+    { "label": "Kam", "value": 74, "isToday": false },
+    { "label": "Jum", "value": 88, "isToday": false },
+    { "label": "Sab", "value": 96, "isToday": false },
+    { "label": "Min", "value": 62, "isToday": true }
+  ]
+}

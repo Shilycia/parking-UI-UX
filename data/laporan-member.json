@@ -1,0 +1,20 @@
+{
+  "stats": {
+    "totalMember": { "value": "1.284", "footer": "+5.2% dari bulan lalu" },
+    "memberAktif": { "value": "1.102", "footer": "85.8% dari total member" },
+    "memberExpired": { "value": "142", "footer": "11.1% dari total member" },
+    "memberBaru": { "value": "68", "footer": "+14% dari bulan lalu" }
+  },
+  "data": [
+    { "id": 1, "nama": "Bambang Supriyanto", "plat": "B 1234 ABC", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Kemang", "mulai": "01 Agu 2026", "berakhir": "31 Agu 2026", "status": "Aktif", "statusClass": "badge badge-soft-success" },
+    { "id": 2, "nama": "Ratna Sari Dewi", "plat": "B 5678 DEF", "tipe": "Tahunan", "tipeClass": "badge badge-soft-purple", "lokir": "Lokir Senopati", "mulai": "15 Jan 2026", "berakhir": "15 Jan 2027", "status": "Aktif", "statusClass": "badge badge-soft-success" },
+    { "id": 3, "nama": "Dimas Prasetyo", "plat": "B 9012 GHI", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Blok M", "mulai": "01 Jul 2026", "berakhir": "31 Jul 2026", "status": "Expired", "statusClass": "badge badge-soft-danger" },
+    { "id": 4, "nama": "Anita Wijaya", "plat": "B 3456 JKL", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Menteng", "mulai": "10 Agu 2026", "berakhir": "25 Agu 2026", "status": "Hampir Habis", "statusClass": "badge badge-soft-warning" },
+    { "id": 5, "nama": "Eko Prabowo", "plat": "B 7890 MNO", "tipe": "Tahunan", "tipeClass": "badge badge-soft-purple", "lokir": "Lokir Kemang", "mulai": "01 Mar 2026", "berakhir": "01 Mar 2027", "status": "Aktif", "statusClass": "badge badge-soft-success" },
+    { "id": 6, "nama": "Farhan Maulana", "plat": "B 2311 WRT", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Sudirman", "mulai": "05 Agu 2026", "berakhir": "05 Sep 2026", "status": "Aktif", "statusClass": "badge badge-soft-success" },
+    { "id": 7, "nama": "Siti Nurhaliza", "plat": "B 4455 TYU", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Kemang", "mulai": "12 Agu 2026", "berakhir": "12 Sep 2026", "status": "Aktif", "statusClass": "badge badge-soft-success" },
+    { "id": 8, "nama": "Gunawan Pratama", "plat": "B 6677 IOP", "tipe": "Tahunan", "tipeClass": "badge badge-soft-purple", "lokir": "Lokir Senopati", "mulai": "01 Feb 2026", "berakhir": "01 Feb 2027", "status": "Aktif", "statusClass": "badge badge-soft-success" },
+    { "id": 9, "nama": "Hendra Wijaya", "plat": "B 8899 PAS", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Blok M", "mulai": "15 Jul 2026", "berakhir": "15 Agu 2026", "status": "Expired", "statusClass": "badge badge-soft-danger" },
+    { "id": 10, "nama": "Maya Sartika", "plat": "B 1357 KLJ", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Sudirman", "mulai": "20 Agu 2026", "berakhir": "20 Sep 2026", "status": "Aktif", "statusClass": "badge badge-soft-success" }
+  ]
+}

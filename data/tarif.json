@@ -1,0 +1,14 @@
+{
+  "data": [
+    { "jenis": "Motor", "lokir": "Lokir Kemang", "icon": "fa-solid fa-motorcycle", "jamPertama": "Rp 3.000", "jamBerikutnya": "Rp 2.000 / jam", "maksimal": "Rp 15.000" },
+    { "jenis": "Mobil", "lokir": "Lokir Kemang", "icon": "fa-solid fa-car", "jamPertama": "Rp 5.000", "jamBerikutnya": "Rp 4.000 / jam", "maksimal": "Rp 35.000" },
+    { "jenis": "Motor", "lokir": "Lokir Senopati", "icon": "fa-solid fa-motorcycle", "jamPertama": "Rp 3.000", "jamBerikutnya": "Rp 2.000 / jam", "maksimal": "Rp 15.000" },
+    { "jenis": "Mobil", "lokir": "Lokir Senopati", "icon": "fa-solid fa-car", "jamPertama": "Rp 6.000", "jamBerikutnya": "Rp 5.000 / jam", "maksimal": "Rp 40.000" },
+    { "jenis": "Motor", "lokir": "Lokir Blok M", "icon": "fa-solid fa-motorcycle", "jamPertama": "Rp 3.000", "jamBerikutnya": "Rp 2.000 / jam", "maksimal": "Rp 15.000" },
+    { "jenis": "Mobil", "lokir": "Lokir Blok M", "icon": "fa-solid fa-car", "jamPertama": "Rp 5.000", "jamBerikutnya": "Rp 4.000 / jam", "maksimal": "Rp 35.000" },
+    { "jenis": "Truk / Box", "lokir": "Lokir Sudirman", "icon": "fa-solid fa-truck", "jamPertama": "Rp 10.000", "jamBerikutnya": "Rp 8.000 / jam", "maksimal": "Rp 60.000" },
+    { "jenis": "Mobil", "lokir": "Lokir Sudirman", "icon": "fa-solid fa-car", "jamPertama": "Rp 6.000", "jamBerikutnya": "Rp 5.000 / jam", "maksimal": "Rp 45.000" },
+    { "jenis": "Motor", "lokir": "Lokir Menteng", "icon": "fa-solid fa-motorcycle", "jamPertama": "Rp 3.000", "jamBerikutnya": "Rp 2.000 / jam", "maksimal": "Rp 15.000" },
+    { "jenis": "Mobil", "lokir": "Lokir Menteng", "icon": "fa-solid fa-car", "jamPertama": "Rp 5.000", "jamBerikutnya": "Rp 4.000 / jam", "maksimal": "Rp 35.000" }
+  ]
+}

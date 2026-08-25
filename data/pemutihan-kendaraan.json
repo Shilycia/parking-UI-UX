@@ -1,0 +1,19 @@
+{
+  "stats": {
+    "kendaraanTerjebak": { "value": 23, "footer": "Parkir melebihi 24 jam" },
+    "prosesPemutihan": { "value": 8, "footer": "Menunggu persetujuan" },
+    "selesaiBulanIni": { "value": 47, "footer": "Total 47 kendaraan dibebaskan" }
+  },
+  "data": [
+    { "id": 1, "plat": "B 1982 KLP", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Kemang", "masuk": "18 Agu 2026, 14:20", "durasi": "5 hari 8 jam", "tunggakan": "Rp 640.000", "status": "Menunggu", "statusClass": "badge badge-soft-warning" },
+    { "id": 2, "plat": "B 4410 QWE", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "lokir": "Lokir Senopati", "masuk": "15 Agu 2026, 09:00", "durasi": "8 hari 15 jam", "tunggakan": "Rp 280.000", "status": "Diproses", "statusClass": "badge badge-soft-info" },
+    { "id": 3, "plat": "B 7731 ZXC", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Blok M", "masuk": "10 Agu 2026, 11:30", "durasi": "13 hari 2 jam", "tunggakan": "Rp 1.450.000", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 4, "plat": "B 3099 TYU", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "lokir": "Lokir Menteng", "masuk": "20 Agu 2026, 17:45", "durasi": "3 hari 6 jam", "tunggakan": "Rp 120.000", "status": "Ditolak", "statusClass": "badge badge-soft-danger" },
+    { "id": 5, "plat": "B 6214 MNB", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Kemang", "masuk": "12 Agu 2026, 08:15", "durasi": "11 hari 4 jam", "tunggakan": "Rp 1.200.000", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 6, "plat": "B 8820 ASD", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Sudirman", "masuk": "19 Agu 2026, 10:00", "durasi": "4 hari 12 jam", "tunggakan": "Rp 540.000", "status": "Menunggu", "statusClass": "badge badge-soft-warning" },
+    { "id": 7, "plat": "B 2356 GHJ", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "lokir": "Lokir Kemang", "masuk": "17 Agu 2026, 13:00", "durasi": "6 hari 9 jam", "tunggakan": "Rp 210.000", "status": "Diproses", "statusClass": "badge badge-soft-info" },
+    { "id": 8, "plat": "B 9102 ERT", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Senopati", "masuk": "14 Agu 2026, 16:30", "durasi": "9 hari 7 jam", "tunggakan": "Rp 980.000", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 9, "plat": "B 5432 UIK", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Blok M", "masuk": "16 Agu 2026, 08:45", "durasi": "7 hari 14 jam", "tunggakan": "Rp 810.000", "status": "Menunggu", "statusClass": "badge badge-soft-warning" },
+    { "id": 10, "plat": "B 6789 PLO", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "lokir": "Lokir Sudirman", "masuk": "21 Agu 2026, 07:15", "durasi": "2 hari 18 jam", "tunggakan": "Rp 95.000", "status": "Selesai", "statusClass": "badge badge-soft-success" }
+  ]
+}

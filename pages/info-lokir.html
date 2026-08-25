@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info Lokir — Soul Parking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="swal-helper.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body x-data="infoLokirData()" x-cloak>
+    <div class="page-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <div class="page-eyebrow text-uppercase text-muted fw-bold small tracking-wide">Pengaturan Lokasi</div>
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="page-title h3 fw-bold mb-0 text-dark">Info Lokir</h1>
+                <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
+                    <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
+                </span>
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-brand btn-sm d-flex align-items-center gap-2" @click="openAddModal()">
+                <i class="fa-solid fa-plus"></i> Tambah Lokir Baru
+            </button>
+        </div>
+    </div>
+
+    <!-- --- Cards Grid --- -->
+    <div class="row g-4 mb-4">
+        <template x-for="(item, index) in filteredLokir" :key="index">
+            <div class="col-md-6 col-lg-4">
+                <div class="content-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="fw-bold mb-0 text-dark" x-text="item.nama"></h5>
+                            <span class="badge" :class="item.status === 'Aktif' ? 'badge-soft-success' : 'badge-soft-danger'" x-text="item.status"></span>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            <i class="fa-solid fa-location-dot me-1 text-sp-accent"></i> <span x-text="item.alamat"></span>
+                        </p>
+                        <div class="p-3 bg-light rounded mb-3">
+                            <div class="d-flex justify-content-between text-muted small mb-1">
+                                <span>Kapasitas Terisi</span>
+                                <span class="fw-semibold text-dark" x-text="item.terisi + ' / ' + item.kapasitas + ' Slot'"></span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-warning" role="progressbar" :style="'width: ' + ((item.terisi / item.kapasitas) * 100) + '%'"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-secondary flex-grow-1" @click="openKelolaModal(item)">
+                            <i class="fa-solid fa-sliders me-1"></i> Kelola
+                        </button>
+                        <button class="btn btn-sm btn-light text-danger" title="Hapus Lokir" @click="deleteLokir(item)">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template x-if="filteredLokir.length === 0">
+            <div class="col-12 text-center py-5 text-muted">
+                <i class="fa-solid fa-map-location-dot fa-2x mb-2 d-block" style="opacity: 0.3;"></i>
+                Tidak ada data lokir yang cocok.
+            </div>
+        </template>
+    </div>
+
+    <!-- --- Modal Form (Tambah / Kelola Lokir) --- -->
+    <template x-if="modalOpen">
+        <div class="sp-modal-backdrop" @click.self="modalOpen = false">
+            <div class="sp-modal">
+                <div class="sp-modal-header">
+                    <h5 class="sp-modal-title">
+                        <i :class="isEdit ? 'fa-solid fa-sliders text-primary' : 'fa-solid fa-map-location-dot text-sp-accent'"></i>
+                        <span x-text="isEdit ? 'Kelola Lokir' : 'Tambah Lokir Baru'"></span>
+                    </h5>
+                    <button class="sp-modal-close" @click="modalOpen = false"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sp-modal-body">
+                    <form @submit.prevent="saveLokir()">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Nama Lokir</label>
+                                <input type="text" class="form-control" x-model="formData.nama" required placeholder="Lokir Kemang">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Alamat Lengkap</label>
+                                <input type="text" class="form-control" x-model="formData.alamat" required placeholder="Jl. Kemang Raya No. 10">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Total Kapasitas (Slot)</label>
+                                <input type="number" class="form-control" x-model="formData.kapasitas" required min="10" placeholder="100">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Jumlah Slot Terisi</label>
+                                <input type="number" class="form-control" x-model="formData.terisi" required min="0" placeholder="45">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Status Operasional</label>
+                                <select class="form-select" x-model="formData.status">
+                                    <option value="Aktif">Aktif</option>
+                                    <option value="Nonaktif">Nonaktif</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="sp-modal-footer">
+                    <button type="button" class="btn btn-sm btn-light" @click="modalOpen = false">Batal</button>
+                    <button type="button" class="btn btn-sm btn-brand" @click="saveLokir()">
+                        <i class="fa-solid fa-check me-1"></i> <span x-text="isEdit ? 'Simpan Perubahan' : 'Tambah Lokir'"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- --- Toast Notification --- -->
+    <template x-if="toast.show">
+        <div class="sp-toast" :class="'sp-toast-' + toast.type">
+            <i class="fa-solid" :class="toast.type === 'success' ? 'fa-circle-check' : 'fa-trash-can'"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </template>
+
+    <script>
+        function infoLokirData() {
+            return {
+                selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
+                modalOpen: false,
+                isEdit: false,
+                toast: { show: false, message: '', type: 'success' },
+                formData: {
+                    nama: '',
+                    alamat: '',
+                    kapasitas: 100,
+                    terisi: 0,
+                    status: 'Aktif'
+                },
+                lokirList: [
+                    { nama: 'Lokir Kemang', alamat: 'Jl. Kemang Raya No. 10, Jakarta Selatan', kapasitas: 120, terisi: 84, status: 'Aktif' },
+                    { nama: 'Lokir Senopati', alamat: 'Jl. Senopati No. 25, Jakarta Selatan', kapasitas: 80, terisi: 45, status: 'Aktif' },
+                    { nama: 'Lokir Blok M', alamat: 'Jl. Melawai Raya No. 5, Jakarta Selatan', kapasitas: 150, terisi: 130, status: 'Aktif' },
+                    { nama: 'Lokir Menteng', alamat: 'Jl. HOS Cokroaminoto No. 12, Jakarta Pusat', kapasitas: 60, terisi: 12, status: 'Nonaktif' },
+                    { nama: 'Lokir Sudirman', alamat: 'Jl. Jend. Sudirman Kav. 52, Jakarta Pusat', kapasitas: 200, terisi: 165, status: 'Aktif' }
+                ],
+                async init() {
+                    try {
+                        const res = await fetch('../data/info-lokir.json');
+                        if (res.ok) {
+                            const json = await res.json();
+                            if (json.data) this.lokirList = json.data;
+                        }
+                    } catch (e) {
+                        console.warn('Loaded fallback data for Info Lokir');
+                    }
+
+                    window.addEventListener('message', (event) => {
+                        if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
+                            this.selectedLokir = event.data.lokir;
+                        }
+                    });
+                },
+                showToast(message, type = 'success') {
+                    this.toast = { show: true, message, type };
+                    setTimeout(() => { this.toast.show = false; }, 3000);
+                },
+                openAddModal() {
+                    this.isEdit = false;
+                    this.formData = {
+                        nama: '',
+                        alamat: '',
+                        kapasitas: 100,
+                        terisi: 0,
+                        status: 'Aktif'
+                    };
+                    this.modalOpen = true;
+                },
+                openKelolaModal(item) {
+                    this.isEdit = true;
+                    this.formData = JSON.parse(JSON.stringify(item));
+                    this.modalOpen = true;
+                },
+                saveLokir() {
+                    if (!this.formData.nama || !this.formData.alamat) {
+                        this.showToast('Lengkapi nama dan alamat lokir!', 'danger');
+                        return;
+                    }
+                    if (this.isEdit) {
+                        const res = await SPAlert.confirmSave('Simpan Informasi Lokir?', `Apakah Anda yakin ingin menyimpan perubahan data "${this.formData.nama}"?`);
+                        if (!res.isConfirmed) return;
+
+                        const idx = this.lokirList.findIndex(l => l.nama === this.formData.nama);
+                        if (idx !== -1) {
+                            this.lokirList[idx] = { ...this.formData };
+                            this.showToast(`Lokir ${this.formData.nama} berhasil diperbarui!`, 'success');
+                        }
+                    } else {
+                        this.lokirList.unshift({ ...this.formData });
+                        this.showToast(`Lokir ${this.formData.nama} berhasil ditambahkan!`, 'success');
+                    }
+                    this.modalOpen = false;
+                },
+                async deleteLokir(item) {
+                    const res = await SPAlert.confirmDelete('Hapus Data Lokir?', `Apakah Anda yakin ingin menghapus data lokir "${item.nama}"?`);
+                    if (res.isConfirmed) {
+                        this.lokirList = this.lokirList.filter(l => l.nama !== item.nama);
+                        this.showToast(`${item.nama} telah dihapus.`, 'danger');
+                    }
+                },
+                get filteredLokir() {
+                    return this.lokirList.filter(item => {
+                        return !this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta' || item.nama.toLowerCase().includes(this.selectedLokir.toLowerCase()) || this.selectedLokir.toLowerCase().includes(item.nama.toLowerCase());
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

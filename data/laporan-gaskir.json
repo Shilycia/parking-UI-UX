@@ -1,0 +1,20 @@
+{
+  "stats": {
+    "totalScanHariIni": { "value": 856, "footer": "+8.5% dari kemarin" },
+    "scanMasuk": { "value": 432, "footer": "50.5% dari total scan" },
+    "scanKeluar": { "value": 424, "footer": "49.5% dari total scan" },
+    "gagalScan": { "value": 8, "footer": "Tingkat kegagalan 0.9%" }
+  },
+  "data": [
+    { "id": 1, "waktu": "22 Agu 2026, 08:15", "plat": "B 1234 XYZ", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Kemang", "gate": "Gate A1", "tipe": "Masuk", "tipeClass": "badge badge-soft-info", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
+    { "id": 2, "waktu": "22 Agu 2026, 08:22", "plat": "B 5678 ABC", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "lokir": "Lokir Senopati", "gate": "Gate B1", "tipe": "Masuk", "tipeClass": "badge badge-soft-info", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
+    { "id": 3, "waktu": "22 Agu 2026, 08:35", "plat": "B 9012 DEF", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Blok M", "gate": "Gate C2", "tipe": "Keluar", "tipeClass": "badge badge-soft-purple", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
+    { "id": 4, "waktu": "22 Agu 2026, 08:41", "plat": "B 3456 GHI", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "lokir": "Lokir Kemang", "gate": "Gate A2", "tipe": "Keluar", "tipeClass": "badge badge-soft-purple", "status": "Gagal", "statusClass": "badge badge-soft-danger" },
+    { "id": 5, "waktu": "22 Agu 2026, 08:50", "plat": "B 7890 JKL", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Menteng", "gate": "Gate D1", "tipe": "Masuk", "tipeClass": "badge badge-soft-info", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
+    { "id": 6, "waktu": "22 Agu 2026, 09:05", "plat": "B 4411 RTY", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Sudirman", "gate": "Gate E1", "tipe": "Masuk", "tipeClass": "badge badge-soft-info", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
+    { "id": 7, "waktu": "22 Agu 2026, 09:18", "plat": "B 9922 UIO", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "lokir": "Lokir Kemang", "gate": "Gate A1", "tipe": "Masuk", "tipeClass": "badge badge-soft-info", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
+    { "id": 8, "waktu": "22 Agu 2026, 09:25", "plat": "B 3311 PAS", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Senopati", "gate": "Gate B2", "tipe": "Keluar", "tipeClass": "badge badge-soft-purple", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
+    { "id": 9, "waktu": "22 Agu 2026, 09:33", "plat": "B 7766 DFH", "jenis": "Mobil", "icon": "fa-solid fa-car", "lokir": "Lokir Blok M", "gate": "Gate C1", "tipe": "Masuk", "tipeClass": "badge badge-soft-info", "status": "Berhasil", "statusClass": "badge badge-soft-success" },
+    { "id": 10, "waktu": "22 Agu 2026, 09:40", "plat": "B 2255 JKL", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "lokir": "Lokir Sudirman", "gate": "Gate E2", "tipe": "Keluar", "tipeClass": "badge badge-soft-purple", "status": "Gagal", "statusClass": "badge badge-soft-danger" }
+  ]
+}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemutihan Kendaraan — Soul Parking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="swal-helper.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body x-data="pemutihanApp()" x-cloak>
+    <!-- --- Page Header --- -->
+    <div class="page-header d-flex justify-content-between align-items-center animate-in">
+        <div>
+            <div class="page-eyebrow">Pengaturan Lokasi</div>
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="page-title">Pemutihan Kendaraan</h1>
+                <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
+                    <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
+                </span>
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-brand btn-sm" @click="openAddModal()">
+                <i class="fa-solid fa-file-signature me-1"></i> Ajukan Pemutihan
+            </button>
+        </div>
+    </div>
+
+    <!-- --- Stat Cards --- -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4 animate-in animate-in-delay-1">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Kendaraan Terjebak</div>
+                        <div class="stat-value text-sp-danger" x-text="filteredByLokir.length">23</div>
+                    </div>
+                    <div class="stat-icon text-sp-danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                </div>
+                <div class="stat-footer bg-danger-soft">
+                    <i class="fa-solid fa-clock me-1"></i> Overstay &gt; 24 Jam
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 animate-in animate-in-delay-2">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Proses Pemutihan</div>
+                        <div class="stat-value text-sp-warning" x-text="filteredByLokir.filter(d => d.status === 'Diproses' || d.status === 'Menunggu').length">8</div>
+                    </div>
+                    <div class="stat-icon text-sp-warning"><i class="fa-solid fa-spinner"></i></div>
+                </div>
+                <div class="stat-footer bg-warning-soft">
+                    <i class="fa-solid fa-hourglass-half me-1"></i> Menunggu persetujuan
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 animate-in animate-in-delay-3">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Selesai Bulan Ini</div>
+                        <div class="stat-value text-sp-success" x-text="filteredByLokir.filter(d => d.status === 'Selesai').length * 4 + 10">47</div>
+                    </div>
+                    <div class="stat-icon text-sp-success"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+                <div class="stat-footer bg-success-soft">
+                    <i class="fa-solid fa-check me-1"></i> Dibebaskan
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Content Card --- -->
+    <div class="content-card animate-in animate-in-delay-4" style="padding: 0;">
+        <!-- --- Toolbar --- -->
+        <div class="toolbar">
+            <div class="d-flex gap-2 flex-wrap">
+                <div class="input-group" style="max-width: 260px;">
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" class="form-control" placeholder="Cari plat nomor..." x-model="search" @input="currentPage = 1">
+                </div>
+                <select class="form-select" style="max-width: 160px;" x-model="filterStatus" @change="currentPage = 1">
+                    <option value="">Semua Status</option>
+                    <option value="Menunggu">Menunggu</option>
+                    <option value="Diproses">Diproses</option>
+                    <option value="Selesai">Selesai</option>
+                    <option value="Ditolak">Ditolak</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- --- Table --- -->
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">No</th>
+                        <th>No. Plat</th>
+                        <th>Jenis</th>
+                        <th>Lokir</th>
+                        <th>Waktu Masuk</th>
+                        <th>Durasi Parkir</th>
+                        <th>Estimasi Tagihan</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="(item, idx) in paginatedData" :key="item.id">
+                        <tr>
+                            <td class="ps-4 fw-medium" x-text="(currentPage - 1) * pageSize + idx + 1"></td>
+                            <td class="fw-semibold text-sp-accent" x-text="item.plat"></td>
+                            <td>
+                                <i :class="item.icon" class="me-1 text-muted"></i>
+                                <span x-text="item.jenis"></span>
+                            </td>
+                            <td x-text="item.lokir"></td>
+                            <td class="text-muted" style="font-size: 12.5px;" x-text="item.masuk"></td>
+                            <td class="fw-medium text-danger" x-text="item.durasi"></td>
+                            <td class="fw-semibold" x-text="item.tunggakan"></td>
+                            <td>
+                                <span :class="item.statusClass" x-text="item.status"></span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="d-flex gap-1 justify-content-end">
+                                    <template x-if="item.status === 'Menunggu' || item.status === 'Diproses'">
+                                        <button class="btn btn-sm btn-light text-success" title="Setujui Pemutihan (Bebaskan Tagihan)" @click="approvePemutihan(item)">
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                    </template>
+                                    <button class="btn btn-sm btn-light text-sp-accent" title="Detail Kasus" @click="openDetail(item)">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-danger" title="Hapus" @click="deleteItem(item)">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    <template x-if="paginatedData.length === 0">
+                        <tr>
+                            <td colspan="9" class="text-center py-4 text-muted">
+                                Tidak ada data pemutihan kendaraan untuk lokasi ini.
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- --- Table Footer Pagination --- -->
+        <div class="table-footer p-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-muted small">
+            <div>
+                Menampilkan <strong x-text="filteredData.length === 0 ? 0 : ((currentPage - 1) * pageSize + 1)"></strong> - <strong x-text="Math.min(currentPage * pageSize, filteredData.length)"></strong> dari <strong x-text="filteredData.length"></strong> catatan overstay
+            </div>
+            <nav x-show="totalPages > 1">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item" :class="{ 'disabled': currentPage === 1 }">
+                        <a class="page-link" href="javascript:void(0)" @click="prevPage()"><i class="fa-solid fa-chevron-left" style="font-size: 11px;"></i></a>
+                    </li>
+                    <template x-for="p in totalPages" :key="p">
+                        <li class="page-item" :class="{ 'active': currentPage === p }">
+                            <a class="page-link" href="javascript:void(0)" @click="setPage(p)" x-text="p"></a>
+                        </li>
+                    </template>
+                    <li class="page-item" :class="{ 'disabled': currentPage === totalPages }">
+                        <a class="page-link" href="javascript:void(0)" @click="nextPage()"><i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- --- Modal Form (Tambah Pengajuan Pemutihan) --- -->
+    <template x-if="modalOpen">
+        <div class="sp-modal-backdrop" @click.self="modalOpen = false">
+            <div class="sp-modal">
+                <div class="sp-modal-header">
+                    <h5 class="sp-modal-title">
+                        <i class="fa-solid fa-file-signature text-sp-accent"></i>
+                        Pengajuan Pemutihan Kendaraan
+                    </h5>
+                    <button class="sp-modal-close" @click="modalOpen = false"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sp-modal-body">
+                    <form @submit.prevent="savePemutihan()">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">No. Plat Kendaraan</label>
+                                <input type="text" class="form-control" x-model="formData.plat" required placeholder="B 1234 XYZ">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Jenis Kendaraan</label>
+                                <select class="form-select" x-model="formData.jenis">
+                                    <option value="Mobil">Mobil</option>
+                                    <option value="Motor">Motor</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Lokir</label>
+                                <input type="text" class="form-control" x-model="formData.lokir" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Estimasi Tunggakan</label>
+                                <input type="text" class="form-control" x-model="formData.tunggakan" required placeholder="Rp 500.000">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Alasan Pemutihan / Catatan</label>
+                                <textarea class="form-control" rows="3" x-model="formData.alasan" required placeholder="Kendaraan ditinggal pemilik karena rusak / tiket hilang"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="sp-modal-footer">
+                    <button type="button" class="btn btn-sm btn-light" @click="modalOpen = false">Batal</button>
+                    <button type="button" class="btn btn-sm btn-brand" @click="savePemutihan()">
+                        <i class="fa-solid fa-check me-1"></i> Simpan Pengajuan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- --- Modal Detail Pemutihan --- -->
+    <template x-if="detailModal && selectedItem">
+        <div class="sp-modal-backdrop" @click.self="detailModal = false">
+            <div class="sp-modal">
+                <div class="sp-modal-header">
+                    <h5 class="sp-modal-title"><i class="fa-solid fa-car-burst text-sp-accent"></i> Detail Kasus Overstay</h5>
+                    <button class="sp-modal-close" @click="detailModal = false"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sp-modal-body">
+                    <div class="p-3 bg-light rounded mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-dark fs-5" x-text="selectedItem.plat"></span>
+                            <span :class="selectedItem.statusClass" x-text="selectedItem.status"></span>
+                        </div>
+                        <div class="text-danger fw-semibold" x-text="'Durasi Parkir: ' + selectedItem.durasi"></div>
+                    </div>
+                    <div class="row g-2 small mb-3">
+                        <div class="col-6 text-muted">Lokir:</div>
+                        <div class="col-6 fw-semibold text-end" x-text="selectedItem.lokir"></div>
+                        <div class="col-6 text-muted">Waktu Masuk:</div>
+                        <div class="col-6 fw-semibold text-end" x-text="selectedItem.masuk"></div>
+                        <div class="col-6 text-muted">Total Tunggakan:</div>
+                        <div class="col-6 fw-bold text-end text-sp-accent" x-text="selectedItem.tunggakan"></div>
+                    </div>
+                    <div class="border-top pt-3" x-show="selectedItem.status !== 'Selesai'">
+                        <button class="btn btn-sm btn-success w-100" @click="approvePemutihan(selectedItem)">
+                            <i class="fa-solid fa-check me-1"></i> Bebaskan Tagihan & Setujui Pemutihan
+                        </button>
+                    </div>
+                </div>
+                <div class="sp-modal-footer">
+                    <button type="button" class="btn btn-sm btn-light" @click="detailModal = false">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- --- Toast Notification --- -->
+    <template x-if="toast.show">
+        <div class="sp-toast" :class="'sp-toast-' + toast.type">
+            <i class="fa-solid" :class="toast.type === 'success' ? 'fa-circle-check' : 'fa-trash-can'"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </template>
+
+    <script>
+        function pemutihanApp() {
+            return {
+                search: '',
+                filterStatus: '',
+                selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
+                currentPage: 1,
+                pageSize: 5,
+                modalOpen: false,
+                detailModal: false,
+                selectedItem: null,
+                toast: { show: false, message: '', type: 'success' },
+                formData: {
+                    plat: '',
+                    jenis: 'Mobil',
+                    lokir: 'Lokir Kemang',
+                    tunggakan: '',
+                    alasan: ''
+                },
+                stats: {
+                    kendaraanTerjebak: { value: 23, footer: "Parkir melebihi 24 jam" },
+                    prosesPemutihan: { value: 8, footer: "Menunggu persetujuan" },
+                    selesaiBulanIni: { value: 47, footer: "Total 47 kendaraan dibebaskan" }
+                },
+                data: [],
+                async init() {
+                    try {
+                        const res = await fetch('../data/pemutihan-kendaraan.json');
+                        if (res.ok) {
+                            const json = await res.json();
+                            if (json.stats) this.stats = json.stats;
+                            if (json.data) this.data = json.data;
+                        }
+                    } catch (e) {
+                        console.warn('Loaded fallback data for Pemutihan');
+                    }
+
+                    window.addEventListener('message', (event) => {
+                        if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
+                            this.selectedLokir = event.data.lokir;
+                            this.currentPage = 1;
+                        }
+                    });
+                },
+                showToast(message, type = 'success') {
+                    this.toast = { show: true, message, type };
+                    setTimeout(() => { this.toast.show = false; }, 3000);
+                },
+                setPage(p) {
+                    if (p >= 1 && p <= this.totalPages) this.currentPage = p;
+                },
+                prevPage() {
+                    if (this.currentPage > 1) this.currentPage--;
+                },
+                nextPage() {
+                    if (this.currentPage < this.totalPages) this.currentPage++;
+                },
+                openAddModal() {
+                    const defaultLokir = this.selectedLokir && this.selectedLokir !== 'Semua Lokir' ? this.selectedLokir : 'Lokir Kemang';
+                    this.formData = {
+                        plat: '',
+                        jenis: 'Mobil',
+                        lokir: defaultLokir,
+                        tunggakan: 'Rp 450.000',
+                        alasan: ''
+                    };
+                    this.modalOpen = true;
+                },
+                openDetail(item) {
+                    this.selectedItem = item;
+                    this.detailModal = true;
+                },
+                savePemutihan() {
+                    if (!this.formData.plat || !this.formData.tunggakan) {
+                        this.showToast('Lengkapi plat nomor dan estimasi tunggakan!', 'danger');
+                        return;
+                    }
+                    const newItem = {
+                        id: Date.now(),
+                        plat: this.formData.plat.toUpperCase(),
+                        jenis: this.formData.jenis,
+                        icon: this.formData.jenis === 'Mobil' ? 'fa-solid fa-car' : 'fa-solid fa-motorcycle',
+                        lokir: this.formData.lokir,
+                        masuk: 'Hari ini, 08:00',
+                        durasi: '1 hari 2 jam',
+                        tunggakan: this.formData.tunggakan,
+                        status: 'Diproses',
+                        statusClass: 'badge badge-soft-info'
+                    };
+                    this.data.unshift(newItem);
+                    this.modalOpen = false;
+                    this.showToast(`Pengajuan pemutihan untuk ${newItem.plat} berhasil diajukan!`, 'success');
+                },
+                async approvePemutihan(item) {
+                    const res = await SPAlert.confirmAction('Setujui Pemutihan Kendaraan?', `Apakah Anda yakin ingin membebaskan tunggakan sebesar ${item.tunggakan} untuk kendaraan "${item.plat}"?`, '<i class="fa-solid fa-file-circle-check me-1"></i> Ya, Putihkan', '#10b981', 'question');
+                    if (!res.isConfirmed) return;
+
+                    item.status = 'Selesai';
+                    item.statusClass = 'badge badge-soft-success';
+                    if (this.detailModal) this.detailModal = false;
+                    this.showToast(`Kendaraan ${item.plat} telah diputihkan dan tagihan dibebaskan!`, 'success');
+                },
+                async deleteItem(item) {
+                    const res = await SPAlert.confirmDelete('Hapus Catatan Pemutihan?', `Apakah Anda yakin ingin menghapus catatan pemutihan kendaraan "${item.plat}" (${item.lokir})?`);
+                    if (res.isConfirmed) {
+                        this.data = this.data.filter(d => d.id !== item.id);
+                        this.showToast(`Catatan ${item.plat} telah dihapus.`, 'danger');
+                    }
+                },
+                get filteredByLokir() {
+                    return this.data.filter(item => {
+                        return !this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta' || item.lokir.toLowerCase().includes(this.selectedLokir.toLowerCase()) || this.selectedLokir.toLowerCase().includes(item.lokir.toLowerCase());
+                    });
+                },
+                get filteredData() {
+                    return this.filteredByLokir.filter(item => {
+                        const matchSearch = this.search === '' || item.plat.toLowerCase().includes(this.search.toLowerCase());
+                        const matchStatus = this.filterStatus === '' || item.status === this.filterStatus;
+                        return matchSearch && matchStatus;
+                    });
+                },
+                get totalPages() {
+                    return Math.ceil(this.filteredData.length / this.pageSize) || 1;
+                },
+                get paginatedData() {
+                    if (this.currentPage > this.totalPages) this.currentPage = 1;
+                    const start = (this.currentPage - 1) * this.pageSize;
+                    return this.filteredData.slice(start, start + this.pageSize);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

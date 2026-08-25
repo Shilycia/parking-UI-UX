@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — Soul Parking Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="pages/swal-helper.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        /* --- Konfigurasi x-cloak Alpine.js --- */
+        [x-cloak],
+        .d-flex[x-cloak] { display: none !important; }
+
+        :root {
+            --sp-accent: #fd7e14;
+            --sp-accent-dark: #e56d0a;
+            --sp-dark: #4a4a4a;
+            --sp-dark-2: #3a3a3a;
+            --sp-bg: #f4f6f9;
+        }
+        html, body {
+            height: 100%;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--sp-bg);
+        }
+        .auth-shell {
+            min-height: 100vh;
+        }
+
+        /* --- Panel Sisi Kiri (Branding & Keunggulan Platform) --- */
+        .brand-panel {
+            background: radial-gradient(circle at 20% 20%, #565656 0%, var(--sp-dark-2) 55%, #2f2f2f 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 56px;
+        }
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+            opacity: 0.6;
+        }
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            border: 1px dashed rgba(253,126,20,0.25);
+            top: -140px;
+            right: -160px;
+        }
+        .brand-content { position: relative; z-index: 1; }
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .brand-logo .fa-location-dot { color: var(--sp-accent); }
+        .brand-tagline {
+            font-size: 1.6rem;
+            font-weight: 300;
+            line-height: 1.35;
+            margin: 28px 0 40px;
+            max-width: 420px;
+        }
+        .brand-tagline strong { font-weight: 700; }
+        .feature-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+            max-width: 380px;
+        }
+        .feature-row .icon-wrap {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(253,126,20,0.15);
+            color: var(--sp-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 15px;
+        }
+        .feature-row .feature-title { font-weight: 600; font-size: 14.5px; margin-bottom: 2px; }
+        .feature-row .feature-desc { font-size: 12.5px; color: #b9b9b9; line-height: 1.4; }
+        .brand-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 56px;
+            font-size: 12px;
+            color: #8a8a8a;
+        }
+
+        /* --- Panel Sisi Kanan (Formulir Autentikasi) --- */
+        .form-panel {
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+        .form-card { width: 100%; max-width: 380px; }
+        .form-eyebrow {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--sp-accent);
+            text-transform: uppercase;
+        }
+        .form-title { font-weight: 700; color: var(--sp-dark); margin: 6px 0 4px; }
+        .form-subtitle { color: #8a8a8a; font-size: 13.5px; margin-bottom: 28px; }
+
+        .input-icon-group { position: relative; }
+        .input-icon-group .form-control { padding-left: 42px; height: 46px; font-size: 14px; }
+        .input-icon-group .field-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+            font-size: 14px;
+        }
+        .toggle-pass {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+            cursor: pointer;
+            font-size: 14px;
+            background: none;
+            border: none;
+        }
+        .form-control:focus {
+            border-color: var(--sp-accent);
+            box-shadow: 0 0 0 0.2rem rgba(253,126,20,0.15);
+        }
+        .btn-brand {
+            background-color: var(--sp-accent);
+            border-color: var(--sp-accent);
+            color: #fff;
+            height: 46px;
+            font-weight: 600;
+            font-size: 14.5px;
+            letter-spacing: 0.3px;
+        }
+        .btn-brand:hover { background-color: var(--sp-accent-dark); border-color: var(--sp-accent-dark); color: #fff; }
+        .btn-brand:disabled { opacity: 0.75; }
+
+        .demo-box {
+            background: #fff8f1;
+            border: 1px dashed #fcd9b6;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            color: #7a5a3a;
+        }
+        .demo-box code { background: #fdeee0; padding: 1px 6px; border-radius: 4px; color: #b8560c; }
+
+        .shake { animation: shake 0.42s ease; }
+        @keyframes shake {
+            10%, 90% { transform: translateX(-1px); }
+            20%, 80% { transform: translateX(2px); }
+            30%, 50%, 70% { transform: translateX(-4px); }
+            40%, 60% { transform: translateX(4px); }
+        }
+
+        .divider-text {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #adb5bd;
+            font-size: 12px;
+            margin: 20px 0;
+        }
+        .divider-text::before, .divider-text::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+
+        @media (max-width: 991.98px) {
+            .brand-panel { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-shell d-flex" x-data="loginApp()" x-cloak>
+
+    <!-- --- Panel Kiri: Hero & Profil Singkat Sistem --- -->
+    <div class="brand-panel col-lg-6 d-none d-lg-flex flex-column justify-content-center">
+        <div class="brand-content">
+            <div class="brand-logo">
+                <i class="fa-solid fa-location-dot"></i> Soul Parking
+            </div>
+
+            <div class="brand-tagline">
+                Satu platform untuk <strong>mengelola seluruh operasional</strong> lokasi parkir Anda — dari gerbang masuk hingga laporan pendapatan.
+            </div>
+
+            <div class="feature-row">
+                <div class="icon-wrap"><i class="fa-solid fa-map-location-dot"></i></div>
+                <div>
+                    <div class="feature-title">Multi-lokasi dalam satu dasbor</div>
+                    <div class="feature-desc">Pantau setiap lokir dan cabang secara real-time tanpa berpindah aplikasi.</div>
+                </div>
+            </div>
+            <div class="feature-row">
+                <div class="icon-wrap"><i class="fa-solid fa-chart-line"></i></div>
+                <div>
+                    <div class="feature-title">Laporan trafik &amp; pendapatan</div>
+                    <div class="feature-desc">Data kedatangan, keluar, dan pendapatan tersaji rapi dan siap diunduh.</div>
+                </div>
+            </div>
+            <div class="feature-row">
+                <div class="icon-wrap"><i class="fa-solid fa-user-shield"></i></div>
+                <div>
+                    <div class="feature-title">Kontrol akses berlapis</div>
+                    <div class="feature-desc">Atur peran pengguna, shift, dan hak akses admin dengan aman.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="brand-footer">© 2026 Soul Parking Management System</div>
+    </div>
+
+    <!-- --- Panel Kanan: Formulir Login --- -->
+    <div class="form-panel col-lg-6 col-12">
+        <div class="form-card">
+
+            <div class="text-center text-lg-start d-lg-none mb-4">
+                <div class="brand-logo justify-content-center" style="color: var(--sp-dark);">
+                    <i class="fa-solid fa-location-dot text-warning"></i> Soul Parking
+                </div>
+            </div>
+
+            <div class="form-eyebrow">Selamat datang kembali</div>
+            <h3 class="form-title">Masuk ke Akun</h3>
+            <div class="form-subtitle">Gunakan akun terdaftar untuk mengakses panel manajemen.</div>
+
+            <!-- --- Notifikasi Error Validasi Akun --- -->
+            <div x-show="error && !success" x-cloak
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 transform -translate-y-2"
+                x-transition:enter-end="opacity-100 transform translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0">
+                
+                <div class="alert alert-danger py-2 px-3 small d-flex align-items-center gap-2 mb-3">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span x-text="error"></span>
+                </div>
+            </div>
+
+            <!-- --- Notifikasi Berhasil Masuk --- -->
+            <div x-show="success" x-cloak
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 transform -translate-y-2"
+                x-transition:enter-end="opacity-100 transform translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0">
+                
+                <div class="alert alert-success py-2 px-3 small d-flex align-items-center gap-2 mb-3">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Berhasil masuk. Mengalihkan ke dasbor…</span>
+                </div>
+            </div>
+
+            <form @submit.prevent="submit" :class="{ shake: shakeForm }" @animationend="shakeForm=false">
+
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-secondary">Email atau Username</label>
+                    <div class="input-icon-group">
+                        <i class="fa-regular fa-user field-icon"></i>
+                        <input type="text" class="form-control" placeholder="nama@soulparking.id"
+                               x-model="username" :disabled="loading" autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold text-secondary">Kata Sandi</label>
+                    <div class="input-icon-group">
+                        <i class="fa-solid fa-lock field-icon"></i>
+                        <input :type="showPass ? 'text' : 'password'" class="form-control" placeholder="••••••••"
+                               x-model="password" :disabled="loading" autocomplete="current-password">
+                        <button type="button" class="toggle-pass" @click="showPass = !showPass" tabindex="-1">
+                            <i :class="showPass ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="remember" x-model="remember">
+                        <label class="form-check-label small text-secondary" for="remember">Ingat saya</label>
+                    </div>
+                    <a href="#" class="small text-decoration-none" style="color: var(--sp-accent);"
+                       @click.prevent="forgotPassword">Lupa kata sandi?</a>
+                </div>
+
+                <button type="submit" class="btn btn-brand w-100 rounded-2" :disabled="loading">
+                    <span x-show="!loading">Masuk <i class="fa-solid fa-arrow-right-long ms-1"></i></span>
+                    <span x-show="loading" x-cloak>
+                        <span class="spinner-border spinner-border-sm me-2"></span> Memeriksa akun…
+                    </span>
+                </button>
+            </form>
+
+            <div class="divider-text">akses demo</div>
+
+            <div class="demo-box">
+                <i class="fa-solid fa-circle-info me-1"></i>
+                Prototipe ini menggunakan akun percobaan:<br>
+                Email: <code>admin@soulparking.id</code> &nbsp; Sandi: <code>soulparking123</code>
+                <button type="button" class="btn btn-sm btn-link p-0 ms-1" style="font-size:12.5px;" @click="fillDemo">Isi otomatis</button>
+            </div>
+
+            <div class="text-center text-muted small mt-4">
+                Butuh bantuan akses? <a href="mailto:admin@soulparking.id?subject=Permintaan%20Bantuan%20Akses%20Soul%20Parking&body=Halo%20Admin%20Sistem,%0A%0ASaya%20membutuhkan%20bantuan%20terkait%20akses%20akun%20pada%20Soul%20Parking%20Management%20System.%0A%0ATerima%20kasih." class="text-decoration-none fw-semibold" style="color: var(--sp-accent);"><i class="fa-solid fa-envelope me-1"></i>Hubungi admin sistem</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function loginApp() {
+        return {
+            username: '',
+            password: '',
+            remember: false,
+            showPass: false,
+            loading: false,
+            success: false,
+            error: '',
+            shakeForm: false,
+
+            fillDemo() {
+                this.username = 'admin@soulparking.id';
+                this.password = 'soulparking123';
+                this.error = '';
+            },
+
+            forgotPassword() {
+                this.error = '';
+                Swal.fire({
+                    title: 'Lupa Kata Sandi?',
+                    html: 'Fitur reset mandiri belum diaktifkan pada prototipe ini.<br>Silakan kirim email ke Administrator untuk pemulihan kredensial:<br><br><a href="mailto:admin@soulparking.id?subject=Reset%20Kata%20Sandi%20Soul%20Parking&body=Halo%20Admin,%20saya%20ingin%20meminta%20reset%20kata%20sandi%20untuk%20akun%20saya." class="btn btn-sm btn-brand text-white text-decoration-none"><i class="fa-solid fa-envelope me-1"></i> Kirim Email ke Admin</a>',
+                    icon: 'info',
+                    showConfirmButton: false,
+                    showCloseButton: true,
+                    customClass: {
+                        popup: 'sp-swal-popup'
+                    }
+                });
+            },
+
+            submit() {
+                this.error = '';
+
+                if (!this.username.trim() || !this.password.trim()) {
+                    this.error = 'Email/username dan kata sandi wajib diisi.';
+                    this.shakeForm = true;
+                    return;
+                }
+
+                this.loading = true;
+
+                // Simulated authentication call (prototype only — no real backend)
+                setTimeout(() => {
+                    const validUser = this.username.trim().toLowerCase() === 'admin@soulparking.id';
+                    const validPass = this.password === 'soulparking123';
+
+                    if (validUser && validPass) {
+                        this.loading = false;
+                        this.success = true;
+                        setTimeout(() => {
+                            window.location.href = 'index.html?auth=1&user=' + encodeURIComponent(this.username.trim());
+                        }, 650);
+                    } else {
+                        this.loading = false;
+                        this.error = 'Email/username atau kata sandi salah. Silakan coba lagi.';
+                        this.shakeForm = true;
+                    }
+                }, 800);
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

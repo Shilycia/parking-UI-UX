@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Soul Parking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-icon {
+            position: absolute;
+            left: -24px;
+            background: #ffffff;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 3px solid;
+            top: 3px;
+        }
+        .timeline-icon.green { border-color: #10b981; }
+        .timeline-icon.red { border-color: #ef4444; }
+        .timeline-icon.blue { border-color: #3b82f6; }
+        .timeline-icon.amber { border-color: #f59e0b; }
+        .timeline-content {
+            padding-left: 12px;
+        }
+        
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            height: 220px;
+            padding: 24px 12px 10px 12px;
+            border-bottom: 1px dashed var(--sp-border);
+        }
+        .bar-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .bar {
+            width: 100%;
+            max-width: 48px;
+            border-radius: 8px 8px 0 0;
+            background: #ffedd5;
+            transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .bar:hover {
+            background: #fed7aa;
+        }
+        .bar.accent {
+            background: linear-gradient(180deg, var(--sp-accent) 0%, var(--sp-accent-dark) 100%);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+        .bar-label {
+            font-size: 12px;
+            color: var(--sp-text-light);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body x-data="dashboardData()" x-cloak>
+    <div class="page-header d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <div class="page-eyebrow">Ringkasan Operasional</div>
+            <div class="d-flex align-items-center gap-3">
+                <h1 class="page-title">Dashboard Overview</h1>
+                <span class="badge bg-warning-soft text-warning px-3 py-1" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
+                    <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
+                </span>
+            </div>
+        </div>
+        <div class="page-header-meta">
+            <i class="fa-regular fa-clock text-sp-accent"></i> Diperbarui hari ini, 09:24 WIB
+        </div>
+    </div>
+
+    <!-- --- Stat Cards Row --- -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-xl-3 animate-in animate-in-delay-1">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">KEDATANGAN</div>
+                        <div class="stat-value text-sp-success" x-text="currentStats.kedatangan.value">2.500</div>
+                    </div>
+                    <div class="stat-icon text-sp-success">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    </div>
+                </div>
+                <div class="stat-footer bg-success-soft" x-text="currentStats.kedatangan.footer">
+                    +30% dari minggu lalu
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3 animate-in animate-in-delay-2">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">PJP LAMA</div>
+                        <div class="stat-value text-sp-purple" x-text="currentStats.pjpLama.value">2.000</div>
+                    </div>
+                    <div class="stat-icon text-sp-purple">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </div>
+                </div>
+                <div class="stat-footer bg-purple-soft" x-text="currentStats.pjpLama.footer">
+                    +20% dari minggu lalu
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3 animate-in animate-in-delay-3">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">PJP BARU</div>
+                        <div class="stat-value text-sp-info" x-text="currentStats.pjpBaru.value">500</div>
+                    </div>
+                    <div class="stat-icon text-sp-info">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                </div>
+                <div class="stat-footer bg-info-soft" x-text="currentStats.pjpBaru.footer">
+                    -5% dari minggu lalu
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3 animate-in animate-in-delay-4">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">KELUAR</div>
+                        <div class="stat-value text-sp-danger" x-text="currentStats.keluar.value">1.500</div>
+                    </div>
+                    <div class="stat-icon text-sp-danger">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </div>
+                </div>
+                <div class="stat-footer bg-danger-soft" x-text="currentStats.keluar.footer">
+                    -15% dari minggu lalu
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Charts & Timeline Row --- -->
+    <div class="row g-4 animate-in animate-in-delay-4">
+        <div class="col-lg-8">
+            <div class="content-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-1">Trafik Kendaraan 7 Hari Terakhir</h5>
+                        <p class="text-muted small mb-0">Volume kendaraan masuk &amp; keluar per hari</p>
+                    </div>
+                    <span class="badge badge-soft-info" x-text="selectedLokir || 'Semua Lokir'"></span>
+                </div>
+                <div class="bar-chart">
+                    <template x-for="day in currentChartData" :key="day.label">
+                        <div class="bar-container">
+                            <div class="bar" :class="day.isToday ? 'accent' : ''" :style="'height: ' + day.value + '%;'" :title="day.label + ': ' + day.value + '%'"></div>
+                            <div class="bar-label" x-text="day.label"></div>
+                        </div>
+                    </template>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-3 text-muted small">
+                    <span><i class="fa-solid fa-circle text-sp-accent me-1" style="font-size: 9px;"></i> Hari Ini (Puncak Trafik)</span>
+                    <span>Rata-rata: <strong>1.840 kendaraan / hari</strong></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="content-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-dark mb-0">Aktivitas Terbaru</h5>
+                    <span class="badge bg-light text-muted border">Live Feed</span>
+                </div>
+                <div class="timeline mt-3">
+                    <template x-for="item in filteredTimeline" :key="item.id">
+                        <div class="timeline-item">
+                            <div class="timeline-icon" :class="item.color"></div>
+                            <div class="timeline-content">
+                                <div class="small fw-medium text-dark" x-html="item.text"></div>
+                                <div class="text-muted" style="font-size: 11.5px; margin-top: 2px;">
+                                    <i class="fa-regular fa-clock me-1"></i><span x-text="item.time"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template x-if="filteredTimeline.length === 0">
+                        <div class="text-muted small py-4 text-center">
+                            Tidak ada aktivitas terbaru untuk lokasi ini.
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function dashboardData() {
+            return {
+                selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
+                baseStats: {
+                    kedatangan: { value: "2.500", footer: "+30% dari minggu lalu" },
+                    pjpLama: { value: "2.000", footer: "+20% dari minggu lalu" },
+                    pjpBaru: { value: "500", footer: "-5% dari minggu lalu" },
+                    keluar: { value: "1.500", footer: "-15% dari minggu lalu" }
+                },
+                locationStats: {
+                    'Lokir Kemang': {
+                        kedatangan: { value: "680", footer: "+15% dari minggu lalu" },
+                        pjpLama: { value: "540", footer: "+22% dari minggu lalu" },
+                        pjpBaru: { value: "140", footer: "-2% dari minggu lalu" },
+                        keluar: { value: "430", footer: "-8% dari minggu lalu" }
+                    },
+                    'Lokir Senopati': {
+                        kedatangan: { value: "520", footer: "+18% dari minggu lalu" },
+                        pjpLama: { value: "410", footer: "+14% dari minggu lalu" },
+                        pjpBaru: { value: "110", footer: "+5% dari minggu lalu" },
+                        keluar: { value: "310", footer: "-4% dari minggu lalu" }
+                    },
+                    'Lokir Blok M': {
+                        kedatangan: { value: "850", footer: "+35% dari minggu lalu" },
+                        pjpLama: { value: "690", footer: "+25% dari minggu lalu" },
+                        pjpBaru: { value: "160", footer: "+10% dari minggu lalu" },
+                        keluar: { value: "520", footer: "-12% dari minggu lalu" }
+                    },
+                    'Lokir Menteng': {
+                        kedatangan: { value: "210", footer: "+5% dari minggu lalu" },
+                        pjpLama: { value: "170", footer: "+8% dari minggu lalu" },
+                        pjpBaru: { value: "40", footer: "-12% dari minggu lalu" },
+                        keluar: { value: "120", footer: "-20% dari minggu lalu" }
+                    },
+                    'Lokir Sudirman': {
+                        kedatangan: { value: "980", footer: "+40% dari minggu lalu" },
+                        pjpLama: { value: "790", footer: "+30% dari minggu lalu" },
+                        pjpBaru: { value: "190", footer: "+15% dari minggu lalu" },
+                        keluar: { value: "640", footer: "-10% dari minggu lalu" }
+                    }
+                },
+                chartData: [
+                    { label: "Sen", value: 35 },
+                    { label: "Sel", value: 45 },
+                    { label: "Rab", value: 30 },
+                    { label: "Kam", value: 60 },
+                    { label: "Jum", value: 80 },
+                    { label: "Sab", value: 95 },
+                    { label: "Min", value: 70, isToday: true }
+                ],
+                timeline: [
+                    { id: 1, color: "green", lokir: "Lokir Kemang", text: "<strong>B 1234 XYZ</strong> masuk melalui Gate A1", time: "2 menit lalu" },
+                    { id: 2, color: "red", lokir: "Lokir Senopati", text: "<strong>B 5678 ABC</strong> keluar dari Gate B1", time: "9 menit lalu" },
+                    { id: 3, color: "blue", lokir: "Lokir Kemang", text: "Member baru terdaftar: <strong>Agus Setiawan</strong>", time: "15 menit lalu" },
+                    { id: 4, color: "amber", lokir: "Lokir Blok M", text: "Pemutihan diajukan untuk <strong>B 9012 DEF</strong>", time: "30 menit lalu" },
+                    { id: 5, color: "green", lokir: "Lokir Sudirman", text: "<strong>B 4411 RTY</strong> masuk melalui Gate E1", time: "42 menit lalu" }
+                ],
+                init() {
+                    window.addEventListener('message', (event) => {
+                        if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
+                            this.selectedLokir = event.data.lokir;
+                        }
+                    });
+                },
+                get currentStats() {
+                    if (this.selectedLokir && this.locationStats[this.selectedLokir]) {
+                        return this.locationStats[this.selectedLokir];
+                    }
+                    return this.baseStats;
+                },
+                get currentChartData() {
+                    if (this.selectedLokir && this.selectedLokir !== 'Semua Lokir' && this.selectedLokir !== 'DKI Jakarta') {
+                        return this.chartData.map(d => ({
+                            ...d,
+                            value: Math.max(20, Math.round(d.value * 0.75))
+                        }));
+                    }
+                    return this.chartData;
+                },
+                get filteredTimeline() {
+                    return this.timeline.filter(item => {
+                        return !this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta' || item.lokir.toLowerCase().includes(this.selectedLokir.toLowerCase()) || this.selectedLokir.toLowerCase().includes(item.lokir.toLowerCase());
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

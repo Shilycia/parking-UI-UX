@@ -1,0 +1,658 @@
+/* ================================================
+   Soul Parking — Shared Design System
+   Professional Spacing & Enterprise Theme
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --sp-accent: #f97316;
+    --sp-accent-light: #fdba74;
+    --sp-accent-dark: #ea580c;
+    --sp-accent-bg: #fff7ed;
+
+    --sp-dark: #0f172a;
+    --sp-dark-2: #1e293b;
+    --sp-text: #334155;
+    --sp-text-light: #64748b;
+    --sp-text-muted: #94a3b8;
+
+    --sp-bg: #f8fafc;
+    --sp-card: #ffffff;
+    --sp-border: #e2e8f0;
+    --sp-border-light: #f1f5f9;
+
+    --sp-success: #10b981;
+    --sp-success-bg: #ecfdf5;
+    --sp-warning: #f59e0b;
+    --sp-warning-bg: #fffbeb;
+    --sp-danger: #ef4444;
+    --sp-danger-bg: #fef2f2;
+    --sp-info: #3b82f6;
+    --sp-info-bg: #eff6ff;
+    --sp-purple: #8b5cf6;
+    --sp-purple-bg: #f5f3ff;
+
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--sp-bg);
+    color: var(--sp-text);
+    margin: 0;
+    padding: 32px 36px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+}
+
+[x-cloak] { display: none !important; }
+
+/* --- Header Halaman & Breadcrumb --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.page-eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--sp-accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.page-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--sp-dark);
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.page-header-meta {
+    font-size: 13px;
+    color: var(--sp-text-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- Kartu Konten Utama --- */
+.content-card {
+    background: var(--sp-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--sp-border-light);
+    transition: box-shadow var(--transition);
+    margin-bottom: 28px;
+}
+
+.content-card.hoverable:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* --- Kartu Ringkasan Statistik --- */
+.stat-card {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: all var(--transition);
+    border: 1px solid var(--sp-border-light);
+    background: var(--sp-card);
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-card .card-body {
+    padding: 24px 26px 20px 26px;
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--sp-text-light);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.stat-value {
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+}
+
+.stat-footer {
+    padding: 11px 26px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.stat-footer .muted-inline {
+    font-weight: 400;
+    color: var(--sp-text-light);
+}
+
+/* --- Utilitas Warna & Tema Brand --- */
+.text-sp-success  { color: var(--sp-success) !important; }
+.text-sp-warning  { color: var(--sp-warning) !important; }
+.text-sp-danger   { color: var(--sp-danger) !important; }
+.text-sp-info     { color: var(--sp-info) !important; }
+.text-sp-purple   { color: var(--sp-purple) !important; }
+.text-sp-accent   { color: var(--sp-accent) !important; }
+
+.bg-success-soft { background-color: var(--sp-success-bg); color: #065f46; }
+.bg-warning-soft { background-color: var(--sp-warning-bg); color: #92400e; }
+.bg-danger-soft  { background-color: var(--sp-danger-bg);  color: #991b1b; }
+.bg-info-soft    { background-color: var(--sp-info-bg);    color: #1e40af; }
+.bg-purple-soft  { background-color: var(--sp-purple-bg);  color: #5b21b6; }
+
+/* --- Label Status & Badges --- */
+.badge {
+    font-weight: 600;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.3;
+}
+
+.badge-soft-success {
+    background-color: var(--sp-success-bg);
+    color: #065f46;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.badge-soft-warning {
+    background-color: var(--sp-warning-bg);
+    color: #92400e;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+.badge-soft-danger {
+    background-color: var(--sp-danger-bg);
+    color: #991b1b;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.badge-soft-info {
+    background-color: var(--sp-info-bg);
+    color: #1e40af;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+.badge-soft-purple {
+    background-color: var(--sp-purple-bg);
+    color: #5b21b6;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+/* --- Tabel Data Responsif --- */
+.table {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.table thead th {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--sp-text-light);
+    border-bottom: 1px solid var(--sp-border);
+    padding: 16px 20px;
+    white-space: nowrap;
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.table td {
+    font-size: 13.5px;
+    color: var(--sp-text);
+    vertical-align: middle;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--sp-border-light);
+    transition: background-color var(--transition);
+}
+
+.table tbody tr {
+    transition: background-color var(--transition);
+}
+
+.table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Tombol Aksi & Interaksi --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 8px 18px;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 12.5px;
+    border-radius: 7px;
+}
+
+.btn-brand {
+    background: linear-gradient(135deg, var(--sp-accent), var(--sp-accent-dark));
+    border: none;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.25);
+}
+
+.btn-brand:hover {
+    background: linear-gradient(135deg, var(--sp-accent-dark), #c2410c);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+}
+
+.btn-brand:active {
+    transform: translateY(0);
+}
+
+.btn-light {
+    background: var(--sp-bg);
+    border: 1px solid var(--sp-border);
+    color: var(--sp-text);
+}
+
+.btn-light:hover {
+    background: #e2e8f0;
+    color: var(--sp-dark);
+}
+
+/* --- Toolbar Pencarian & Filter Data --- */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--sp-border-light);
+    background: #ffffff;
+}
+
+.toolbar .input-group {
+    max-width: 300px;
+}
+
+.toolbar .input-group .form-control,
+.toolbar .input-group .input-group-text {
+    border-color: var(--sp-border);
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+.toolbar .input-group .input-group-text {
+    background: var(--sp-bg);
+    color: var(--sp-text-light);
+    border-right: none;
+}
+
+.toolbar .input-group .form-control {
+    border-left: none;
+}
+
+.toolbar .form-select {
+    border-color: var(--sp-border);
+    font-size: 13px;
+    color: var(--sp-text);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+}
+
+/* --- Sistem Pagination Dinamis --- */
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    font-size: 13px;
+    color: var(--sp-text-light);
+    border-top: 1px solid var(--sp-border-light);
+    background: #ffffff;
+}
+
+.pagination {
+    margin: 0;
+    gap: 4px;
+}
+
+.pagination .page-link {
+    font-size: 12.5px;
+    color: var(--sp-text);
+    border-color: var(--sp-border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all var(--transition);
+}
+
+.pagination .page-link:hover {
+    background: var(--sp-bg);
+    border-color: var(--sp-text-light);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--sp-accent), var(--sp-accent-dark));
+    border-color: var(--sp-accent);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* --- Komponen Formulir Input --- */
+.form-control,
+.form-select {
+    border: 1px solid var(--sp-border);
+    border-radius: var(--radius-sm);
+    padding: 9px 14px;
+    font-size: 13.5px;
+    color: var(--sp-dark);
+    transition: all var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sp-accent);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+    outline: none;
+}
+
+.form-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--sp-dark);
+    margin-bottom: 7px;
+    display: inline-block;
+}
+
+/* --- Progress Bar --- */
+.progress {
+    background-color: var(--sp-border-light);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    height: 7px;
+}
+
+.progress-bar {
+    border-radius: var(--radius-full);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Modal Dialog System --- */
+.sp-modal-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.sp-modal {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid var(--sp-border);
+}
+
+.sp-modal.sp-modal-lg {
+    max-width: 760px;
+}
+
+.sp-modal.sp-modal-sm {
+    max-width: 440px;
+}
+
+.sp-modal-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--sp-border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sp-modal-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--sp-dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sp-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--sp-text-light);
+    font-size: 18px;
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
+
+.sp-modal-close:hover {
+    background: var(--sp-bg);
+    color: var(--sp-dark);
+}
+
+.sp-modal-body {
+    padding: 28px;
+    overflow-y: auto;
+    max-height: calc(90vh - 140px);
+}
+
+.sp-modal-footer {
+    padding: 18px 28px;
+    border-top: 1px solid var(--sp-border-light);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    background: var(--sp-bg);
+}
+
+/* --- Toast Notifikasi Interaktif --- */
+.sp-toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    padding: 14px 22px;
+    border-radius: var(--radius);
+    background: var(--sp-dark);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-xl);
+    animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sp-toast.sp-toast-success {
+    background: #064e3b;
+    color: #ecfdf5;
+    border: 1px solid #059669;
+}
+
+.sp-toast.sp-toast-danger {
+    background: #7f1d1d;
+    color: #fef2f2;
+    border: 1px solid #dc2626;
+}
+
+.sp-toast.sp-toast-info {
+    background: #1e3a8a;
+    color: #eff6ff;
+    border: 1px solid #2563eb;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalScaleUp {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes toastSlideIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- Animasi & Transisi Lembut --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+    animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-in-delay-1 { animation-delay: 0.05s; }
+.animate-in-delay-2 { animation-delay: 0.10s; }
+.animate-in-delay-3 { animation-delay: 0.15s; }
+.animate-in-delay-4 { animation-delay: 0.20s; }
+
+/* --- Kustomisasi Desain SweetAlert2 Soul Parking --- */
+.sp-swal-popup {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    border-radius: 16px !important;
+    padding: 26px 28px !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+    border: 1px solid var(--sp-border) !important;
+}
+
+.sp-swal-popup .swal2-icon {
+    margin: 8px auto 16px !important;
+    transform: scale(0.9);
+}
+
+.sp-swal-popup .swal2-title {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin-bottom: 8px !important;
+}
+
+.sp-swal-popup .swal2-html-container {
+    font-size: 13.5px !important;
+    color: #64748b !important;
+    line-height: 1.5 !important;
+    margin: 8px 0 0 0 !important;
+}
+
+.sp-swal-popup .swal2-actions {
+    gap: 12px !important;
+    margin-top: 24px !important;
+    width: 100% !important;
+    justify-content: flex-end !important;
+}
+
+.sp-swal-popup .swal2-styled {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 9px 20px !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+
+.sp-swal-popup .swal2-confirm {
+    background: linear-gradient(135deg, var(--sp-accent), var(--sp-accent-dark)) !important;
+}
+
+.sp-swal-popup .swal2-cancel {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.sp-swal-popup .swal2-cancel:hover {
+    background: #e2e8f0 !important;
+}
+

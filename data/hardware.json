@@ -1,0 +1,20 @@
+{
+  "stats": {
+    "totalPerangkat": { "value": 42, "footer": "Terpasang di 6 lokir" },
+    "online": { "value": 36, "footer": "90% operasional normal" },
+    "offline": { "value": 4, "footer": "Perlu pengecekan teknis" },
+    "maintenance": { "value": 2, "footer": "Jadwal servis berkala" }
+  },
+  "data": [
+    { "id": 1, "kode": "HW-CAM-001", "nama": "CCTV ANPR LPR Inbound", "tipe": "Kamera CCTV", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Kemang", "posisi": "Gate A1", "status": "Online", "statusClass": "badge badge-soft-success", "uptime": "99.8%", "terakhirMt": "10 Agu 2026" },
+    { "id": 2, "kode": "HW-GATE-002", "nama": "MX-50 Automatic Barrier", "tipe": "Gate Barrier", "tipeClass": "badge badge-soft-purple", "lokir": "Lokir Kemang", "posisi": "Gate A2", "status": "Online", "statusClass": "badge badge-soft-success", "uptime": "99.5%", "terakhirMt": "15 Agu 2026" },
+    { "id": 3, "kode": "HW-PRT-003", "nama": "Epson Thermal TM-T82X", "tipe": "Printer Struk", "tipeClass": "badge badge-soft-warning", "lokir": "Lokir Senopati", "posisi": "Pos Kasir 1", "status": "Online", "statusClass": "badge badge-soft-success", "uptime": "97.2%", "terakhirMt": "05 Agu 2026" },
+    { "id": 4, "kode": "HW-SCN-004", "nama": "Honeywell 2D QR Scanner", "tipe": "Scanner QR", "tipeClass": "badge badge-soft-success", "lokir": "Lokir Blok M", "posisi": "Gate C1", "status": "Offline", "statusClass": "badge badge-soft-danger", "uptime": "0%", "terakhirMt": "19 Agu 2026" },
+    { "id": 5, "kode": "HW-LED-005", "nama": "P10 Outdoor Slot Display", "tipe": "Display LED", "tipeClass": "badge bg-light text-muted border", "lokir": "Lokir Menteng", "posisi": "Entrance Lobby", "status": "Maintenance", "statusClass": "badge badge-soft-warning", "uptime": "85.0%", "terakhirMt": "22 Agu 2026" },
+    { "id": 6, "kode": "HW-GATE-006", "nama": "Palang Pintu Otomatis Servo", "tipe": "Gate Barrier", "tipeClass": "badge badge-soft-purple", "lokir": "Lokir Sudirman", "posisi": "Gate E1", "status": "Online", "statusClass": "badge badge-soft-success", "uptime": "99.9%", "terakhirMt": "18 Agu 2026" },
+    { "id": 7, "kode": "HW-CAM-007", "nama": "Dome Camera 360 View", "tipe": "Kamera CCTV", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Senopati", "posisi": "Area Parkir Timur", "status": "Online", "statusClass": "badge badge-soft-success", "uptime": "99.1%", "terakhirMt": "12 Agu 2026" },
+    { "id": 8, "kode": "HW-PRT-008", "nama": "Bixolon Thermal Kiosk 80mm", "tipe": "Printer Struk", "tipeClass": "badge badge-soft-warning", "lokir": "Lokir Blok M", "posisi": "Manless Gate C2", "status": "Online", "statusClass": "badge badge-soft-success", "uptime": "98.4%", "terakhirMt": "14 Agu 2026" },
+    { "id": 9, "kode": "HW-SCN-009", "nama": "Zebra DS2208 Handheld Scanner", "tipe": "Scanner QR", "tipeClass": "badge badge-soft-success", "lokir": "Lokir Kemang", "posisi": "Pos Valet", "status": "Online", "statusClass": "badge badge-soft-success", "uptime": "99.7%", "terakhirMt": "08 Agu 2026" },
+    { "id": 10, "kode": "HW-CAM-010", "nama": "Bullet Cam Outdoor IP67", "tipe": "Kamera CCTV", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Sudirman", "posisi": "Exit Gate E2", "status": "Offline", "statusClass": "badge badge-soft-danger", "uptime": "0%", "terakhirMt": "20 Agu 2026" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "stats": {
+    "permintaanBaru": { "value": 15, "footer": "Perlu verifikasi admin" },
+    "disetujuiBulanIni": { "value": 42, "footer": "Total 42 member aktif" },
+    "ditolakBulanIni": { "value": 3, "footer": "Dokumen tidak valid" }
+  },
+  "data": [
+    { "id": 1, "tanggal": "23 Agu 2026", "nama": "Fajar Nugraha", "ktp": "3171023456780001", "plat": "B 1122 KAA", "jenis": "Mobil", "icon": "fa-solid fa-car", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Kemang", "status": "Menunggu", "statusClass": "badge badge-soft-warning" },
+    { "id": 2, "tanggal": "22 Agu 2026", "nama": "Rina Wahyuni", "ktp": "3172056789010003", "plat": "B 3344 BB", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "tipe": "Tahunan", "tipeClass": "badge badge-soft-purple", "lokir": "Lokir Senopati", "status": "Disetujui", "statusClass": "badge badge-soft-success" },
+    { "id": 3, "tanggal": "22 Agu 2026", "nama": "Gunawan Wibisono", "ktp": "3173089012340002", "plat": "B 5566 CC", "jenis": "Mobil", "icon": "fa-solid fa-car", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Blok M", "status": "Menunggu", "statusClass": "badge badge-soft-warning" },
+    { "id": 4, "tanggal": "21 Agu 2026", "nama": "Maya Indah", "ktp": "3174012345670005", "plat": "B 7788 DD", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Menteng", "status": "Ditolak", "statusClass": "badge badge-soft-danger" },
+    { "id": 5, "tanggal": "20 Agu 2026", "nama": "Surya Pratama", "ktp": "3175045678900004", "plat": "B 9900 EE", "jenis": "Mobil", "icon": "fa-solid fa-car", "tipe": "Tahunan", "tipeClass": "badge badge-soft-purple", "lokir": "Lokir Kemang", "status": "Disetujui", "statusClass": "badge badge-soft-success" },
+    { "id": 6, "tanggal": "20 Agu 2026", "nama": "Angga Saputra", "ktp": "3171098765430008", "plat": "B 2468 SDR", "jenis": "Mobil", "icon": "fa-solid fa-car", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Sudirman", "status": "Menunggu", "statusClass": "badge badge-soft-warning" },
+    { "id": 7, "tanggal": "19 Agu 2026", "nama": "Hendra Wijaya", "ktp": "3172087654320009", "plat": "B 8899 GHK", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Senopati", "status": "Disetujui", "statusClass": "badge badge-soft-success" },
+    { "id": 8, "tanggal": "19 Agu 2026", "nama": "Dewi Sartika", "ktp": "3173065432100010", "plat": "B 1357 PLM", "jenis": "Mobil", "icon": "fa-solid fa-car", "tipe": "Tahunan", "tipeClass": "badge badge-soft-purple", "lokir": "Lokir Blok M", "status": "Disetujui", "statusClass": "badge badge-soft-success" },
+    { "id": 9, "tanggal": "18 Agu 2026", "nama": "Bambang Trihatmojo", "ktp": "3174054321090011", "plat": "B 9753 QWE", "jenis": "Mobil", "icon": "fa-solid fa-car", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Kemang", "status": "Menunggu", "statusClass": "badge badge-soft-warning" },
+    { "id": 10, "tanggal": "18 Agu 2026", "nama": "Citra Kirana", "ktp": "3175043210980012", "plat": "B 6420 ZXC", "jenis": "Motor", "icon": "fa-solid fa-motorcycle", "tipe": "Bulanan", "tipeClass": "badge badge-soft-info", "lokir": "Lokir Sudirman", "status": "Disetujui", "statusClass": "badge badge-soft-success" }
+  ]
+}

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift — Soul Parking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="swal-helper.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .shift-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .time-range {
+            font-weight: 600;
+            color: var(--sp-dark);
+            font-size: 13.5px;
+        }
+        .operator-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #f8fafc;
+            border: 1px solid var(--sp-border);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--sp-dark);
+            transition: all 0.15s;
+        }
+        .operator-pill:hover {
+            border-color: var(--sp-accent-light);
+            background: var(--sp-accent-bg);
+        }
+        .operator-pill-remove {
+            cursor: pointer;
+            color: var(--sp-text-light);
+            margin-left: 2px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+        }
+        .operator-pill-remove:hover {
+            color: var(--sp-danger);
+        }
+        .btn-add-operator {
+            border: 1px dashed var(--sp-border);
+            background: transparent;
+            color: var(--sp-accent);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-add-operator:hover {
+            background: var(--sp-accent-bg);
+            border-color: var(--sp-accent);
+        }
+    </style>
+</head>
+<body x-data="shiftApp()" x-cloak>
+    <!-- --- Page Header --- -->
+    <div class="page-header d-flex justify-content-between align-items-center animate-in">
+        <div>
+            <div class="page-eyebrow">Pengaturan Lokasi</div>
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="page-title">Manajemen Shift &amp; Petugas</h1>
+                <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
+                    <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
+                </span>
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-brand btn-sm" @click="openAddModal()">
+                <i class="fa-solid fa-plus me-1"></i> Tambah Shift
+            </button>
+        </div>
+    </div>
+
+    <!-- --- Content Card with Table --- -->
+    <div class="content-card animate-in animate-in-delay-1" style="padding: 0;">
+        <!-- --- Toolbar --- -->
+        <div class="toolbar">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+                <div class="input-group" style="max-width: 280px;">
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" class="form-control" placeholder="Cari shift / nama petugas..." x-model="search" @input="currentPage = 1">
+                </div>
+            </div>
+            <div class="text-muted" style="font-size: 12.5px;">
+                <span x-text="filteredShifts.length"></span> jadwal shift
+            </div>
+        </div>
+
+        <!-- --- Table --- -->
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">No</th>
+                        <th>Nama Shift</th>
+                        <th>Lokir</th>
+                        <th>Jam Kerja</th>
+                        <th>Durasi</th>
+                        <th style="min-width: 320px;">Operator Lapangan yang Bertugas</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="(shift, index) in paginatedShifts" :key="shift.id">
+                        <tr>
+                            <td x-text="(currentPage - 1) * pageSize + index + 1"></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="shift-icon" :style="'background:' + shift.iconBg + '; color:' + shift.iconColor + ';'">
+                                        <i :class="shift.icon"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold text-dark" x-text="shift.nama"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td x-text="shift.lokir"></td>
+                            <td>
+                                <span class="time-range" x-text="shift.jamMulai + ' — ' + shift.jamSelesai"></span>
+                            </td>
+                            <td>
+                                <span class="badge badge-soft-info" x-text="shift.durasi"></span>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1 align-items-center py-1">
+                                    <template x-for="(operator, opIdx) in shift.petugasList" :key="opIdx">
+                                        <span class="operator-pill">
+                                            <i class="fa-solid fa-user-gear text-sp-accent" style="font-size: 10px;"></i>
+                                            <span x-text="operator"></span>
+                                        </span>
+                                    </template>
+                                    <button class="btn-add-operator ms-1" @click="openManagePetugasModal(shift)">
+                                        <i class="fa-solid fa-user-plus me-1"></i> Tambah Orang
+                                    </button>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge" :class="shift.status === 'Aktif' ? 'badge-soft-success' : 'badge-soft-danger'" x-text="shift.status"></span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="d-flex gap-1 justify-content-end">
+                                    <button class="btn btn-sm btn-light text-sp-accent" title="Kelola Petugas Shift" @click="openManagePetugasModal(shift)">
+                                        <i class="fa-solid fa-users-gear"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-primary" title="Edit Shift" @click="openEditModal(shift)">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-danger" title="Hapus Shift" @click="deleteShift(shift)">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    <template x-if="paginatedShifts.length === 0">
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">
+                                Tidak ada jadwal shift untuk lokasi ini.
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- --- Table Footer Pagination --- -->
+        <div class="table-footer p-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-muted small">
+            <div>
+                Menampilkan <strong x-text="filteredShifts.length === 0 ? 0 : ((currentPage - 1) * pageSize + 1)"></strong> - <strong x-text="Math.min(currentPage * pageSize, filteredShifts.length)"></strong> dari <strong x-text="filteredShifts.length"></strong> jadwal shift
+            </div>
+            <nav x-show="totalPages > 1">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item" :class="{ 'disabled': currentPage === 1 }">
+                        <a class="page-link" href="javascript:void(0)" @click="prevPage()"><i class="fa-solid fa-chevron-left" style="font-size: 11px;"></i></a>
+                    </li>
+                    <template x-for="p in totalPages" :key="p">
+                        <li class="page-item" :class="{ 'active': currentPage === p }">
+                            <a class="page-link" href="javascript:void(0)" @click="setPage(p)" x-text="p"></a>
+                        </li>
+                    </template>
+                    <li class="page-item" :class="{ 'disabled': currentPage === totalPages }">
+                        <a class="page-link" href="javascript:void(0)" @click="nextPage()"><i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- --- Modal Form (Tambah / Edit Shift) --- -->
+    <template x-if="modalOpen">
+        <div class="sp-modal-backdrop" @click.self="modalOpen = false">
+            <div class="sp-modal" style="max-width: 580px;">
+                <div class="sp-modal-header">
+                    <h5 class="sp-modal-title">
+                        <i :class="isEdit ? 'fa-solid fa-pen-to-square text-primary' : 'fa-solid fa-business-time text-sp-accent'"></i>
+                        <span x-text="isEdit ? 'Edit Jadwal Shift' : 'Tambah Jadwal Shift Baru'"></span>
+                    </h5>
+                    <button class="sp-modal-close" @click="modalOpen = false"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sp-modal-body">
+                    <form @submit.prevent="saveShift()">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Nama Shift</label>
+                                <input type="text" class="form-control" x-model="formData.nama" required placeholder="Shift Pagi">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Lokir Penugasan</label>
+                                <input type="text" class="form-control" x-model="formData.lokir" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Jam Mulai</label>
+                                <input type="time" class="form-control" x-model="formData.jamMulai" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Jam Selesai</label>
+                                <input type="time" class="form-control" x-model="formData.jamSelesai" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold d-flex justify-content-between">
+                                    <span>Operator Lapangan yang Ditugaskan:</span>
+                                    <span class="text-muted fw-normal" x-text="formData.petugasList.length + ' orang'"></span>
+                                </label>
+                                
+                                <!-- --- Operator Tags --- -->
+                                <div class="p-2 border rounded bg-light mb-2 d-flex flex-wrap gap-1 min-vh-25">
+                                    <template x-for="(op, opIndex) in formData.petugasList" :key="opIndex">
+                                        <span class="operator-pill bg-white">
+                                            <i class="fa-solid fa-user-gear text-sp-accent" style="font-size: 11px;"></i>
+                                            <span x-text="op"></span>
+                                            <span class="operator-pill-remove" @click="removeOperatorFromForm(opIndex)" title="Hapus dari shift">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </span>
+                                        </span>
+                                    </template>
+                                    <template x-if="formData.petugasList.length === 0">
+                                        <span class="text-muted small py-1 px-2 fst-italic">Belum ada operator yang ditugaskan.</span>
+                                    </template>
+                                </div>
+
+                                <!-- --- Input Quick Add Operator --- -->
+                                <div class="input-group">
+                                    <select class="form-select form-select-sm" x-model="selectedOperatorToAdd">
+                                        <option value="">-- Pilih dari Operator Lapangan Terdaftar --</option>
+                                        <template x-for="opName in availableOperatorOptions" :key="opName">
+                                            <option :value="opName" x-text="opName"></option>
+                                        </template>
+                                    </select>
+                                    <button class="btn btn-sm btn-outline-secondary" type="button" @click="addSelectedOperatorToForm()">
+                                        <i class="fa-solid fa-plus me-1"></i> Tambah
+                                    </button>
+                                </div>
+                                <div class="input-group mt-2">
+                                    <input type="text" class="form-control form-control-sm" placeholder="Atau ketik nama operator manual..." x-model="customOperatorName" @keydown.enter.prevent="addCustomOperatorToForm()">
+                                    <button class="btn btn-sm btn-outline-secondary" type="button" @click="addCustomOperatorToForm()">
+                                        <i class="fa-solid fa-user-plus me-1"></i> Tambah Manual
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Status Shift</label>
+                                <select class="form-select" x-model="formData.status">
+                                    <option value="Aktif">Aktif</option>
+                                    <option value="Nonaktif">Nonaktif</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="sp-modal-footer">
+                    <button type="button" class="btn btn-sm btn-light" @click="modalOpen = false">Batal</button>
+                    <button type="button" class="btn btn-sm btn-brand" @click="saveShift()">
+                        <i class="fa-solid fa-check me-1"></i> <span x-text="isEdit ? 'Simpan Perubahan' : 'Tambah Shift'"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- --- Modal Kelola & Tambah Petugas Shift Langsung --- -->
+    <template x-if="managePetugasModal && activeShift">
+        <div class="sp-modal-backdrop" @click.self="managePetugasModal = false">
+            <div class="sp-modal" style="max-width: 520px;">
+                <div class="sp-modal-header">
+                    <h5 class="sp-modal-title">
+                        <i class="fa-solid fa-users-gear text-sp-accent"></i>
+                        Kelola Operator — <span x-text="activeShift.nama"></span>
+                    </h5>
+                    <button class="sp-modal-close" @click="managePetugasModal = false"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sp-modal-body">
+                    <div class="p-3 bg-light rounded mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-dark fs-6" x-text="activeShift.lokir"></span>
+                            <span class="badge bg-warning-soft text-warning" x-text="activeShift.jamMulai + ' — ' + activeShift.jamSelesai"></span>
+                        </div>
+                        <div class="text-muted small">
+                            Total Operator Bertugas: <strong class="text-dark" x-text="activeShift.petugasList.length + ' Orang'"></strong>
+                        </div>
+                    </div>
+
+                    <!-- --- List Petugas Aktif --- -->
+                    <label class="form-label small fw-semibold text-muted mb-2">Daftar Operator Lapangan yang Bertugas:</label>
+                    <div class="list-group mb-3">
+                        <template x-for="(person, pIdx) in activeShift.petugasList" :key="pIdx">
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle bg-warning-soft text-warning d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; font-size: 11px;">
+                                        <i class="fa-solid fa-user-gear"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold text-dark small" x-text="person"></div>
+                                        <div class="text-muted" style="font-size: 11px;">Role: Operator Lapangan</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-light text-danger" title="Keluarkan dari shift ini" @click="removeOperatorFromShift(pIdx)">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </template>
+                        <template x-if="activeShift.petugasList.length === 0">
+                            <div class="list-group-item text-center py-3 text-muted small">
+                                Belum ada petugas ditugaskan pada shift ini.
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- --- Quick Add Section --- -->
+                    <div class="border-top pt-3">
+                        <label class="form-label small fw-semibold">Tambah Petugas Baru ke Shift Ini:</label>
+                        <div class="input-group mb-2">
+                            <select class="form-select form-select-sm" x-model="quickOperatorSelect">
+                                <option value="">-- Pilih Operator Terdaftar --</option>
+                                <template x-for="opName in availableOperatorOptions" :key="opName">
+                                    <option :value="opName" x-text="opName"></option>
+                                </template>
+                            </select>
+                            <button class="btn btn-sm btn-brand" type="button" @click="addQuickOperator()">
+                                <i class="fa-solid fa-plus me-1"></i> Tambahkan
+                            </button>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-sm" placeholder="Atau ketik nama petugas baru..." x-model="quickCustomName" @keydown.enter.prevent="addQuickCustomOperator()">
+                            <button class="btn btn-sm btn-outline-secondary" type="button" @click="addQuickCustomOperator()">
+                                <i class="fa-solid fa-user-plus me-1"></i> Tambah Manual
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="sp-modal-footer">
+                    <button type="button" class="btn btn-sm btn-brand" @click="managePetugasModal = false">
+                        <i class="fa-solid fa-check me-1"></i> Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- --- Toast Notification --- -->
+    <template x-if="toast.show">
+        <div class="sp-toast" :class="'sp-toast-' + toast.type">
+            <i class="fa-solid" :class="toast.type === 'success' ? 'fa-circle-check' : 'fa-trash-can'"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </template>
+
+    <script>
+        function shiftApp() {
+            return {
+                search: '',
+                selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
+                currentPage: 1,
+                pageSize: 5,
+                modalOpen: false,
+                managePetugasModal: false,
+                isEdit: false,
+                activeShift: null,
+                selectedOperatorToAdd: '',
+                customOperatorName: '',
+                quickOperatorSelect: '',
+                quickCustomName: '',
+                toast: { show: false, message: '', type: 'success' },
+                availableOperatorOptions: [
+                    'Agus Setiawan',
+                    'Siti Rahma',
+                    'Joko Widodo',
+                    'Rian Hidayat',
+                    'Eko Prasetyo',
+                    'Budi Santoso',
+                    'Fajar Nugraha',
+                    'Rizal Pratama',
+                    'Gunawan Santoso',
+                    'Hendra Wijaya',
+                    'Farhan Maulana',
+                    'Dewi Lestari',
+                    'Anita Wijaya',
+                    'Bambang Supriyanto',
+                    'Ratna Sari',
+                    'Candra Wijaya',
+                    'Maya Sartika',
+                    'Indra Pratama',
+                    'Doni Prasetyo',
+                    'Citra Kirana'
+                ],
+                formData: {
+                    id: null,
+                    nama: '',
+                    lokir: 'Lokir Kemang',
+                    jamMulai: '06:00',
+                    jamSelesai: '14:00',
+                    petugasList: [],
+                    status: 'Aktif'
+                },
+                shifts: [],
+                async init() {
+                    try {
+                        const res = await fetch('../data/shift.json');
+                        if (res.ok) {
+                            const json = await res.json();
+                            if (json.data) {
+                                this.shifts = json.data.map(s => {
+                                    if (!s.petugasList) {
+                                        s.petugasList = ['Agus Setiawan', 'Siti Rahma'];
+                                    }
+                                    s.petugas = s.petugasList.length;
+                                    return s;
+                                });
+                            }
+                        }
+                    } catch (e) {
+                        console.warn('Loaded fallback data for Shift');
+                    }
+
+                    window.addEventListener('message', (event) => {
+                        if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
+                            this.selectedLokir = event.data.lokir;
+                            this.currentPage = 1;
+                        }
+                    });
+                },
+                showToast(message, type = 'success') {
+                    this.toast = { show: true, message, type };
+                    setTimeout(() => { this.toast.show = false; }, 3000);
+                },
+                setPage(p) {
+                    if (p >= 1 && p <= this.totalPages) this.currentPage = p;
+                },
+                prevPage() {
+                    if (this.currentPage > 1) this.currentPage--;
+                },
+                nextPage() {
+                    if (this.currentPage < this.totalPages) this.currentPage++;
+                },
+                openAddModal() {
+                    this.isEdit = false;
+                    const defaultLokir = this.selectedLokir && this.selectedLokir !== 'Semua Lokir' ? this.selectedLokir : 'Lokir Kemang';
+                    this.formData = {
+                        id: Date.now(),
+                        nama: 'Shift Lembur',
+                        lokir: defaultLokir,
+                        jamMulai: '18:00',
+                        jamSelesai: '02:00',
+                        petugasList: ['Agus Setiawan', 'Rian Hidayat'],
+                        status: 'Aktif'
+                    };
+                    this.selectedOperatorToAdd = '';
+                    this.customOperatorName = '';
+                    this.modalOpen = true;
+                },
+                openEditModal(shift) {
+                    this.isEdit = true;
+                    this.formData = JSON.parse(JSON.stringify(shift));
+                    if (!this.formData.petugasList) this.formData.petugasList = [];
+                    this.selectedOperatorToAdd = '';
+                    this.customOperatorName = '';
+                    this.modalOpen = true;
+                },
+                addSelectedOperatorToForm() {
+                    if (this.selectedOperatorToAdd && !this.formData.petugasList.includes(this.selectedOperatorToAdd)) {
+                        this.formData.petugasList.push(this.selectedOperatorToAdd);
+                        this.selectedOperatorToAdd = '';
+                    }
+                },
+                addCustomOperatorToForm() {
+                    const trimmed = this.customOperatorName.trim();
+                    if (trimmed && !this.formData.petugasList.includes(trimmed)) {
+                        this.formData.petugasList.push(trimmed);
+                        this.customOperatorName = '';
+                    }
+                },
+                removeOperatorFromForm(idx) {
+                    this.formData.petugasList.splice(idx, 1);
+                },
+                openManagePetugasModal(shift) {
+                    this.activeShift = shift;
+                    if (!this.activeShift.petugasList) this.activeShift.petugasList = [];
+                    this.quickOperatorSelect = '';
+                    this.quickCustomName = '';
+                    this.managePetugasModal = true;
+                },
+                addQuickOperator() {
+                    if (this.quickOperatorSelect && !this.activeShift.petugasList.includes(this.quickOperatorSelect)) {
+                        this.activeShift.petugasList.push(this.quickOperatorSelect);
+                        this.activeShift.petugas = this.activeShift.petugasList.length;
+                        this.showToast(`${this.quickOperatorSelect} ditambahkan ke ${this.activeShift.nama}!`, 'success');
+                        this.quickOperatorSelect = '';
+                    }
+                },
+                addQuickCustomOperator() {
+                    const trimmed = this.quickCustomName.trim();
+                    if (trimmed && !this.activeShift.petugasList.includes(trimmed)) {
+                        this.activeShift.petugasList.push(trimmed);
+                        this.activeShift.petugas = this.activeShift.petugasList.length;
+                        this.showToast(`${trimmed} ditambahkan ke ${this.activeShift.nama}!`, 'success');
+                        this.quickCustomName = '';
+                    }
+                },
+                async removeOperatorFromShift(idx) {
+                    const removed = this.activeShift.petugasList[idx];
+                    const res = await SPAlert.confirmAction('Keluarkan Petugas?', `Apakah Anda yakin ingin mengeluarkan "${removed}" dari jadwal ${this.activeShift.nama}?`, '<i class="fa-solid fa-user-minus me-1"></i> Ya, Keluarkan', '#ef4444', 'warning');
+                    if (!res.isConfirmed) return;
+
+                    this.activeShift.petugasList.splice(idx, 1);
+                    this.activeShift.petugas = this.activeShift.petugasList.length;
+                    this.showToast(`${removed} dihapus dari shift ini.`, 'danger');
+                },
+                async saveShift() {
+                    if (!this.formData.nama || !this.formData.jamMulai) {
+                        this.showToast('Lengkapi nama dan jam kerja shift!', 'danger');
+                        return;
+                    }
+                    this.formData.durasi = '8 jam';
+                    this.formData.petugas = this.formData.petugasList.length;
+                    this.formData.icon = 'fa-solid fa-clock';
+                    this.formData.iconBg = 'var(--sp-info-bg)';
+                    this.formData.iconColor = 'var(--sp-info)';
+
+                    if (this.isEdit) {
+                        const res = await SPAlert.confirmSave('Simpan Perubahan Shift?', `Apakah Anda yakin ingin menyimpan perubahan pada jadwal "${this.formData.nama}"?`);
+                        if (!res.isConfirmed) return;
+
+                        const idx = this.shifts.findIndex(s => s.id === this.formData.id);
+                        if (idx !== -1) {
+                            this.shifts[idx] = { ...this.formData };
+                            this.showToast(`Shift ${this.formData.nama} berhasil diperbarui!`, 'success');
+                        }
+                    } else {
+                        this.shifts.unshift({ ...this.formData });
+                        this.showToast(`Shift ${this.formData.nama} berhasil ditambahkan!`, 'success');
+                    }
+                    this.modalOpen = false;
+                },
+                async deleteShift(shift) {
+                    const res = await SPAlert.confirmDelete('Hapus Jadwal Shift?', `Apakah Anda yakin ingin menghapus jadwal "${shift.nama}" (${shift.lokir})?`);
+                    if (res.isConfirmed) {
+                        this.shifts = this.shifts.filter(s => s.id !== shift.id);
+                        this.showToast(`Shift ${shift.nama} telah dihapus.`, 'danger');
+                    }
+                },
+                get filteredByLokir() {
+                    return this.shifts.filter(s => {
+                        return !this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta' || s.lokir.toLowerCase().includes(this.selectedLokir.toLowerCase()) || this.selectedLokir.toLowerCase().includes(s.lokir.toLowerCase());
+                    });
+                },
+                get filteredShifts() {
+                    return this.filteredByLokir.filter(s => {
+                        const q = this.search.toLowerCase();
+                        const matchName = s.nama.toLowerCase().includes(q);
+                        const matchPetugas = s.petugasList && s.petugasList.some(p => p.toLowerCase().includes(q));
+                        return this.search === '' || matchName || matchPetugas;
+                    });
+                },
+                get totalPages() {
+                    return Math.ceil(this.filteredShifts.length / this.pageSize) || 1;
+                },
+                get paginatedShifts() {
+                    if (this.currentPage > this.totalPages) this.currentPage = 1;
+                    const start = (this.currentPage - 1) * this.pageSize;
+                    return this.filteredShifts.slice(start, start + this.pageSize);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

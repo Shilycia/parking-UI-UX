@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soul Parking Management System</title>
+    <meta name="description" content="Sistem manajemen parkir terpadu untuk mengelola lokasi, trafik, pendapatan, dan pengguna.">
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="pages/swal-helper.js"></script>
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        /* ── Resets & Tokens ─────────────────────────── */
+        [x-cloak] { display: none !important; }
+
+        :root {
+            --sp-accent: #f97316;
+            --sp-accent-light: #fdba74;
+            --sp-accent-dark: #ea580c;
+            --sp-accent-bg: #fff7ed;
+            --sp-dark: #1e293b;
+            --sp-dark-2: #334155;
+            --sp-text: #475569;
+            --sp-text-light: #94a3b8;
+            --sp-bg: #f8fafc;
+            --sp-border: #e2e8f0;
+            --sp-border-light: #f1f5f9;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--sp-bg);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            margin: 0 !important;
+            padding: 0 !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden;
+        }
+
+        /* --- Konfigurasi Layout Sidebar --- */
+        .sidebar {
+            width: 272px;
+            min-width: 272px;
+            background: #ffffff;
+            height: 100vh;
+            border-right: 1px solid var(--sp-border);
+            display: flex;
+            flex-direction: column;
+            transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                        min-width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .sidebar.collapsed {
+            width: 0;
+            min-width: 0;
+            border-right-color: transparent;
+            transform: translateX(-100%);
+        }
+
+        .sidebar-brand {
+            padding: 24px 20px 20px;
+            border-bottom: 1px solid var(--sp-border-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--sp-accent) 0%, var(--sp-accent-dark) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--sp-dark);
+            line-height: 1.2;
+            letter-spacing: -0.2px;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            color: var(--sp-text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 12px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--sp-border) transparent;
+        }
+
+        .sidebar-nav::-webkit-scrollbar { width: 4px; }
+        .sidebar-nav::-webkit-scrollbar-thumb { background: var(--sp-border); border-radius: 4px; }
+
+        .menu-section { margin-bottom: 6px; }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-radius: 9px;
+            color: var(--sp-text);
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            user-select: none;
+            text-decoration: none;
+            margin-bottom: 2px;
+        }
+
+        .menu-item:hover {
+            background: var(--sp-bg);
+            color: var(--sp-accent);
+        }
+
+        .menu-item.active {
+            background: var(--sp-accent-bg);
+            color: var(--sp-accent);
+            font-weight: 600;
+        }
+
+        .menu-item .mi-icon {
+            font-size: 14px;
+            width: 20px;
+            text-align: center;
+            margin-right: 10px;
+            color: var(--sp-text-light);
+            transition: color var(--transition);
+        }
+
+        .menu-item:hover .mi-icon,
+        .menu-item.active .mi-icon {
+            color: var(--sp-accent);
+        }
+
+        .menu-group-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--sp-text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: color var(--transition);
+            user-select: none;
+            margin-bottom: 2px;
+        }
+
+        .menu-group-title:hover { color: var(--sp-dark); }
+        .menu-group-title .mgt-icon { margin-right: 8px; font-size: 12px; }
+        .menu-group-title .mgt-chevron { font-size: 10px; transition: transform var(--transition); }
+
+        .submenu {
+            list-style: none;
+            padding: 2px 0 2px 14px;
+            margin: 0;
+        }
+
+        .submenu li {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--sp-text);
+            cursor: pointer;
+            transition: all var(--transition);
+            user-select: none;
+            margin-bottom: 1px;
+        }
+
+        .submenu li:hover {
+            background: var(--sp-bg);
+            color: var(--sp-accent);
+        }
+
+        .submenu li.active { color: var(--sp-accent); font-weight: 600; background: var(--sp-accent-bg); }
+
+        .menu-divider {
+            height: 1px;
+            background: var(--sp-border-light);
+            margin: 12px 6px;
+        }
+
+        .logout-item { color: #ef4444 !important; }
+        .logout-item .mi-icon { color: #ef4444 !important; }
+        .logout-item:hover { background: #fef2f2 !important; }
+
+        /* --- Area Konten Utama & Topbar --- */
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background: var(--sp-bg);
+        }
+
+        /* --- Navigasi Topbar Header --- */
+        .topbar {
+            height: 68px;
+            background: #1e293b;
+            color: #ffffff;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .topbar-left { display: flex; align-items: center; gap: 18px; }
+
+        .sidebar-toggle {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #fff;
+            width: 38px; height: 38px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .sidebar-toggle:hover { background: rgba(255,255,255,0.16); }
+
+        .breadcrumb-text {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            font-weight: 400;
+        }
+
+        .breadcrumb-text span { color: rgba(255,255,255,0.95); font-weight: 600; }
+
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+
+        /* --- Dropdown Selector Lokasi Cabang --- */
+        .region-select { display: flex; align-items: center; }
+
+        .region-select select {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 7px 16px;
+            border-radius: 8px 0 0 8px;
+            outline: none;
+            cursor: pointer;
+            height: 38px;
+            font-family: inherit;
+            min-width: 160px;
+            transition: all 0.2s;
+        }
+
+        .region-select select:focus {
+            border-color: var(--sp-accent);
+            background: rgba(255,255,255,0.18);
+        }
+
+        .region-select select option { background: #1e293b; color: #fff; padding: 8px; }
+
+        .region-select button {
+            background: var(--sp-accent);
+            border: none;
+            color: #fff;
+            width: 38px; height: 38px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .region-select button:hover { background: var(--sp-accent-dark); }
+
+        /* --- Badge Avatar Akun Pengguna --- */
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .user-badge:hover { background: rgba(255,255,255,0.08); }
+
+        .user-badge img {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .user-badge .user-name { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+        .user-badge .user-role { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.2; }
+
+        /* --- Container Iframe Konten --- */
+        .content-frame-wrapper {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+
+        .content-frame-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Sistem Modal Dialog --- */
+        .sp-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1050;
+            padding: 16px;
+            animation: spFadeIn 0.2s ease-out;
+        }
+
+        .sp-modal {
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 520px;
+            overflow: hidden;
+            animation: spScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sp-modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--sp-border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sp-modal-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--sp-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sp-modal-close {
+            background: transparent;
+            border: none;
+            color: var(--sp-text-light);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .sp-modal-close:hover {
+            color: var(--sp-dark);
+            background: var(--sp-bg);
+        }
+
+        .sp-modal-body {
+            padding: 20px;
+            max-height: calc(85vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sp-modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid var(--sp-border-light);
+            background: #fafbfc;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .btn-brand {
+            background-color: var(--sp-accent);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 8px 16px;
+            transition: background 0.2s;
+        }
+
+        .btn-brand:hover {
+            background-color: var(--sp-accent-dark);
+            color: #fff;
+        }
+
+        /* --- Sistem Toast Notifikasi --- */
+        .sp-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--sp-dark);
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 1100;
+            animation: spSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sp-toast-success { border-left: 4px solid #10b981; }
+        .sp-toast-danger { border-left: 4px solid #ef4444; }
+        .sp-toast-info { border-left: 4px solid #3b82f6; }
+        .sp-toast-warning { border-left: 4px solid #f59e0b; }
+
+        @keyframes spFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes spScaleUp { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes spSlideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body x-data="app()" x-init="init()" x-cloak>
+
+    <div class="app-shell">
+
+        <!-- --- Area Sidebar Navigasi Utama --- -->
+        <aside class="sidebar" :class="{ 'collapsed': !sidebarOpen }">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Soul Parking</h1>
+                    <p>Management System</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- --- Modul Dashboard Overview --- -->
+                <div class="menu-section">
+                    <div class="menu-item" :class="{ active: page === 'dashboard' }" @click="go('dashboard')">
+                        <div><i class="fa-solid fa-border-all mi-icon"></i> Dashboard</div>
+                    </div>
+                </div>
+
+                <!-- --- Kelompok Menu: Pelaporan --- -->
+                <div class="menu-section" x-data="{ open: true }">
+                    <div class="menu-group-title" @click="open = !open">
+                        <div><i class="fa-solid fa-file-lines mgt-icon"></i> Pelaporan</div>
+                        <i class="fa-solid mgt-chevron" :class="open ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                    </div>
+                    <ul class="submenu" x-show="open" x-collapse>
+                        <template x-for="item in menus.pelaporan" :key="item.slug">
+                            <li :class="{ active: page === item.slug }" @click="go(item.slug)" class="d-flex align-items-center gap-2">
+                                <i :class="item.icon" style="font-size: 11px; width: 14px; text-align: center; opacity: 0.8;"></i>
+                                <span x-text="item.label"></span>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+
+                <!-- --- Kelompok Menu: Pengaturan Lokasi --- -->
+                <div class="menu-section" x-data="{ open: false }">
+                    <div class="menu-group-title" @click="open = !open">
+                        <div><i class="fa-solid fa-gear mgt-icon"></i> Pengaturan Lokasi</div>
+                        <i class="fa-solid mgt-chevron" :class="open ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                    </div>
+                    <ul class="submenu" x-show="open" x-collapse>
+                        <template x-for="item in menus.lokasi" :key="item.slug">
+                            <li :class="{ active: page === item.slug }" @click="go(item.slug)" class="d-flex align-items-center gap-2">
+                                <i :class="item.icon" style="font-size: 11px; width: 14px; text-align: center; opacity: 0.8;"></i>
+                                <span x-text="item.label"></span>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+
+                <!-- --- Kelompok Menu: Sistem Admin --- -->
+                <div class="menu-section" x-data="{ open: false }">
+                    <div class="menu-group-title" @click="open = !open">
+                        <div><i class="fa-solid fa-user-shield mgt-icon"></i> Sistem Admin</div>
+                        <i class="fa-solid mgt-chevron" :class="open ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                    </div>
+                    <ul class="submenu" x-show="open" x-collapse>
+                        <template x-for="item in menus.admin" :key="item.slug">
+                            <li :class="{ active: page === item.slug }" @click="go(item.slug)" class="d-flex align-items-center gap-2">
+                                <i :class="item.icon" style="font-size: 11px; width: 14px; text-align: center; opacity: 0.8;"></i>
+                                <span x-text="item.label"></span>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+
+                <div class="menu-divider"></div>
+
+                <!-- --- Menu Profil & Keluar --- -->
+                <div class="menu-section">
+                    <div class="menu-item" :class="{ active: page === 'profil' }" @click="go('profil')">
+                        <div><i class="fa-solid fa-id-badge mi-icon"></i> Profil Saya</div>
+                    </div>
+                    <div class="menu-item logout-item" @click="logout">
+                        <div><i class="fa-solid fa-arrow-right-from-bracket mi-icon"></i> Keluar</div>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- --- Konten Utama & Header Topbar --- -->
+        <div class="main-area">
+
+            <!-- --- Topbar Navigasi & Filter Lokasi --- -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle" @click="sidebarOpen = !sidebarOpen" aria-label="Toggle sidebar">
+                        <i class="fa-solid" :class="sidebarOpen ? 'fa-bars-staggered' : 'fa-bars'"></i>
+                    </button>
+                    <div class="breadcrumb-text">
+                        <span x-text="currentPageLabel"></span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <!-- --- Dropdown Pemilihan Wilayah / Lokir & Tombol Tambah --- -->
+                    <div class="region-select">
+                        <select id="region-selector" x-model="selectedLokir" @change="onLokirChange()">
+                            <template x-for="lok in lokirList" :key="lok">
+                                <option :value="lok" x-text="lok"></option>
+                            </template>
+                        </select>
+                        <button type="button" @click="openAddLokirModal()" title="Tambah Lokasi Baru" aria-label="Tambah lokasi">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <!-- --- Badge Profil Pengguna --- -->
+                    <div class="user-badge" @click="go('profil')">
+                        <img :src="'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser) + '&background=f97316&color=fff&bold=true&font-size=0.38'" alt="User avatar">
+                        <div class="user-info-text" style="line-height:1.2;">
+                            <div class="user-name" x-text="currentUser"></div>
+                            <div class="user-role">Super Admin</div>
+                        </div>
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- --- Frame Penampung Halaman Dinamis (Iframe) --- -->
+            <div class="content-frame-wrapper">
+                <iframe id="content-frame" src="pages/dashboard.html" title="Konten halaman" @load="broadcastLokir()"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Modal Dialog Tambah Cabang Lokir Baru --- -->
+    <template x-if="lokirModalOpen">
+        <div class="sp-modal-backdrop" @click.self="lokirModalOpen = false">
+            <div class="sp-modal">
+                <div class="sp-modal-header">
+                    <h5 class="sp-modal-title">
+                        <i class="fa-solid fa-map-location-dot text-sp-accent"></i>
+                        Tambah Lokasi / Region Baru
+                    </h5>
+                    <button class="sp-modal-close" @click="lokirModalOpen = false"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sp-modal-body">
+                    <form @submit.prevent="saveNewLokir()">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Nama Lokasi / Lokir</label>
+                                <input type="text" class="form-control" x-model="newLokirForm.nama" required placeholder="Contoh: Lokir Kuningan City">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Wilayah / Kota</label>
+                                <select class="form-select" x-model="newLokirForm.kota" required>
+                                    <option value="Jakarta Selatan">Jakarta Selatan</option>
+                                    <option value="Jakarta Pusat">Jakarta Pusat</option>
+                                    <option value="Jakarta Barat">Jakarta Barat</option>
+                                    <option value="Jakarta Utara">Jakarta Utara</option>
+                                    <option value="Jakarta Timur">Jakarta Timur</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Kapasitas (Slot)</label>
+                                <input type="number" class="form-control" x-model="newLokirForm.kapasitas" required min="1" placeholder="100">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Jumlah Gate</label>
+                                <input type="number" class="form-control" x-model="newLokirForm.gate" required min="1" placeholder="2">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Penanggung Jawab (PIC)</label>
+                                <input type="text" class="form-control" x-model="newLokirForm.pic" placeholder="Nama PIC">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="sp-modal-footer">
+                    <button type="button" class="btn btn-sm btn-light" @click="lokirModalOpen = false">Batal</button>
+                    <button type="button" class="btn btn-sm btn-brand" @click="saveNewLokir()">
+                        <i class="fa-solid fa-check me-1"></i> Tambah & Pilih Lokasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Toast Notification -->
+    <template x-if="toast.show">
+        <div class="sp-toast" :class="'sp-toast-' + toast.type">
+            <i class="fa-solid" :class="toast.type === 'success' ? 'fa-circle-check' : 'fa-circle-info'"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </template>
+
+<script>
+function app() {
+    return {
+        sidebarOpen: true,
+        userMenuOpen: false,
+        showWelcome: false,
+        currentUser: 'Husein Damar',
+        page: 'dashboard',
+        selectedLokir: 'Semua Lokir',
+        lokirList: ['Semua Lokir', 'Lokir Kemang', 'Lokir Senopati', 'Lokir Blok M', 'Lokir Menteng', 'Lokir Sudirman'],
+        lokirModalOpen: false,
+        newLokirForm: {
+            nama: '',
+            kota: 'Jakarta Selatan',
+            kapasitas: 100,
+            gate: 2,
+            pic: ''
+        },
+        toast: { show: false, message: '', type: 'success' },
+
+        menus: {
+            pelaporan: [
+                { slug: 'laporan-trafik', label: 'Laporan Trafik', icon: 'fa-solid fa-chart-line' },
+                { slug: 'laporan-pendapatan', label: 'Laporan Pendapatan', icon: 'fa-solid fa-file-invoice-dollar' },
+                { slug: 'pengaduan', label: 'Pengaduan', icon: 'fa-solid fa-comment-dots' },
+                { slug: 'laporan-member', label: 'Laporan Member', icon: 'fa-solid fa-address-card' },
+                { slug: 'laporan-gaskir', label: 'Laporan GasKir', icon: 'fa-solid fa-barcode' },
+                { slug: 'laporan-aplikasi', label: 'Laporan Aplikasi', icon: 'fa-solid fa-mobile-screen-button' },
+            ],
+            lokasi: [
+                { slug: 'info-lokir', label: 'Info Lokir', icon: 'fa-solid fa-map-location-dot' },
+                { slug: 'tarif', label: 'Tarif', icon: 'fa-solid fa-tags' },
+                { slug: 'gaskir', label: 'GasKir', icon: 'fa-solid fa-door-open' },
+                { slug: 'shift', label: 'Shift', icon: 'fa-regular fa-clock' },
+                { slug: 'produk', label: 'Produk', icon: 'fa-solid fa-boxes-stacked' },
+                { slug: 'pemutihan-kendaraan', label: 'Pemutihan Kendaraan', icon: 'fa-solid fa-car-burst' },
+                { slug: 'aktivasi-member', label: 'Aktivasi Member', icon: 'fa-solid fa-user-check' },
+                { slug: 'pengaturan-pengguna', label: 'Pengaturan Pengguna', icon: 'fa-solid fa-users-gear' },
+            ],
+            admin: [
+                { slug: 'admin-lokir', label: 'Lokir', icon: 'fa-solid fa-warehouse' },
+                { slug: 'admin-pengguna', label: 'Pengguna', icon: 'fa-solid fa-user-shield' },
+                { slug: 'resolution-center', label: 'Resolution Center', icon: 'fa-solid fa-scale-balanced' },
+                { slug: 'hardware', label: 'Hardware', icon: 'fa-solid fa-microchip' },
+            ],
+        },
+
+        knownPages: ['dashboard','laporan-trafik','laporan-pendapatan','info-lokir','tarif','pengaturan-pengguna','profil','pengaduan','laporan-member','laporan-gaskir','laporan-aplikasi','gaskir','shift','produk','pemutihan-kendaraan','aktivasi-member','admin-lokir','admin-pengguna','resolution-center','hardware'],
+
+        pageMetaMap: {
+            'dashboard':           { label: 'Dashboard',            group: 'Ringkasan',          icon: 'fa-solid fa-border-all' },
+            'laporan-trafik':      { label: 'Laporan Trafik',       group: 'Pelaporan',           icon: 'fa-solid fa-chart-bar' },
+            'laporan-pendapatan':  { label: 'Laporan Pendapatan',   group: 'Pelaporan',           icon: 'fa-solid fa-money-bill-trend-up' },
+            'info-lokir':          { label: 'Info Lokir',            group: 'Pengaturan Lokasi',   icon: 'fa-solid fa-map-location-dot' },
+            'tarif':               { label: 'Tarif',                 group: 'Pengaturan Lokasi',   icon: 'fa-solid fa-tags' },
+            'pengaturan-pengguna': { label: 'Pengaturan Pengguna',  group: 'Pengaturan Lokasi',   icon: 'fa-solid fa-users-gear' },
+            'profil':              { label: 'Profil Saya',           group: 'Akun',                icon: 'fa-solid fa-id-badge' },
+            'pengaduan':           { label: 'Pengaduan',             group: 'Pelaporan',           icon: 'fa-solid fa-comment-dots' },
+            'laporan-member':      { label: 'Laporan Member',       group: 'Pelaporan',           icon: 'fa-solid fa-users' },
+            'laporan-gaskir':      { label: 'Laporan GasKir',       group: 'Pelaporan',           icon: 'fa-solid fa-gas-pump' },
+            'laporan-aplikasi':    { label: 'Laporan Aplikasi',     group: 'Pelaporan',           icon: 'fa-solid fa-mobile-screen' },
+            'gaskir':              { label: 'GasKir',                group: 'Pengaturan Lokasi',   icon: 'fa-solid fa-gas-pump' },
+            'shift':               { label: 'Shift',                 group: 'Pengaturan Lokasi',   icon: 'fa-regular fa-clock' },
+            'produk':              { label: 'Produk',                group: 'Pengaturan Lokasi',   icon: 'fa-solid fa-box' },
+            'pemutihan-kendaraan': { label: 'Pemutihan Kendaraan',  group: 'Pengaturan Lokasi',   icon: 'fa-solid fa-car-burst' },
+            'aktivasi-member':     { label: 'Aktivasi Member',      group: 'Pengaturan Lokasi',   icon: 'fa-solid fa-id-card' },
+            'admin-lokir':         { label: 'Lokir',                 group: 'Sistem Admin',        icon: 'fa-solid fa-warehouse' },
+            'admin-pengguna':      { label: 'Pengguna',              group: 'Sistem Admin',        icon: 'fa-solid fa-users-gear' },
+            'resolution-center':   { label: 'Resolution Center',    group: 'Sistem Admin',        icon: 'fa-solid fa-scale-balanced' },
+            'hardware':            { label: 'Hardware',              group: 'Sistem Admin',        icon: 'fa-solid fa-microchip' },
+        },
+
+        get currentPageLabel() {
+            const meta = this.pageMetaMap[this.page];
+            return meta ? meta.label : 'Halaman';
+        },
+
+        showToast(message, type = 'success') {
+            this.toast = { show: true, message, type };
+            setTimeout(() => { this.toast.show = false; }, 3000);
+        },
+
+        onLokirChange() {
+            localStorage.setItem('sp_selected_lokir', this.selectedLokir);
+            this.broadcastLokir();
+            this.showToast(`Lokasi aktif: ${this.selectedLokir}`, 'info');
+        },
+
+        broadcastLokir() {
+            const frame = document.getElementById('content-frame');
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ type: 'SP_LOKIR_CHANGED', lokir: this.selectedLokir }, '*');
+            }
+        },
+
+        openAddLokirModal() {
+            this.newLokirForm = {
+                nama: '',
+                kota: 'Jakarta Selatan',
+                kapasitas: 100,
+                gate: 2,
+                pic: this.currentUser
+            };
+            this.lokirModalOpen = true;
+        },
+
+        saveNewLokir() {
+            if (!this.newLokirForm.nama) {
+                this.showToast('Nama lokasi wajib diisi!', 'danger');
+                return;
+            }
+            const nama = this.newLokirForm.nama.trim();
+            if (!this.lokirList.includes(nama)) {
+                this.lokirList.push(nama);
+                localStorage.setItem('sp_lokir_list', JSON.stringify(this.lokirList));
+            }
+            this.selectedLokir = nama;
+            localStorage.setItem('sp_selected_lokir', this.selectedLokir);
+            this.lokirModalOpen = false;
+            this.broadcastLokir();
+            this.showToast(`Lokasi "${nama}" berhasil ditambahkan dan dipilih!`, 'success');
+        },
+
+        go(slug) {
+            this.page = slug;
+            const frame = document.getElementById('content-frame');
+
+            if (this.knownPages.includes(slug)) {
+                frame.src = 'pages/' + slug + '.html';
+            } else {
+                const meta = this.pageMetaMap[slug] || { label: 'Halaman', group: 'Menu', icon: 'fa-solid fa-circle-question' };
+                frame.src = 'pages/placeholder.html?label=' + encodeURIComponent(meta.label)
+                          + '&group=' + encodeURIComponent(meta.group)
+                          + '&icon=' + encodeURIComponent(meta.icon);
+            }
+        },
+
+        async logout() {
+            const res = await SPAlert.confirmAction('Konfirmasi Keluar', 'Apakah Anda yakin ingin keluar dari sistem operasional Soul Parking?', '<i class="fa-solid fa-right-from-bracket me-1"></i> Ya, Keluar', '#ef4444', 'question');
+            if (res.isConfirmed) {
+                localStorage.removeItem('sp_user');
+                window.location.href = 'login.html';
+            }
+        },
+
+        init() {
+            const params = new URLSearchParams(window.location.search);
+            const authed = params.get('auth') === '1';
+
+            if (!authed) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = params.get('user');
+            if (user) this.currentUser = user;
+
+            localStorage.setItem('sp_user', this.currentUser);
+
+            // Load saved lokir list if available
+            const savedList = localStorage.getItem('sp_lokir_list');
+            if (savedList) {
+                try {
+                    const parsed = JSON.parse(savedList);
+                    if (Array.isArray(parsed) && parsed.length > 0) this.lokirList = parsed;
+                } catch(e) {}
+            }
+
+            // Load selected lokir
+            const savedLokir = localStorage.getItem('sp_selected_lokir');
+            if (savedLokir && this.lokirList.includes(savedLokir)) {
+                this.selectedLokir = savedLokir;
+            } else {
+                this.selectedLokir = this.lokirList[0] || 'Semua Lokir';
+            }
+
+            this.showWelcome = true;
+            setTimeout(() => { this.showWelcome = false; }, 3000);
+        }
+    }
+}
+</script>
+</body>
+</html>

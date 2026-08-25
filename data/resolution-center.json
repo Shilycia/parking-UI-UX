@@ -1,0 +1,20 @@
+{
+  "stats": {
+    "tiketTerbuka": { "value": 18, "footer": "Perlu penanganan" },
+    "prioritasTinggi": { "value": 5, "footer": "Eskalasi segera" },
+    "rataResolusi": { "value": "2.3 hari", "footer": "SLA respon 98.4%" },
+    "resolvedBulanIni": { "value": 67, "footer": "+12 dari bulan lalu" }
+  },
+  "data": [
+    { "id": 1, "kode": "TKT-2026-0001", "tanggal": "23 Agu 2026", "kategori": "Teknis", "kategoriClass": "badge badge-soft-info", "judul": "Gate A1 Kemang tidak merespons sensor barcode", "pelapor": "Agus (Supervisor)", "lokir": "Lokir Kemang", "prioritas": "Tinggi", "prioritasClass": "badge badge-soft-danger", "status": "Terbuka", "statusClass": "badge badge-soft-warning" },
+    { "id": 2, "kode": "TKT-2026-0002", "tanggal": "22 Agu 2026", "kategori": "Keuangan", "kategoriClass": "badge badge-soft-warning", "judul": "Selisih settlement pendapatan shift malam", "pelapor": "Rina (Finance)", "lokir": "Lokir Senopati", "prioritas": "Sedang", "prioritasClass": "badge badge-soft-warning", "status": "Dalam Proses", "statusClass": "badge badge-soft-info" },
+    { "id": 3, "kode": "TKT-2026-0003", "tanggal": "21 Agu 2026", "kategori": "Pelanggan", "kategoriClass": "badge badge-soft-purple", "judul": "Komplain double payment kartu member RFID", "pelapor": "Budi Santoso", "lokir": "Lokir Blok M", "prioritas": "Sedang", "prioritasClass": "badge badge-soft-warning", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 4, "kode": "TKT-2026-0004", "tanggal": "20 Agu 2026", "kategori": "Teknis", "kategoriClass": "badge badge-soft-info", "judul": "Kamera LPR CCTV Gate B2 offline intermiten", "pelapor": "Fajar (IT)", "lokir": "Lokir Menteng", "prioritas": "Tinggi", "prioritasClass": "badge badge-soft-danger", "status": "Dalam Proses", "statusClass": "badge badge-soft-info" },
+    { "id": 5, "kode": "TKT-2026-0005", "tanggal": "19 Agu 2026", "kategori": "Operasional", "kategoriClass": "badge badge-soft-success", "judul": "Permintaan penambahan dispenser karcis cadangan", "pelapor": "Hendra (Ops)", "lokir": "Lokir Kemang", "prioritas": "Rendah", "prioritasClass": "badge badge-soft-info", "status": "Ditutup", "statusClass": "badge bg-light text-muted border" },
+    { "id": 6, "kode": "TKT-2026-0006", "tanggal": "23 Agu 2026", "kategori": "Teknis", "kategoriClass": "badge badge-soft-info", "judul": "Printer struk kasir error paper jam", "pelapor": "Doni (Kasir)", "lokir": "Lokir Sudirman", "prioritas": "Sedang", "prioritasClass": "badge badge-soft-warning", "status": "Terbuka", "statusClass": "badge badge-soft-warning" },
+    { "id": 7, "kode": "TKT-2026-0007", "tanggal": "18 Agu 2026", "kategori": "Keuangan", "kategoriClass": "badge badge-soft-warning", "judul": "Koreksi tarif overcharge karcis manual", "pelapor": "Siti (Kasir)", "lokir": "Lokir Senopati", "prioritas": "Rendah", "prioritasClass": "badge badge-soft-info", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 8, "kode": "TKT-2026-0008", "tanggal": "17 Agu 2026", "kategori": "Operasional", "kategoriClass": "badge badge-soft-success", "judul": "Palang pintu manual macet pada engsel", "pelapor": "Eko (Petugas)", "lokir": "Lokir Blok M", "prioritas": "Tinggi", "prioritasClass": "badge badge-soft-danger", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 9, "kode": "TKT-2026-0009", "tanggal": "16 Agu 2026", "kategori": "Pelanggan", "kategoriClass": "badge badge-soft-purple", "judul": "Permohonan refund saldo member bermasalah", "pelapor": "Ratna Sari", "lokir": "Lokir Kemang", "prioritas": "Sedang", "prioritasClass": "badge badge-soft-warning", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 10, "kode": "TKT-2026-0010", "tanggal": "15 Agu 2026", "kategori": "Teknis", "kategoriClass": "badge badge-soft-info", "judul": "Koneksi gateway switch LAN Gate E1 drop", "pelapor": "Fauzi (IT)", "lokir": "Lokir Sudirman", "prioritas": "Tinggi", "prioritasClass": "badge badge-soft-danger", "status": "Ditutup", "statusClass": "badge bg-light text-muted border" }
+  ]
+}

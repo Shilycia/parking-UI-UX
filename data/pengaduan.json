@@ -1,0 +1,19 @@
+{
+  "stats": {
+    "totalPengaduan": { "value": 47, "footer": "Bulan Agustus 2026" },
+    "belumDitanggapi": { "value": 12, "footer": "Perlu respon segera" },
+    "sudahSelesai": { "value": 35, "footer": "Tingkat penyelesaian 74.5%" }
+  },
+  "data": [
+    { "id": 1, "tanggal": "23 Agu 2026, 09:15", "pelapor": "Ahmad Fauzi", "lokir": "Lokir Kemang", "kategori": "Fasilitas", "kategoriClass": "badge badge-soft-info", "isi": "Palang pintu otomatis Gate A1 macet tidak mau terbuka saat scan QR.", "status": "Baru", "statusClass": "badge badge-soft-danger" },
+    { "id": 2, "tanggal": "22 Agu 2026, 16:40", "pelapor": "Citra Lestari", "lokir": "Lokir Senopati", "kategori": "Pelayanan", "kategoriClass": "badge badge-soft-warning", "isi": "Petugas jaga di pos barat kurang ramah saat ditanya perihal tiket parkir hilang.", "status": "Diproses", "statusClass": "badge badge-soft-warning" },
+    { "id": 3, "tanggal": "22 Agu 2026, 11:20", "pelapor": "Bambang S.", "lokir": "Lokir Blok M", "kategori": "Fasilitas", "kategoriClass": "badge badge-soft-info", "isi": "Lampu penerangan di area parkir motor zona B mati total, sangat gelap saat malam.", "status": "Baru", "statusClass": "badge badge-soft-danger" },
+    { "id": 4, "tanggal": "21 Agu 2026, 14:05", "pelapor": "Dewi Sartika", "lokir": "Lokir Menteng", "kategori": "Keamanan", "kategoriClass": "badge badge-soft-danger", "isi": "Kamera CCTV dekat tangga darurat tidak berfungsi/offline.", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 5, "tanggal": "20 Agu 2026, 08:30", "pelapor": "Rizal Pratama", "lokir": "Lokir Kemang", "kategori": "Fasilitas", "kategoriClass": "badge badge-soft-info", "isi": "Genangan air cukup tinggi di jalur keluar setelah hujan lebat.", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 6, "tanggal": "20 Agu 2026, 13:45", "pelapor": "Hendra K.", "lokir": "Lokir Sudirman", "kategori": "Keamanan", "kategoriClass": "badge badge-soft-danger", "isi": "Sensor palang pintu lambat merespons tiket.", "status": "Diproses", "statusClass": "badge badge-soft-warning" },
+    { "id": 7, "tanggal": "19 Agu 2026, 10:10", "pelapor": "Fajar Nugraha", "lokir": "Lokir Kemang", "kategori": "Pelayanan", "kategoriClass": "badge badge-soft-warning", "isi": "Mesin pembayaran QRIS lambat memproses settlement saldo.", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 8, "tanggal": "19 Agu 2026, 15:20", "pelapor": "Gunawan S.", "lokir": "Lokir Senopati", "kategori": "Fasilitas", "kategoriClass": "badge badge-soft-info", "isi": "Marka garis parkir motor sudah pudar dan tidak jelas.", "status": "Baru", "statusClass": "badge badge-soft-danger" },
+    { "id": 9, "tanggal": "18 Agu 2026, 12:00", "pelapor": "Ratna Dewi", "lokir": "Lokir Blok M", "kategori": "Lainnya", "kategoriClass": "badge badge-soft-purple", "isi": "Helm tertukar di penitipan helm motor zona A.", "status": "Selesai", "statusClass": "badge badge-soft-success" },
+    { "id": 10, "tanggal": "18 Agu 2026, 17:30", "pelapor": "Doni Pratama", "lokir": "Lokir Sudirman", "kategori": "Fasilitas", "kategoriClass": "badge badge-soft-info", "isi": "Dispenser karcis kehabisan kertas struk pada jam sibuk pulang kantor.", "status": "Selesai", "statusClass": "badge badge-soft-success" }
+  ]
+}

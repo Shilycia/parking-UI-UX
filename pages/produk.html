@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk — Soul Parking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="swal-helper.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .product-card {
+            transition: all var(--transition);
+            border: 1px solid var(--sp-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-color: var(--sp-accent-light);
+        }
+        .product-header {
+            padding: 20px 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .product-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .product-body {
+            padding: 16px 20px;
+            flex: 1;
+        }
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--sp-dark);
+        }
+        .product-unit {
+            font-size: 13px;
+            color: var(--sp-text-light);
+            font-weight: 400;
+        }
+        .product-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--sp-border-light);
+            background: #fafbfc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body x-data="produkApp()" x-cloak>
+    <!-- --- Page Header --- -->
+    <div class="page-header d-flex justify-content-between align-items-center animate-in">
+        <div>
+            <div class="page-eyebrow">Pengaturan Lokasi</div>
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="page-title">Produk & Paket Tarif</h1>
+                <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
+                    <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
+                </span>
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-brand" @click="openAddModal()">
+                <i class="fas fa-plus me-2"></i>Tambah Produk
+            </button>
+        </div>
+    </div>
+
+    <!-- --- Toolbar Filters --- -->
+    <div class="content-card mb-4 animate-in animate-in-delay-1" style="padding: 16px 20px;">
+        <div class="d-flex gap-3 align-items-center flex-wrap justify-content-between">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+                <div class="input-group" style="max-width: 260px;">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="text" class="form-control" placeholder="Cari nama produk..." x-model="search">
+                </div>
+                <select class="form-select" style="max-width: 170px;" x-model="filterKendaraan">
+                    <option value="">Semua Kendaraan</option>
+                    <option value="Motor">Motor</option>
+                    <option value="Mobil">Mobil</option>
+                </select>
+                <select class="form-select" style="max-width: 160px;" x-model="filterStatus">
+                    <option value="">Semua Status</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Nonaktif">Nonaktif</option>
+                </select>
+            </div>
+            <div class="text-muted" style="font-size: 13px;">
+                Menampilkan <strong x-text="filteredProducts.length"></strong> dari <span x-text="filteredByLokir.length"></span> produk
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Products Grid --- -->
+    <div class="row g-4 mb-4">
+        <template x-for="prod in filteredProducts" :key="prod.id">
+            <div class="col-md-6 col-lg-4 animate-in animate-in-delay-2">
+                <div class="content-card product-card">
+                    <div>
+                        <div class="product-header">
+                            <div class="product-icon" :style="'background:' + prod.iconBg + ';color:' + prod.iconColor + ';'">
+                                <i :class="prod.icon"></i>
+                            </div>
+                            <span :class="prod.status === 'Aktif' ? 'badge-soft-success' : 'badge-soft-danger'" x-text="prod.status"></span>
+                        </div>
+                        <div class="product-body">
+                            <h6 class="fw-bold mb-1" style="color: var(--sp-dark); font-size: 16px;" x-text="prod.nama"></h6>
+                            <div class="d-flex align-items-center gap-1 mb-3" style="font-size: 12.5px; color: var(--sp-text-light);">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span x-text="prod.lokir"></span>
+                                <span class="mx-1">•</span>
+                                <span x-text="prod.kendaraan"></span>
+                            </div>
+                            <div class="mb-2">
+                                <span class="product-price" x-text="prod.harga"></span>
+                                <span class="product-unit" x-text="'/' + prod.satuan"></span>
+                            </div>
+                            <p class="mb-0" style="font-size: 13px; color: var(--sp-text-light); line-height: 1.4;" x-text="prod.deskripsi"></p>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="badge-soft-info" style="font-size: 11.5px;" x-text="prod.durasi"></span>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-sm btn-light text-primary" title="Edit Produk" @click="openEditModal(prod)">
+                                <i class="fas fa-pen-to-square"></i>
+                            </button>
+                            <button class="btn btn-sm btn-light text-danger" title="Hapus Produk" @click="deleteProduct(prod)">
+                                <i class="fas fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template x-if="filteredProducts.length === 0">
+            <div class="col-12 text-center py-5 text-muted">
+                <i class="fa-solid fa-boxes-stacked fa-2x mb-2 d-block" style="opacity: 0.3;"></i>
+                Tidak ada produk tarif untuk lokasi ini.
+            </div>
+        </template>
+    </div>
+
+    <!-- --- Modal Form (Tambah / Edit Produk) --- -->
+    <template x-if="modalOpen">
+        <div class="sp-modal-backdrop" @click.self="modalOpen = false">
+            <div class="sp-modal">
+                <div class="sp-modal-header">
+                    <h5 class="sp-modal-title">
+                        <i :class="isEdit ? 'fa-solid fa-pen-to-square text-primary' : 'fa-solid fa-boxes-stacked text-sp-accent'"></i>
+                        <span x-text="isEdit ? 'Edit Produk Tarif' : 'Tambah Produk Tarif Baru'"></span>
+                    </h5>
+                    <button class="sp-modal-close" @click="modalOpen = false"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sp-modal-body">
+                    <form @submit.prevent="saveProduct()">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Nama Produk</label>
+                                <input type="text" class="form-control" x-model="formData.nama" required placeholder="Contoh: Member Bulanan Motor">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Lokir</label>
+                                <input type="text" class="form-control" x-model="formData.lokir" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Jenis Kendaraan</label>
+                                <select class="form-select" x-model="formData.kendaraan">
+                                    <option value="Motor">Motor</option>
+                                    <option value="Mobil">Mobil</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Tarif / Harga</label>
+                                <input type="text" class="form-control" x-model="formData.harga" required placeholder="Rp 150.000">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Satuan / Durasi</label>
+                                <input type="text" class="form-control" x-model="formData.satuan" required placeholder="bulan / jam / hari">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Deskripsi Singkat</label>
+                                <input type="text" class="form-control" x-model="formData.deskripsi" placeholder="Akses parkir unlimited selama 30 hari kalender.">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Status</label>
+                                <select class="form-select" x-model="formData.status">
+                                    <option value="Aktif">Aktif</option>
+                                    <option value="Nonaktif">Nonaktif</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="sp-modal-footer">
+                    <button type="button" class="btn btn-sm btn-light" @click="modalOpen = false">Batal</button>
+                    <button type="button" class="btn btn-sm btn-brand" @click="saveProduct()">
+                        <i class="fa-solid fa-check me-1"></i> <span x-text="isEdit ? 'Simpan Perubahan' : 'Tambah Produk'"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- --- Toast Notification --- -->
+    <template x-if="toast.show">
+        <div class="sp-toast" :class="'sp-toast-' + toast.type">
+            <i class="fa-solid" :class="toast.type === 'success' ? 'fa-circle-check' : 'fa-trash-can'"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </template>
+
+    <script>
+        function produkApp() {
+            return {
+                search: '',
+                filterKendaraan: '',
+                filterStatus: '',
+                selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
+                modalOpen: false,
+                isEdit: false,
+                toast: { show: false, message: '', type: 'success' },
+                formData: {
+                    id: null,
+                    nama: '',
+                    lokir: 'Lokir Kemang',
+                    kendaraan: 'Motor',
+                    harga: 'Rp 150.000',
+                    satuan: 'bulan',
+                    durasi: '1 Bulan',
+                    deskripsi: '',
+                    status: 'Aktif'
+                },
+                products: [
+                    { id: 1, nama: 'Parkir Harian Motor', lokir: 'Lokir Kemang', kendaraan: 'Motor', harga: 'Rp 3.000', satuan: 'jam', durasi: 'Maks. 24 Jam', deskripsi: 'Tarif parkir motor per jam dengan batas maksimal harian Rp 15.000.', status: 'Aktif', icon: 'fas fa-motorcycle', iconBg: 'var(--sp-warning-bg)', iconColor: 'var(--sp-warning)' },
+                    { id: 2, nama: 'Parkir Harian Mobil', lokir: 'Lokir Kemang', kendaraan: 'Mobil', harga: 'Rp 5.000', satuan: 'jam', durasi: 'Maks. 24 Jam', deskripsi: 'Tarif parkir mobil per jam pertama, Rp 4.000 per jam berikutnya.', status: 'Aktif', icon: 'fas fa-car', iconBg: 'var(--sp-info-bg)', iconColor: 'var(--sp-info)' },
+                    { id: 3, nama: 'Member Bulanan Motor', lokir: 'Lokir Senopati', kendaraan: 'Motor', harga: 'Rp 150.000', satuan: 'bulan', durasi: '30 Hari', deskripsi: 'Akses parkir tak terbatas untuk 1 motor terdaftar selama 1 bulan.', status: 'Aktif', icon: 'fas fa-id-card', iconBg: 'var(--sp-purple-bg)', iconColor: 'var(--sp-purple)' },
+                    { id: 4, nama: 'Member Bulanan Mobil', lokir: 'Lokir Blok M', kendaraan: 'Mobil', harga: 'Rp 450.000', satuan: 'bulan', durasi: '30 Hari', deskripsi: 'Akses parkir khusus mobil dengan slot prioritas selama 1 bulan.', status: 'Aktif', icon: 'fas fa-shield-alt', iconBg: 'var(--sp-success-bg)', iconColor: 'var(--sp-success)' },
+                    { id: 5, nama: 'Member Tahunan Mobil', lokir: 'Lokir Menteng', kendaraan: 'Mobil', harga: 'Rp 4.800.000', satuan: 'tahun', durasi: '365 Hari', deskripsi: 'Paket hemat tahunan mobil, hemat 2 bulan dibanding bayar bulanan.', status: 'Aktif', icon: 'fas fa-crown', iconBg: 'var(--sp-warning-bg)', iconColor: 'var(--sp-warning)' },
+                    { id: 6, nama: 'Parkir Inap (Overnight)', lokir: 'Lokir Sudirman', kendaraan: 'Mobil', harga: 'Rp 50.000', satuan: 'malam', durasi: '22:00 - 07:00', deskripsi: 'Tarif khusus menginapkan kendaraan pada malam hari dengan pengawasan CCTV 24 jam.', status: 'Nonaktif', icon: 'fas fa-moon', iconBg: 'var(--sp-danger-bg)', iconColor: 'var(--sp-danger)' }
+                ],
+                async init() {
+                    try {
+                        const res = await fetch('../data/produk.json');
+                        if (res.ok) {
+                            const json = await res.json();
+                            if (json.data) this.products = json.data;
+                        }
+                    } catch (e) {
+                        console.warn('Loaded fallback data for Produk');
+                    }
+
+                    window.addEventListener('message', (event) => {
+                        if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
+                            this.selectedLokir = event.data.lokir;
+                        }
+                    });
+                },
+                showToast(message, type = 'success') {
+                    this.toast = { show: true, message, type };
+                    setTimeout(() => { this.toast.show = false; }, 3000);
+                },
+                openAddModal() {
+                    this.isEdit = false;
+                    const defaultLokir = this.selectedLokir && this.selectedLokir !== 'Semua Lokir' ? this.selectedLokir : 'Lokir Kemang';
+                    this.formData = {
+                        id: Date.now(),
+                        nama: '',
+                        lokir: defaultLokir,
+                        kendaraan: 'Motor',
+                        harga: 'Rp 100.000',
+                        satuan: 'bulan',
+                        durasi: '30 Hari',
+                        deskripsi: 'Paket langganan parkir resmi Soul Parking.',
+                        status: 'Aktif'
+                    };
+                    this.modalOpen = true;
+                },
+                openEditModal(prod) {
+                    this.isEdit = true;
+                    this.formData = JSON.parse(JSON.stringify(prod));
+                    this.modalOpen = true;
+                },
+                saveProduct() {
+                    if (!this.formData.nama || !this.formData.harga) {
+                        this.showToast('Lengkapi nama dan tarif produk!', 'danger');
+                        return;
+                    }
+                    this.formData.icon = this.formData.kendaraan === 'Motor' ? 'fas fa-motorcycle' : 'fas fa-car';
+                    this.formData.iconBg = this.formData.kendaraan === 'Motor' ? 'var(--sp-warning-bg)' : 'var(--sp-info-bg)';
+                    this.formData.iconColor = this.formData.kendaraan === 'Motor' ? 'var(--sp-warning)' : 'var(--sp-info)';
+
+                    if (this.isEdit) {
+                        const res = await SPAlert.confirmSave('Simpan Perubahan Produk?', `Apakah Anda yakin ingin menyimpan perubahan pada produk "${this.formData.nama}"?`);
+                        if (!res.isConfirmed) return;
+
+                        const idx = this.products.findIndex(p => p.id === this.formData.id);
+                        if (idx !== -1) {
+                            this.products[idx] = { ...this.formData };
+                            this.showToast(`Produk ${this.formData.nama} berhasil diperbarui!`, 'success');
+                        }
+                    } else {
+                        this.products.unshift({ ...this.formData });
+                        this.showToast(`Produk ${this.formData.nama} berhasil ditambahkan!`, 'success');
+                    }
+                    this.modalOpen = false;
+                },
+                async deleteProduct(prod) {
+                    const res = await SPAlert.confirmDelete('Hapus Produk Parkir?', `Apakah Anda yakin ingin menghapus produk "${prod.nama}" (${prod.lokir})?`);
+                    if (res.isConfirmed) {
+                        this.products = this.products.filter(p => p.id !== prod.id);
+                        this.showToast(`Produk ${prod.nama} telah dihapus.`, 'danger');
+                    }
+                },
+                get filteredByLokir() {
+                    return this.products.filter(p => {
+                        return !this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta' || p.lokir.toLowerCase().includes(this.selectedLokir.toLowerCase()) || this.selectedLokir.toLowerCase().includes(p.lokir.toLowerCase());
+                    });
+                },
+                get filteredProducts() {
+                    return this.filteredByLokir.filter(p => {
+                        const matchSearch = !this.search ||
+                            p.nama.toLowerCase().includes(this.search.toLowerCase()) ||
+                            p.deskripsi.toLowerCase().includes(this.search.toLowerCase());
+                        const matchKendaraan = !this.filterKendaraan || p.kendaraan === this.filterKendaraan;
+                        const matchStatus = !this.filterStatus || p.status === this.filterStatus;
+                        return matchSearch && matchKendaraan && matchStatus;
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

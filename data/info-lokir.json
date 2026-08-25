@@ -1,0 +1,12 @@
+{
+  "data": [
+    { "nama": "Lokir Kemang", "alamat": "Jl. Kemang Raya No. 10, Jakarta Selatan", "kapasitas": 120, "terisi": 84, "status": "Aktif" },
+    { "nama": "Lokir Senopati", "alamat": "Jl. Senopati No. 25, Jakarta Selatan", "kapasitas": 80, "terisi": 45, "status": "Aktif" },
+    { "nama": "Lokir Blok M", "alamat": "Jl. Melawai Raya No. 5, Jakarta Selatan", "kapasitas": 150, "terisi": 130, "status": "Aktif" },
+    { "nama": "Lokir Menteng", "alamat": "Jl. HOS Cokroaminoto No. 12, Jakarta Pusat", "kapasitas": 60, "terisi": 12, "status": "Nonaktif" },
+    { "nama": "Lokir Sudirman", "alamat": "Jl. Jend. Sudirman Kav. 52, Jakarta Pusat", "kapasitas": 200, "terisi": 165, "status": "Aktif" },
+    { "nama": "Lokir Kelapa Gading", "alamat": "Jl. Boulevard Raya Blok LB, Jakarta Utara", "kapasitas": 140, "terisi": 95, "status": "Aktif" },
+    { "nama": "Lokir Kuningan", "alamat": "Jl. Prof. DR. Satrio No. 18, Jakarta Selatan", "kapasitas": 110, "terisi": 60, "status": "Aktif" },
+    { "nama": "Lokir Tanjung Duren", "alamat": "Jl. Tanjung Duren Barat No. 5, Jakarta Barat", "kapasitas": 90, "terisi": 40, "status": "Aktif" }
+  ]
+}
