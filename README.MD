@@ -366,7 +366,7 @@ Seluruh data pada sistem ini disimpan dalam format **Pure JSON** modular di dala
 ### Opsi 1: Menjalankan Secara Lokal (Local Development)
 1. **Clone / Unduh Repository**:
    ```bash
-   git clone <url-repository-anda>
+   git clone https://github.com/Shilycia/parking-UI-UX.git
    cd TUGAS_PEMOGRAMANWEBLANJUT_1
    ```
 2. **Buka Menggunakan Local Server (Direkomendasikan)**:
