@@ -1,74 +1,246 @@
 {
+  "stats": {
+    "totalStaf": {
+      "value": 16,
+      "footer": "Di seluruh lokir"
+    },
+    "adminLokir": {
+      "value": 5,
+      "footer": "Supervisor cabang"
+    },
+    "operator": {
+      "value": 8,
+      "footer": "Petugas lapangan"
+    },
+    "kasir": {
+      "value": 3,
+      "footer": "Petugas pos pembayaran"
+    }
+  },
   "data": [
     {
+      "id": 1,
+      "inisial": "BP",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
       "nama": "Budi Pratama",
       "email": "budi.p@soulparking.id",
+      "phone": "+62 812-3456-7801",
       "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
       "lokir": "Lokir Kemang",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 2,
+      "inisial": "SR",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
       "nama": "Siti Rahma",
       "email": "siti.r@soulparking.id",
+      "phone": "+62 813-4567-8902",
       "peran": "Operator Lapangan",
+      "peranClass": "badge badge-soft-warning",
       "lokir": "Lokir Kemang",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 3,
+      "inisial": "RH",
+      "avatarBg": "var(--sp-purple-bg)",
+      "avatarColor": "var(--sp-purple)",
       "nama": "Rian Hidayat",
       "email": "rian.h@soulparking.id",
+      "phone": "+62 815-6789-0103",
       "peran": "Kasir",
+      "peranClass": "badge badge-soft-purple",
       "lokir": "Lokir Senopati",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 4,
+      "inisial": "AF",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
       "nama": "Ahmad Fauzi",
       "email": "ahmad.f@soulparking.id",
+      "phone": "+62 817-8901-2304",
       "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
       "lokir": "Lokir Blok M",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 5,
+      "inisial": "DL",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
       "nama": "Dewi Lestari",
       "email": "dewi.l@soulparking.id",
+      "phone": "+62 819-0123-4505",
       "peran": "Operator Lapangan",
+      "peranClass": "badge badge-soft-warning",
       "lokir": "Lokir Menteng",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 6,
+      "inisial": "FN",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
       "nama": "Fajar Nugroho",
       "email": "fajar.n@soulparking.id",
+      "phone": "+62 812-9876-5406",
       "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
       "lokir": "Lokir Sudirman",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 7,
+      "inisial": "GS",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
       "nama": "Gunawan Santoso",
       "email": "gunawan.s@soulparking.id",
+      "phone": "+62 811-2345-6707",
       "peran": "Operator Lapangan",
+      "peranClass": "badge badge-soft-warning",
       "lokir": "Lokir Senopati",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 8,
+      "inisial": "HW",
+      "avatarBg": "var(--sp-purple-bg)",
+      "avatarColor": "var(--sp-purple)",
       "nama": "Hendra Wijaya",
       "email": "hendra.w@soulparking.id",
+      "phone": "+62 813-8765-4308",
       "peran": "Kasir",
+      "peranClass": "badge badge-soft-purple",
       "lokir": "Lokir Blok M",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 9,
+      "inisial": "IP",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
       "nama": "Indra Pratama",
       "email": "indra.p@soulparking.id",
+      "phone": "+62 815-4321-8709",
       "peran": "Operator Lapangan",
+      "peranClass": "badge badge-soft-warning",
       "lokir": "Lokir Sudirman",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
     },
     {
+      "id": 10,
+      "inisial": "JW",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
       "nama": "Joko Widodo",
       "email": "joko.w@soulparking.id",
+      "phone": "+62 818-1234-9810",
       "peran": "Operator Lapangan",
+      "peranClass": "badge badge-soft-warning",
       "lokir": "Lokir Kemang",
-      "status": "Aktif"
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 11,
+      "inisial": "RS",
+      "avatarBg": "var(--sp-purple-bg)",
+      "avatarColor": "var(--sp-purple)",
+      "nama": "Ratna Sari",
+      "email": "ratna.s@soulparking.id",
+      "phone": "+62 812-7788-9911",
+      "peran": "Kasir",
+      "peranClass": "badge badge-soft-purple",
+      "lokir": "Lokir Senopati",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 12,
+      "inisial": "DP",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
+      "nama": "Doni Prasetyo",
+      "email": "doni.p@soulparking.id",
+      "phone": "+62 813-2233-4412",
+      "peran": "Operator Lapangan",
+      "peranClass": "badge badge-soft-warning",
+      "lokir": "Lokir Sudirman",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 13,
+      "inisial": "FM",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
+      "nama": "Farhan Maulana",
+      "email": "farhan.m@soulparking.id",
+      "phone": "+62 815-5566-7713",
+      "peran": "Operator Lapangan",
+      "peranClass": "badge badge-soft-warning",
+      "lokir": "Lokir Senopati",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 14,
+      "inisial": "GR",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
+      "nama": "Gilang Ramadhan",
+      "email": "gilang.r@soulparking.id",
+      "phone": "+62 817-9900-1114",
+      "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
+      "lokir": "Lokir Kuningan",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 15,
+      "inisial": "HS",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
+      "nama": "Hadi Subroto",
+      "email": "hadi.s@soulparking.id",
+      "phone": "+62 819-3344-5515",
+      "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
+      "lokir": "Lokir Tanjung Duren",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 16,
+      "inisial": "FR",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
+      "nama": "Fauzi Rahman",
+      "email": "fauzi.r@soulparking.id",
+      "phone": "+62 811-6677-8816",
+      "peran": "Operator Lapangan",
+      "peranClass": "badge badge-soft-warning",
+      "lokir": "Lokir Kelapa Gading",
+      "status": "Nonaktif",
+      "statusClass": "badge badge-soft-danger"
     }
   ]
 }

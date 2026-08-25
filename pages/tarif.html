@@ -13,48 +13,147 @@
     <link rel="stylesheet" href="shared.css">
 </head>
 <body x-data="tarifData()" x-cloak>
-    <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <!-- --- Page Header --- -->
+    <div class="page-header d-flex justify-content-between align-items-center animate-in">
         <div>
-            <div class="page-eyebrow text-uppercase text-muted fw-bold small tracking-wide">Pengaturan Lokasi</div>
+            <div class="page-eyebrow">Pengaturan Lokasi</div>
             <div class="d-flex align-items-center gap-2">
-                <h1 class="page-title h3 fw-bold mb-0 text-dark">Skema Tarif Parkir</h1>
+                <h1 class="page-title">Skema Tarif Parkir</h1>
                 <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
                     <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
                 </span>
             </div>
         </div>
         <div>
-            <button class="btn btn-brand btn-sm d-flex align-items-center gap-2" @click="openAddModal()">
-                <i class="fa-solid fa-plus"></i> Tambah Tarif
+            <button class="btn btn-brand btn-sm" @click="openAddModal()">
+                <i class="fa-solid fa-plus me-1"></i> Tambah Tarif
             </button>
         </div>
     </div>
 
-    <!-- --- Table Card --- -->
-    <div class="content-card overflow-hidden">
+    <!-- --- Stat Cards --- -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 animate-in animate-in-delay-1">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Total Skema</div>
+                        <div class="stat-value" style="color: var(--sp-dark);" x-text="filteredByLokir.length">18</div>
+                    </div>
+                    <div class="stat-icon" style="color: var(--sp-accent);"><i class="fa-solid fa-tags"></i></div>
+                </div>
+                <div class="stat-footer" style="background: var(--sp-accent-bg); color: var(--sp-accent);">
+                    <i class="fa-solid fa-layer-group me-1"></i> Skema aktif terdaftar
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-2">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Tarif Motor</div>
+                        <div class="stat-value text-sp-warning" x-text="stats.rataMotor.value">Rp 3.000</div>
+                    </div>
+                    <div class="stat-icon text-sp-warning"><i class="fa-solid fa-motorcycle"></i></div>
+                </div>
+                <div class="stat-footer bg-warning-soft">
+                    <i class="fa-solid fa-clock me-1"></i> <span x-text="stats.rataMotor.footer">Rata-rata jam pertama</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-3">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Tarif Mobil</div>
+                        <div class="stat-value text-sp-info" x-text="stats.rataMobil.value">Rp 5.500</div>
+                    </div>
+                    <div class="stat-icon text-sp-info"><i class="fa-solid fa-car"></i></div>
+                </div>
+                <div class="stat-footer bg-info-soft">
+                    <i class="fa-solid fa-clock me-1"></i> <span x-text="stats.rataMobil.footer">Rata-rata jam pertama</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-4">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Cakupan Cabang</div>
+                        <div class="stat-value text-sp-success" x-text="stats.cabangCover.value">8 Cabang</div>
+                    </div>
+                    <div class="stat-icon text-sp-success"><i class="fa-solid fa-map-location-dot"></i></div>
+                </div>
+                <div class="stat-footer bg-success-soft">
+                    <i class="fa-solid fa-circle-check me-1"></i> <span x-text="stats.cabangCover.footer">100% terkonfigurasi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Content Card with Polished Table --- -->
+    <div class="content-card animate-in animate-in-delay-4" style="padding: 0;">
+        <!-- --- Toolbar --- -->
+        <div class="toolbar">
+            <div class="d-flex gap-2 flex-wrap">
+                <div class="input-group" style="max-width: 260px;">
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" class="form-control" placeholder="Cari kendaraan / lokir..." x-model="search" @input="currentPage = 1">
+                </div>
+                <select class="form-select" style="max-width: 170px;" x-model="filterJenis" @change="currentPage = 1">
+                    <option value="">Semua Kendaraan</option>
+                    <option value="Motor">Motor</option>
+                    <option value="Mobil">Mobil</option>
+                    <option value="Truk / Box">Truk / Box</option>
+                    <option value="Sepeda">Sepeda</option>
+                </select>
+            </div>
+            <div class="text-muted" style="font-size: 13px;">
+                Menampilkan <strong x-text="filteredTarif.length"></strong> skema tarif
+            </div>
+        </div>
+
+        <!-- --- Table --- -->
         <div class="table-responsive">
-            <table class="table table-hover mb-0 align-middle">
-                <thead class="table-light text-muted small text-uppercase">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
                     <tr>
-                        <th class="ps-4 fw-semibold py-3">Jenis Kendaraan</th>
-                        <th class="fw-semibold py-3">Lokir</th>
-                        <th class="fw-semibold py-3">Tarif Jam Pertama</th>
-                        <th class="fw-semibold py-3">Tarif Jam Berikutnya</th>
-                        <th class="fw-semibold py-3">Maksimal / Hari</th>
-                        <th class="pe-4 fw-semibold py-3 text-end">Aksi</th>
+                        <th class="ps-4" style="width: 60px;">No</th>
+                        <th>Jenis Kendaraan</th>
+                        <th>Lokir Cabang</th>
+                        <th>Tarif Jam Pertama</th>
+                        <th>Tarif Jam Berikutnya</th>
+                        <th>Maksimal / Hari</th>
+                        <th class="text-end pe-4">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <template x-for="(item, index) in paginatedTarif" :key="index">
+                    <template x-for="(item, index) in paginatedTarif" :key="item.id || index">
                         <tr>
-                            <td class="ps-4 fw-medium text-dark">
-                                <i :class="item.icon" class="me-2 text-muted"></i>
-                                <span x-text="item.jenis"></span>
+                            <td class="ps-4 fw-medium text-muted" x-text="(currentPage - 1) * pageSize + index + 1"></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge" :class="getJenisBadgeClass(item.jenis)">
+                                        <i :class="item.icon || getIconForJenis(item.jenis)" class="me-1"></i>
+                                        <span x-text="item.jenis"></span>
+                                    </span>
+                                </div>
                             </td>
-                            <td class="text-muted" x-text="item.lokir"></td>
-                            <td class="fw-semibold text-dark" x-text="item.jamPertama"></td>
-                            <td class="text-muted" x-text="item.jamBerikutnya"></td>
-                            <td class="text-muted" x-text="item.maksimal"></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1 text-dark fw-medium">
+                                    <i class="fa-solid fa-location-dot text-muted" style="font-size: 12px;"></i>
+                                    <span x-text="item.lokir"></span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="fw-bold text-dark" x-text="item.jamPertama"></span>
+                            </td>
+                            <td>
+                                <span class="text-muted" x-text="item.jamBerikutnya"></span>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border px-2 py-1" x-text="item.maksimal"></span>
+                            </td>
                             <td class="pe-4 text-end">
                                 <div class="d-flex gap-1 justify-content-end">
                                     <button class="btn btn-sm btn-light text-primary" title="Edit Tarif" @click="openEditModal(item)">
@@ -69,8 +168,9 @@
                     </template>
                     <template x-if="paginatedTarif.length === 0">
                         <tr>
-                            <td colspan="6" class="text-center py-4 text-muted">
-                                Tidak ada skema tarif untuk lokasi ini.
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-tags fa-2x mb-2 d-block text-muted" style="opacity: 0.3;"></i>
+                                Tidak ada skema tarif yang sesuai dengan filter.
                             </td>
                         </tr>
                     </template>
@@ -125,8 +225,8 @@
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Lokir</label>
-                                <input type="text" class="form-control" x-model="formData.lokir" required>
+                                <label class="form-label small fw-semibold">Lokir Cabang</label>
+                                <input type="text" class="form-control" x-model="formData.lokir" required placeholder="Contoh: Lokir Kemang">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Tarif Jam Pertama</label>
@@ -164,6 +264,8 @@
     <script>
         function tarifData() {
             return {
+                search: '',
+                filterJenis: '',
                 selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
                 currentPage: 1,
                 pageSize: 5,
@@ -171,11 +273,18 @@
                 isEdit: false,
                 toast: { show: false, message: '', type: 'success' },
                 formData: {
+                    id: null,
                     jenis: 'Mobil',
                     lokir: 'Lokir Kemang',
                     jamPertama: 'Rp 5.000',
                     jamBerikutnya: 'Rp 4.000 / jam',
                     maksimal: 'Rp 35.000'
+                },
+                stats: {
+                    totalSkema: { value: 18, footer: "Di 8 cabang lokasi" },
+                    rataMotor: { value: "Rp 3.000", footer: "Rata-rata jam pertama" },
+                    rataMobil: { value: "Rp 5.500", footer: "Rata-rata jam pertama" },
+                    cabangCover: { value: "8 Cabang", footer: "100% terkonfigurasi" }
                 },
                 tarifList: [],
                 async init() {
@@ -183,6 +292,7 @@
                         const res = await fetch('../data/tarif.json');
                         if (res.ok) {
                             const json = await res.json();
+                            if (json.stats) this.stats = json.stats;
                             if (json.data) this.tarifList = json.data;
                         }
                     } catch (e) {
@@ -199,8 +309,14 @@
                 getIconForJenis(jenis) {
                     if (jenis === 'Motor') return 'fa-solid fa-motorcycle';
                     if (jenis === 'Mobil') return 'fa-solid fa-car';
-                    if (jenis.includes('Truk')) return 'fa-solid fa-truck';
+                    if (jenis && jenis.includes('Truk')) return 'fa-solid fa-truck';
                     return 'fa-solid fa-bicycle';
+                },
+                getJenisBadgeClass(jenis) {
+                    if (jenis === 'Motor') return 'badge-soft-warning';
+                    if (jenis === 'Mobil') return 'badge-soft-info';
+                    if (jenis && jenis.includes('Truk')) return 'badge-soft-purple';
+                    return 'badge-soft-success';
                 },
                 showToast(message, type = 'success') {
                     this.toast = { show: true, message, type };
@@ -219,6 +335,7 @@
                     this.isEdit = false;
                     const defaultLokir = this.selectedLokir && this.selectedLokir !== 'Semua Lokir' ? this.selectedLokir : 'Lokir Kemang';
                     this.formData = {
+                        id: Date.now(),
                         jenis: 'Mobil',
                         lokir: defaultLokir,
                         jamPertama: 'Rp 5.000',
@@ -232,7 +349,7 @@
                     this.formData = JSON.parse(JSON.stringify(item));
                     this.modalOpen = true;
                 },
-                saveTarif() {
+                async saveTarif() {
                     if (!this.formData.jamPertama || !this.formData.jamBerikutnya) {
                         this.showToast('Lengkapi besaran tarif!', 'danger');
                         return;
@@ -242,7 +359,7 @@
                         const res = await SPAlert.confirmSave('Simpan Skema Tarif?', `Apakah Anda yakin ingin menyimpan perubahan tarif "${this.formData.jenis}" (${this.formData.lokir})?`);
                         if (!res.isConfirmed) return;
 
-                        const idx = this.tarifList.findIndex(t => t.jenis === this.formData.jenis && t.lokir === this.formData.lokir);
+                        const idx = this.tarifList.findIndex(t => (t.id && t.id === this.formData.id) || (t.jenis === this.formData.jenis && t.lokir === this.formData.lokir));
                         if (idx !== -1) {
                             this.tarifList[idx] = { ...this.formData };
                             this.showToast(`Tarif ${this.formData.jenis} berhasil diperbarui!`, 'success');
@@ -256,13 +373,22 @@
                 async deleteTarif(item) {
                     const res = await SPAlert.confirmDelete('Hapus Skema Tarif?', `Apakah Anda yakin ingin menghapus tarif "${item.jenis}" (${item.lokir})?`);
                     if (res.isConfirmed) {
-                        this.tarifList = this.tarifList.filter(t => t !== item);
+                        this.tarifList = this.tarifList.filter(t => t !== item && t.id !== item.id);
                         this.showToast(`Tarif ${item.jenis} telah dihapus.`, 'danger');
                     }
                 },
-                get filteredTarif() {
+                get filteredByLokir() {
                     return this.tarifList.filter(item => {
                         return !this.selectedLokir || this.selectedLokir === 'Semua Lokir' || this.selectedLokir === 'DKI Jakarta' || item.lokir.toLowerCase().includes(this.selectedLokir.toLowerCase()) || this.selectedLokir.toLowerCase().includes(item.lokir.toLowerCase());
+                    });
+                },
+                get filteredTarif() {
+                    return this.filteredByLokir.filter(item => {
+                        const matchSearch = this.search === '' ||
+                            item.jenis.toLowerCase().includes(this.search.toLowerCase()) ||
+                            item.lokir.toLowerCase().includes(this.search.toLowerCase());
+                        const matchJenis = this.filterJenis === '' || item.jenis === this.filterJenis;
+                        return matchSearch && matchJenis;
                     });
                 },
                 get totalPages() {

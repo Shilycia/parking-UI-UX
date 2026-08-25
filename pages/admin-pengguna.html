@@ -31,7 +31,7 @@
         <div>
             <div class="page-eyebrow">Sistem Admin</div>
             <div class="d-flex align-items-center gap-2">
-                <h1 class="page-title">Manajemen Pengguna</h1>
+                <h1 class="page-title">Manajemen Pengguna Sistem</h1>
                 <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
                     <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
                 </span>
@@ -51,7 +51,7 @@
                 <div class="card-body d-flex justify-content-between align-items-start">
                     <div>
                         <div class="stat-label">Total Pengguna</div>
-                        <div class="stat-value" style="color: var(--sp-dark);" x-text="filteredByLokir.length">34</div>
+                        <div class="stat-value" style="color: var(--sp-dark);" x-text="filteredByLokir.length">16</div>
                     </div>
                     <div class="stat-icon" style="color: var(--sp-accent);"><i class="fa-solid fa-users"></i></div>
                 </div>
@@ -79,7 +79,7 @@
                 <div class="card-body d-flex justify-content-between align-items-start">
                     <div>
                         <div class="stat-label">Admin Lokir</div>
-                        <div class="stat-value text-sp-info" x-text="filteredByLokir.filter(d => d.peran === 'Admin Lokir').length">8</div>
+                        <div class="stat-value text-sp-info" x-text="filteredByLokir.filter(d => d.peran === 'Admin Lokir').length">6</div>
                     </div>
                     <div class="stat-icon text-sp-info"><i class="fa-solid fa-user-tie"></i></div>
                 </div>
@@ -93,18 +93,18 @@
                 <div class="card-body d-flex justify-content-between align-items-start">
                     <div>
                         <div class="stat-label">Operator & Kasir</div>
-                        <div class="stat-value text-sp-warning" x-text="filteredByLokir.filter(d => d.peran !== 'Super Admin' && d.peran !== 'Admin Lokir').length">23</div>
+                        <div class="stat-value text-sp-warning" x-text="filteredByLokir.filter(d => d.peran !== 'Super Admin' && d.peran !== 'Admin Lokir').length">7</div>
                     </div>
                     <div class="stat-icon text-sp-warning"><i class="fa-solid fa-id-badge"></i></div>
                 </div>
                 <div class="stat-footer bg-warning-soft">
-                    <i class="fa-solid fa-clock me-1"></i> Petugas lapangan
+                    <i class="fa-solid fa-clock me-1"></i> Petugas operasional
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- --- Content Card --- -->
+    <!-- --- Content Card with Polished Table --- -->
     <div class="content-card animate-in animate-in-delay-4" style="padding: 0;">
         <!-- --- Toolbar --- -->
         <div class="toolbar">
@@ -123,9 +123,12 @@
                 <select class="form-select" style="max-width: 160px;" x-model="filterStatus" @change="currentPage = 1">
                     <option value="">Semua Status</option>
                     <option value="Aktif">Aktif</option>
-                    <option value="Nonaktif">Nonaktif</option>
                     <option value="Terkunci">Terkunci</option>
+                    <option value="Nonaktif">Nonaktif</option>
                 </select>
+            </div>
+            <div class="text-muted" style="font-size: 13px;">
+                Menampilkan <strong x-text="filteredData.length"></strong> akun pengguna
             </div>
         </div>
 
@@ -134,11 +137,11 @@
             <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr>
-                        <th class="ps-4">No</th>
-                        <th>Pengguna</th>
-                        <th>No. HP</th>
-                        <th>Peran</th>
-                        <th>Lokir Akses</th>
+                        <th class="ps-4" style="width: 50px;">No</th>
+                        <th>Akun Pengguna</th>
+                        <th>Kontak Telepon</th>
+                        <th>Peran & Hak Akses</th>
+                        <th>Lokir Cabang</th>
                         <th>Login Terakhir</th>
                         <th>Status</th>
                         <th class="text-end pe-4">Aksi</th>
@@ -147,7 +150,7 @@
                 <tbody>
                     <template x-for="(item, idx) in paginatedData" :key="item.id">
                         <tr>
-                            <td class="ps-4 fw-medium" x-text="(currentPage - 1) * pageSize + idx + 1"></td>
+                            <td class="ps-4 fw-medium text-muted" x-text="(currentPage - 1) * pageSize + idx + 1"></td>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="user-avatar" :style="'background:' + item.avatarBg + '; color:' + item.avatarColor + ';'" x-text="item.inisial"></div>
@@ -157,14 +160,23 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="text-muted" style="font-size: 13px;" x-text="item.phone"></td>
                             <td>
-                                <span :class="item.peranClass" x-text="item.peran"></span>
+                                <span class="text-muted" style="font-size: 13px;" x-text="item.phone"></span>
                             </td>
-                            <td x-text="item.lokirAkses"></td>
-                            <td class="text-muted" style="font-size: 12.5px;" x-text="item.loginTerakhir"></td>
                             <td>
-                                <span :class="item.statusClass" x-text="item.status"></span>
+                                <span class="badge" :class="item.peranClass" x-text="item.peran"></span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1 text-dark fw-medium">
+                                    <i class="fa-solid fa-location-dot text-muted" style="font-size: 12px;"></i>
+                                    <span x-text="item.lokirAkses"></span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="text-muted" style="font-size: 12.5px;" x-text="item.loginTerakhir"></span>
+                            </td>
+                            <td>
+                                <span class="badge" :class="item.statusClass" x-text="item.status"></span>
                             </td>
                             <td class="text-end pe-4">
                                 <div class="d-flex gap-1 justify-content-end">
@@ -183,8 +195,9 @@
                     </template>
                     <template x-if="paginatedData.length === 0">
                         <tr>
-                            <td colspan="8" class="text-center py-4 text-muted">
-                                Tidak ada data pengguna untuk lokasi ini.
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-user-shield fa-2x mb-2 d-block text-muted" style="opacity: 0.3;"></i>
+                                Tidak ada data pengguna yang sesuai dengan kriteria filter.
                             </td>
                         </tr>
                     </template>
@@ -305,10 +318,10 @@
                     status: 'Aktif'
                 },
                 stats: {
-                    totalPengguna: { value: 34, footer: "Pengguna terdaftar" },
+                    totalPengguna: { value: 16, footer: "Pengguna terdaftar" },
                     superAdmin: { value: 3, footer: "Hak akses penuh" },
-                    adminLokir: { value: 8, footer: "Pengelola lokasi" },
-                    operator: { value: 23, footer: "Petugas lapangan" }
+                    adminLokir: { value: 6, footer: "Pengelola lokasi" },
+                    operator: { value: 7, footer: "Petugas operasional" }
                 },
                 data: [],
                 async init() {
@@ -373,7 +386,7 @@
                     this.formData = JSON.parse(JSON.stringify(item));
                     this.modalOpen = true;
                 },
-                saveUser() {
+                async saveUser() {
                     if (!this.formData.nama || !this.formData.email) {
                         this.showToast('Lengkapi nama dan email pengguna!', 'danger');
                         return;
@@ -382,8 +395,8 @@
                     const inisial = names.length > 1 ? (names[0][0] + names[1][0]).toUpperCase() : names[0].substring(0, 2).toUpperCase();
                     
                     this.formData.inisial = inisial;
-                    this.formData.avatarBg = 'var(--sp-accent-bg)';
-                    this.formData.avatarColor = 'var(--sp-accent)';
+                    this.formData.avatarBg = this.formData.peran === 'Super Admin' ? 'var(--sp-danger-bg)' : this.formData.peran === 'Admin Lokir' ? 'var(--sp-info-bg)' : this.formData.peran === 'Kasir' ? 'var(--sp-purple-bg)' : 'var(--sp-warning-bg)';
+                    this.formData.avatarColor = this.formData.peran === 'Super Admin' ? 'var(--sp-danger)' : this.formData.peran === 'Admin Lokir' ? 'var(--sp-info)' : this.formData.peran === 'Kasir' ? 'var(--sp-purple)' : 'var(--sp-warning)';
                     this.formData.peranClass = this.getPeranClass(this.formData.peran);
                     this.formData.statusClass = this.getStatusClass(this.formData.status);
                     this.formData.loginTerakhir = 'Belum pernah';
@@ -392,7 +405,7 @@
                         const res = await SPAlert.confirmSave('Simpan Perubahan Pengguna?', `Apakah Anda yakin ingin menyimpan perubahan pada akun "${this.formData.nama}"?`);
                         if (!res.isConfirmed) return;
 
-                        const idx = this.data.findIndex(d => d.id === this.formData.id);
+                        const idx = this.data.findIndex(d => (d.id && d.id === this.formData.id) || d.email === this.formData.email);
                         if (idx !== -1) {
                             this.data[idx] = { ...this.formData };
                             this.showToast(`Pengguna ${this.formData.nama} berhasil diperbarui!`, 'success');

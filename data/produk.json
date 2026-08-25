@@ -1,4 +1,22 @@
 {
+  "stats": {
+    "totalProduk": {
+      "value": 12,
+      "footer": "Tersedia di sistem"
+    },
+    "paketMember": {
+      "value": 7,
+      "footer": "Bulanan & Tahunan"
+    },
+    "parkirReguler": {
+      "value": 5,
+      "footer": "Harian & Overnight"
+    },
+    "produkAktif": {
+      "value": 11,
+      "footer": "Dapat dipesan user"
+    }
+  },
   "data": [
     {
       "id": 1,
@@ -92,7 +110,7 @@
       "harga": "Rp 140.000",
       "satuan": "bulan",
       "durasi": "30 Hari",
-      "deskripsi": "Akses member parkir motor Kemang bulanan.",
+      "deskripsi": "Akses member parkir motor Kemang bulanan bebas keluar-masuk.",
       "status": "Aktif",
       "icon": "fas fa-id-card",
       "iconBg": "var(--sp-warning-bg)",
@@ -100,17 +118,73 @@
     },
     {
       "id": 8,
-      "nama": "Member VIP Mobil",
+      "nama": "Member VIP Eksekutif",
       "lokir": "Lokir Sudirman",
       "kendaraan": "Mobil",
       "harga": "Rp 750.000",
       "satuan": "bulan",
       "durasi": "30 Hari",
-      "deskripsi": "Slot parkir berkanopi khusus eksekutif dengan layanan valet gratis.",
+      "deskripsi": "Slot parkir berkanopi khusus eksekutif dengan fasilitas valet gratis.",
       "status": "Aktif",
       "icon": "fas fa-gem",
       "iconBg": "var(--sp-purple-bg)",
       "iconColor": "var(--sp-purple)"
+    },
+    {
+      "id": 9,
+      "nama": "Member Mahasiswa / Staf",
+      "lokir": "Lokir Tanjung Duren",
+      "kendaraan": "Motor",
+      "harga": "Rp 120.000",
+      "satuan": "bulan",
+      "durasi": "30 Hari",
+      "deskripsi": "Tarif khusus pelajar dan sivitas akademika dengan kartu identitas.",
+      "status": "Aktif",
+      "icon": "fas fa-graduation-cap",
+      "iconBg": "var(--sp-info-bg)",
+      "iconColor": "var(--sp-info)"
+    },
+    {
+      "id": 10,
+      "nama": "Member Bulanan Mobil",
+      "lokir": "Lokir Kuningan",
+      "kendaraan": "Mobil",
+      "harga": "Rp 500.000",
+      "satuan": "bulan",
+      "durasi": "30 Hari",
+      "deskripsi": "Langganan parkir mobil kawasan perkantoran Kuningan.",
+      "status": "Aktif",
+      "icon": "fas fa-shield-alt",
+      "iconBg": "var(--sp-success-bg)",
+      "iconColor": "var(--sp-success)"
+    },
+    {
+      "id": 11,
+      "nama": "Member Tahunan Motor",
+      "lokir": "Lokir Kemang",
+      "kendaraan": "Motor",
+      "harga": "Rp 1.400.000",
+      "satuan": "tahun",
+      "durasi": "365 Hari",
+      "deskripsi": "Paket tahunan motor hemat dengan kartu RFID fisik gratis.",
+      "status": "Aktif",
+      "icon": "fas fa-crown",
+      "iconBg": "var(--sp-warning-bg)",
+      "iconColor": "var(--sp-warning)"
+    },
+    {
+      "id": 12,
+      "nama": "Parkir Inap Motor",
+      "lokir": "Lokir Blok M",
+      "kendaraan": "Motor",
+      "harga": "Rp 25.000",
+      "satuan": "malam",
+      "durasi": "22:00 - 06:00",
+      "deskripsi": "Paket titip motor malam hari aman terjamin security 24 jam.",
+      "status": "Aktif",
+      "icon": "fas fa-moon",
+      "iconBg": "var(--sp-info-bg)",
+      "iconColor": "var(--sp-info)"
     }
   ]
 }

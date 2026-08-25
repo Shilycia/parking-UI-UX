@@ -1,6 +1,25 @@
 {
+  "stats": {
+    "totalSkema": {
+      "value": 18,
+      "footer": "Di 8 cabang lokasi"
+    },
+    "rataMotor": {
+      "value": "Rp 3.000",
+      "footer": "Rata-rata jam pertama"
+    },
+    "rataMobil": {
+      "value": "Rp 5.500",
+      "footer": "Rata-rata jam pertama"
+    },
+    "cabangCover": {
+      "value": "8 Cabang",
+      "footer": "100% terkonfigurasi"
+    }
+  },
   "data": [
     {
+      "id": 1,
       "jenis": "Motor",
       "lokir": "Lokir Kemang",
       "icon": "fa-solid fa-motorcycle",
@@ -9,6 +28,7 @@
       "maksimal": "Rp 15.000"
     },
     {
+      "id": 2,
       "jenis": "Mobil",
       "lokir": "Lokir Kemang",
       "icon": "fa-solid fa-car",
@@ -17,6 +37,7 @@
       "maksimal": "Rp 35.000"
     },
     {
+      "id": 3,
       "jenis": "Motor",
       "lokir": "Lokir Senopati",
       "icon": "fa-solid fa-motorcycle",
@@ -25,6 +46,7 @@
       "maksimal": "Rp 15.000"
     },
     {
+      "id": 4,
       "jenis": "Mobil",
       "lokir": "Lokir Senopati",
       "icon": "fa-solid fa-car",
@@ -33,6 +55,7 @@
       "maksimal": "Rp 40.000"
     },
     {
+      "id": 5,
       "jenis": "Motor",
       "lokir": "Lokir Blok M",
       "icon": "fa-solid fa-motorcycle",
@@ -41,6 +64,7 @@
       "maksimal": "Rp 15.000"
     },
     {
+      "id": 6,
       "jenis": "Mobil",
       "lokir": "Lokir Blok M",
       "icon": "fa-solid fa-car",
@@ -49,6 +73,7 @@
       "maksimal": "Rp 35.000"
     },
     {
+      "id": 7,
       "jenis": "Motor",
       "lokir": "Lokir Sudirman",
       "icon": "fa-solid fa-motorcycle",
@@ -57,6 +82,7 @@
       "maksimal": "Rp 20.000"
     },
     {
+      "id": 8,
       "jenis": "Mobil",
       "lokir": "Lokir Sudirman",
       "icon": "fa-solid fa-car",
@@ -65,6 +91,7 @@
       "maksimal": "Rp 45.000"
     },
     {
+      "id": 9,
       "jenis": "Truk / Box",
       "lokir": "Lokir Sudirman",
       "icon": "fa-solid fa-truck",
@@ -73,6 +100,7 @@
       "maksimal": "Rp 60.000"
     },
     {
+      "id": 10,
       "jenis": "Motor",
       "lokir": "Lokir Menteng",
       "icon": "fa-solid fa-motorcycle",
@@ -81,12 +109,76 @@
       "maksimal": "Rp 15.000"
     },
     {
+      "id": 11,
       "jenis": "Mobil",
       "lokir": "Lokir Menteng",
       "icon": "fa-solid fa-car",
       "jamPertama": "Rp 5.000",
       "jamBerikutnya": "Rp 4.000 / jam",
       "maksimal": "Rp 35.000"
+    },
+    {
+      "id": 12,
+      "jenis": "Motor",
+      "lokir": "Lokir Kelapa Gading",
+      "icon": "fa-solid fa-motorcycle",
+      "jamPertama": "Rp 3.000",
+      "jamBerikutnya": "Rp 2.000 / jam",
+      "maksimal": "Rp 15.000"
+    },
+    {
+      "id": 13,
+      "jenis": "Mobil",
+      "lokir": "Lokir Kelapa Gading",
+      "icon": "fa-solid fa-car",
+      "jamPertama": "Rp 5.000",
+      "jamBerikutnya": "Rp 4.000 / jam",
+      "maksimal": "Rp 35.000"
+    },
+    {
+      "id": 14,
+      "jenis": "Motor",
+      "lokir": "Lokir Kuningan",
+      "icon": "fa-solid fa-motorcycle",
+      "jamPertama": "Rp 3.000",
+      "jamBerikutnya": "Rp 2.000 / jam",
+      "maksimal": "Rp 18.000"
+    },
+    {
+      "id": 15,
+      "jenis": "Mobil",
+      "lokir": "Lokir Kuningan",
+      "icon": "fa-solid fa-car",
+      "jamPertama": "Rp 6.000",
+      "jamBerikutnya": "Rp 5.000 / jam",
+      "maksimal": "Rp 40.000"
+    },
+    {
+      "id": 16,
+      "jenis": "Motor",
+      "lokir": "Lokir Tanjung Duren",
+      "icon": "fa-solid fa-motorcycle",
+      "jamPertama": "Rp 3.000",
+      "jamBerikutnya": "Rp 2.000 / jam",
+      "maksimal": "Rp 15.000"
+    },
+    {
+      "id": 17,
+      "jenis": "Mobil",
+      "lokir": "Lokir Tanjung Duren",
+      "icon": "fa-solid fa-car",
+      "jamPertama": "Rp 5.000",
+      "jamBerikutnya": "Rp 4.000 / jam",
+      "maksimal": "Rp 35.000"
+    },
+    {
+      "id": 18,
+      "jenis": "Sepeda",
+      "lokir": "Lokir Sudirman",
+      "icon": "fa-solid fa-bicycle",
+      "jamPertama": "Rp 1.000",
+      "jamBerikutnya": "Rp 1.000 / jam",
+      "maksimal": "Rp 5.000"
     }
   ]
 }

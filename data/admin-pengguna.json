@@ -1,7 +1,7 @@
 {
   "stats": {
     "totalPengguna": {
-      "value": 34,
+      "value": 16,
       "footer": "Pengguna terdaftar"
     },
     "superAdmin": {
@@ -9,12 +9,12 @@
       "footer": "Hak akses penuh"
     },
     "adminLokir": {
-      "value": 8,
+      "value": 6,
       "footer": "Pengelola lokasi"
     },
     "operator": {
-      "value": 23,
-      "footer": "Petugas lapangan"
+      "value": 7,
+      "footer": "Petugas lapangan & kasir"
     }
   },
   "data": [
@@ -65,51 +65,6 @@
     },
     {
       "id": 4,
-      "inisial": "RP",
-      "avatarBg": "var(--sp-warning-bg)",
-      "avatarColor": "var(--sp-warning)",
-      "nama": "Rizal Pratama",
-      "email": "rizal.p@soulparking.id",
-      "phone": "+62 817-8901-2345",
-      "peran": "Operator",
-      "peranClass": "badge badge-soft-warning",
-      "lokirAkses": "Lokir Blok M",
-      "loginTerakhir": "22 Agu 2026, 22:10",
-      "status": "Aktif",
-      "statusClass": "badge badge-soft-success"
-    },
-    {
-      "id": 5,
-      "inisial": "SN",
-      "avatarBg": "var(--sp-purple-bg)",
-      "avatarColor": "var(--sp-purple)",
-      "nama": "Siti Nurhaliza",
-      "email": "siti.n@soulparking.id",
-      "phone": "+62 819-0123-4567",
-      "peran": "Kasir",
-      "peranClass": "badge badge-soft-purple",
-      "lokirAkses": "Lokir Menteng",
-      "loginTerakhir": "18 Agu 2026, 09:00",
-      "status": "Terkunci",
-      "statusClass": "badge badge-soft-warning"
-    },
-    {
-      "id": 6,
-      "inisial": "DK",
-      "avatarBg": "var(--sp-info-bg)",
-      "avatarColor": "var(--sp-info)",
-      "nama": "Dedi Kurniawan",
-      "email": "dedi.k@soulparking.id",
-      "phone": "+62 812-9876-5432",
-      "peran": "Admin Lokir",
-      "peranClass": "badge badge-soft-info",
-      "lokirAkses": "Lokir Sudirman",
-      "loginTerakhir": "24 Agu 2026, 07:45",
-      "status": "Aktif",
-      "statusClass": "badge badge-soft-success"
-    },
-    {
-      "id": 7,
       "inisial": "CW",
       "avatarBg": "var(--sp-info-bg)",
       "avatarColor": "var(--sp-info)",
@@ -124,19 +79,64 @@
       "statusClass": "badge badge-soft-success"
     },
     {
-      "id": 8,
+      "id": 5,
+      "inisial": "DK",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
+      "nama": "Dedi Kurniawan",
+      "email": "dedi.k@soulparking.id",
+      "phone": "+62 812-9876-5432",
+      "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
+      "lokirAkses": "Lokir Menteng",
+      "loginTerakhir": "24 Agu 2026, 07:45",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 6,
       "inisial": "EP",
-      "avatarBg": "var(--sp-warning-bg)",
-      "avatarColor": "var(--sp-warning)",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
       "nama": "Eko Prasetyo",
       "email": "eko.p@soulparking.id",
       "phone": "+62 813-8765-4321",
-      "peran": "Operator",
-      "peranClass": "badge badge-soft-warning",
-      "lokirAkses": "Lokir Kemang",
+      "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
+      "lokirAkses": "Lokir Sudirman",
       "loginTerakhir": "24 Agu 2026, 06:15",
       "status": "Aktif",
       "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 7,
+      "inisial": "RP",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
+      "nama": "Rizal Pratama",
+      "email": "rizal.p@soulparking.id",
+      "phone": "+62 817-8901-2345",
+      "peran": "Operator",
+      "peranClass": "badge badge-soft-warning",
+      "lokirAkses": "Lokir Blok M",
+      "loginTerakhir": "22 Agu 2026, 22:10",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 8,
+      "inisial": "SN",
+      "avatarBg": "var(--sp-purple-bg)",
+      "avatarColor": "var(--sp-purple)",
+      "nama": "Siti Nurhaliza",
+      "email": "siti.n@soulparking.id",
+      "phone": "+62 819-0123-4567",
+      "peran": "Kasir",
+      "peranClass": "badge badge-soft-purple",
+      "lokirAkses": "Lokir Menteng",
+      "loginTerakhir": "18 Agu 2026, 09:00",
+      "status": "Terkunci",
+      "statusClass": "badge badge-soft-warning"
     },
     {
       "id": 9,
@@ -165,6 +165,96 @@
       "peranClass": "badge badge-soft-danger",
       "lokirAkses": "Semua Lokir",
       "loginTerakhir": "22 Agu 2026, 18:20",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 11,
+      "inisial": "BA",
+      "avatarBg": "var(--sp-danger-bg)",
+      "avatarColor": "var(--sp-danger)",
+      "nama": "Bintang Adryan",
+      "email": "bintang@soulparking.id",
+      "phone": "+62 812-1122-3344",
+      "peran": "Super Admin",
+      "peranClass": "badge badge-soft-danger",
+      "lokirAkses": "Semua Lokir",
+      "loginTerakhir": "24 Agu 2026, 09:00",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 12,
+      "inisial": "GR",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
+      "nama": "Gilang Ramadhan",
+      "email": "gilang.r@soulparking.id",
+      "phone": "+62 816-5544-3322",
+      "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
+      "lokirAkses": "Lokir Kuningan",
+      "loginTerakhir": "23 Agu 2026, 11:30",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 13,
+      "inisial": "HS",
+      "avatarBg": "var(--sp-info-bg)",
+      "avatarColor": "var(--sp-info)",
+      "nama": "Hadi Subroto",
+      "email": "hadi.s@soulparking.id",
+      "phone": "+62 817-6655-4433",
+      "peran": "Admin Lokir",
+      "peranClass": "badge badge-soft-info",
+      "lokirAkses": "Lokir Tanjung Duren",
+      "loginTerakhir": "24 Agu 2026, 08:00",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 14,
+      "inisial": "IP",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
+      "nama": "Indra Pratama",
+      "email": "indra.p@soulparking.id",
+      "phone": "+62 819-7766-5544",
+      "peran": "Operator",
+      "peranClass": "badge badge-soft-warning",
+      "lokirAkses": "Lokir Sudirman",
+      "loginTerakhir": "23 Agu 2026, 19:40",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 15,
+      "inisial": "JW",
+      "avatarBg": "var(--sp-warning-bg)",
+      "avatarColor": "var(--sp-warning)",
+      "nama": "Joko Widodo",
+      "email": "joko.w@soulparking.id",
+      "phone": "+62 812-8877-6655",
+      "peran": "Operator",
+      "peranClass": "badge badge-soft-warning",
+      "lokirAkses": "Lokir Kemang",
+      "loginTerakhir": "24 Agu 2026, 07:10",
+      "status": "Aktif",
+      "statusClass": "badge badge-soft-success"
+    },
+    {
+      "id": 16,
+      "inisial": "SR",
+      "avatarBg": "var(--sp-purple-bg)",
+      "avatarColor": "var(--sp-purple)",
+      "nama": "Siti Rahma",
+      "email": "siti.r@soulparking.id",
+      "phone": "+62 813-9988-7766",
+      "peran": "Kasir",
+      "peranClass": "badge badge-soft-purple",
+      "lokirAkses": "Lokir Kemang",
+      "loginTerakhir": "23 Agu 2026, 15:20",
       "status": "Aktif",
       "statusClass": "badge badge-soft-success"
     }

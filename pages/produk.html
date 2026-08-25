@@ -15,39 +15,36 @@
         .product-card {
             transition: all var(--transition);
             border: 1px solid var(--sp-border);
-            border-radius: var(--radius-md);
-            overflow: hidden;
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 100%;
+            background: var(--sp-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
         }
         .product-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            border-color: var(--sp-accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--sp-border-hover);
         }
         .product-header {
-            padding: 20px 20px 0;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: flex-start;
+            margin-bottom: 12px;
         }
         .product-icon {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
         }
-        .product-body {
-            padding: 16px 20px;
-            flex: 1;
-        }
         .product-price {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 700;
             color: var(--sp-dark);
         }
@@ -57,12 +54,28 @@
             font-weight: 400;
         }
         .product-footer {
-            padding: 14px 20px;
             border-top: 1px solid var(--sp-border-light);
-            background: #fafbfc;
+            padding-top: 12px;
+            margin-top: 16px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+        }
+        .view-btn {
+            border: 1px solid var(--sp-border);
+            background: #fff;
+            color: var(--sp-text);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .view-btn.active {
+            background: var(--sp-accent);
+            color: #fff;
+            border-color: var(--sp-accent);
         }
     </style>
 </head>
@@ -72,91 +85,259 @@
         <div>
             <div class="page-eyebrow">Pengaturan Lokasi</div>
             <div class="d-flex align-items-center gap-2">
-                <h1 class="page-title">Produk & Paket Tarif</h1>
+                <h1 class="page-title">Katalog Produk & Paket</h1>
                 <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
                     <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
                 </span>
             </div>
         </div>
         <div>
-            <button class="btn btn-brand" @click="openAddModal()">
-                <i class="fas fa-plus me-2"></i>Tambah Produk
+            <button class="btn btn-brand btn-sm" @click="openAddModal()">
+                <i class="fa-solid fa-plus me-1"></i> Tambah Produk
             </button>
         </div>
     </div>
 
-    <!-- --- Toolbar Filters --- -->
-    <div class="content-card mb-4 animate-in animate-in-delay-1" style="padding: 16px 20px;">
-        <div class="d-flex gap-3 align-items-center flex-wrap justify-content-between">
-            <div class="d-flex gap-2 align-items-center flex-wrap">
-                <div class="input-group" style="max-width: 260px;">
-                    <span class="input-group-text"><i class="fas fa-search"></i></span>
-                    <input type="text" class="form-control" placeholder="Cari nama produk..." x-model="search">
+    <!-- --- Stat Cards --- -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 animate-in animate-in-delay-1">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Total Produk</div>
+                        <div class="stat-value" style="color: var(--sp-dark);" x-text="filteredByLokir.length">12</div>
+                    </div>
+                    <div class="stat-icon" style="color: var(--sp-accent);"><i class="fa-solid fa-boxes-stacked"></i></div>
                 </div>
-                <select class="form-select" style="max-width: 170px;" x-model="filterKendaraan">
+                <div class="stat-footer" style="background: var(--sp-accent-bg); color: var(--sp-accent);">
+                    <i class="fa-solid fa-layer-group me-1"></i> Tersedia di sistem
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-2">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Paket Member</div>
+                        <div class="stat-value text-sp-info" x-text="filteredByLokir.filter(p => p.nama.toLowerCase().includes('member')).length">7</div>
+                    </div>
+                    <div class="stat-icon text-sp-info"><i class="fa-solid fa-id-card"></i></div>
+                </div>
+                <div class="stat-footer bg-info-soft">
+                    <i class="fa-solid fa-user-check me-1"></i> Bulanan & Tahunan
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-3">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Parkir Reguler / Inap</div>
+                        <div class="stat-value text-sp-warning" x-text="filteredByLokir.filter(p => !p.nama.toLowerCase().includes('member')).length">5</div>
+                    </div>
+                    <div class="stat-icon text-sp-warning"><i class="fa-solid fa-clock"></i></div>
+                </div>
+                <div class="stat-footer bg-warning-soft">
+                    <i class="fa-solid fa-moon me-1"></i> Harian & Overnight
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-4">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Produk Aktif</div>
+                        <div class="stat-value text-sp-success" x-text="filteredByLokir.filter(p => p.status === 'Aktif').length">11</div>
+                    </div>
+                    <div class="stat-icon text-sp-success"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+                <div class="stat-footer bg-success-soft">
+                    <i class="fa-solid fa-check me-1"></i> Dapat dipesan pengguna
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Content Card with Toolbar & View Switcher --- -->
+    <div class="content-card animate-in animate-in-delay-4" style="padding: 0;">
+        <!-- --- Toolbar --- -->
+        <div class="toolbar">
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <div class="input-group" style="max-width: 250px;">
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" class="form-control" placeholder="Cari nama / deskripsi..." x-model="search" @input="currentPage = 1">
+                </div>
+                <select class="form-select" style="max-width: 160px;" x-model="filterKendaraan" @change="currentPage = 1">
                     <option value="">Semua Kendaraan</option>
                     <option value="Motor">Motor</option>
                     <option value="Mobil">Mobil</option>
                 </select>
-                <select class="form-select" style="max-width: 160px;" x-model="filterStatus">
+                <select class="form-select" style="max-width: 150px;" x-model="filterStatus" @change="currentPage = 1">
                     <option value="">Semua Status</option>
                     <option value="Aktif">Aktif</option>
                     <option value="Nonaktif">Nonaktif</option>
                 </select>
             </div>
-            <div class="text-muted" style="font-size: 13px;">
-                Menampilkan <strong x-text="filteredProducts.length"></strong> dari <span x-text="filteredByLokir.length"></span> produk
-            </div>
-        </div>
-    </div>
-
-    <!-- --- Products Grid --- -->
-    <div class="row g-4 mb-4">
-        <template x-for="prod in filteredProducts" :key="prod.id">
-            <div class="col-md-6 col-lg-4 animate-in animate-in-delay-2">
-                <div class="content-card product-card">
-                    <div>
-                        <div class="product-header">
-                            <div class="product-icon" :style="'background:' + prod.iconBg + ';color:' + prod.iconColor + ';'">
-                                <i :class="prod.icon"></i>
-                            </div>
-                            <span :class="prod.status === 'Aktif' ? 'badge-soft-success' : 'badge-soft-danger'" x-text="prod.status"></span>
-                        </div>
-                        <div class="product-body">
-                            <h6 class="fw-bold mb-1" style="color: var(--sp-dark); font-size: 16px;" x-text="prod.nama"></h6>
-                            <div class="d-flex align-items-center gap-1 mb-3" style="font-size: 12.5px; color: var(--sp-text-light);">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span x-text="prod.lokir"></span>
-                                <span class="mx-1">•</span>
-                                <span x-text="prod.kendaraan"></span>
-                            </div>
-                            <div class="mb-2">
-                                <span class="product-price" x-text="prod.harga"></span>
-                                <span class="product-unit" x-text="'/' + prod.satuan"></span>
-                            </div>
-                            <p class="mb-0" style="font-size: 13px; color: var(--sp-text-light); line-height: 1.4;" x-text="prod.deskripsi"></p>
-                        </div>
-                    </div>
-                    <div class="product-footer">
-                        <span class="badge-soft-info" style="font-size: 11.5px;" x-text="prod.durasi"></span>
-                        <div class="d-flex gap-1">
-                            <button class="btn btn-sm btn-light text-primary" title="Edit Produk" @click="openEditModal(prod)">
-                                <i class="fas fa-pen-to-square"></i>
-                            </button>
-                            <button class="btn btn-sm btn-light text-danger" title="Hapus Produk" @click="deleteProduct(prod)">
-                                <i class="fas fa-trash-can"></i>
-                            </button>
-                        </div>
-                    </div>
+            <div class="d-flex align-items-center gap-2">
+                <div class="btn-group btn-group-sm">
+                    <button class="view-btn" :class="{ 'active': viewMode === 'table' }" @click="viewMode = 'table'" title="Tampilan Tabel">
+                        <i class="fa-solid fa-table-list me-1"></i> Tabel
+                    </button>
+                    <button class="view-btn" :class="{ 'active': viewMode === 'grid' }" @click="viewMode = 'grid'" title="Tampilan Grid">
+                        <i class="fa-solid fa-grip me-1"></i> Katalog
+                    </button>
                 </div>
             </div>
-        </template>
-        <template x-if="filteredProducts.length === 0">
-            <div class="col-12 text-center py-5 text-muted">
-                <i class="fa-solid fa-boxes-stacked fa-2x mb-2 d-block" style="opacity: 0.3;"></i>
-                Tidak ada produk tarif untuk lokasi ini.
+        </div>
+
+        <!-- --- VIEW 1: TABLE VIEW --- -->
+        <div class="table-responsive" x-show="viewMode === 'table'">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4" style="width: 50px;">No</th>
+                        <th>Nama Produk</th>
+                        <th>Lokir Cabang</th>
+                        <th>Kendaraan</th>
+                        <th>Tarif / Harga</th>
+                        <th>Satuan / Durasi</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="(prod, index) in paginatedProducts" :key="prod.id">
+                        <tr>
+                            <td class="ps-4 fw-medium text-muted" x-text="(currentPage - 1) * pageSize + index + 1"></td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="product-icon" :style="'background:' + prod.iconBg + ';color:' + prod.iconColor + '; width: 34px; height: 34px; font-size: 14px; flex-shrink: 0;'">
+                                        <i :class="prod.icon"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold text-dark" x-text="prod.nama"></div>
+                                        <div class="text-muted" style="font-size: 12px;" x-text="prod.deskripsi"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1 text-dark fw-medium">
+                                    <i class="fa-solid fa-location-dot text-muted" style="font-size: 12px;"></i>
+                                    <span x-text="prod.lokir"></span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge" :class="prod.kendaraan === 'Motor' ? 'badge-soft-warning' : 'badge-soft-info'">
+                                    <i :class="prod.kendaraan === 'Motor' ? 'fa-solid fa-motorcycle' : 'fa-solid fa-car'" class="me-1"></i>
+                                    <span x-text="prod.kendaraan"></span>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="fw-bold text-dark" x-text="prod.harga"></span>
+                                <span class="text-muted" style="font-size: 12px;" x-text="'/' + prod.satuan"></span>
+                            </td>
+                            <td>
+                                <span class="badge badge-soft-purple" x-text="prod.durasi"></span>
+                            </td>
+                            <td>
+                                <span class="badge" :class="prod.status === 'Aktif' ? 'badge-soft-success' : 'badge-soft-danger'" x-text="prod.status"></span>
+                            </td>
+                            <td class="pe-4 text-end">
+                                <div class="d-flex gap-1 justify-content-end">
+                                    <button class="btn btn-sm btn-light text-primary" title="Edit Produk" @click="openEditModal(prod)">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-danger" title="Hapus Produk" @click="deleteProduct(prod)">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    <template x-if="paginatedProducts.length === 0">
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-boxes-stacked fa-2x mb-2 d-block text-muted" style="opacity: 0.3;"></i>
+                                Tidak ada produk yang sesuai dengan kriteria pencarian.
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- --- VIEW 2: GRID VIEW --- -->
+        <div class="p-4" x-show="viewMode === 'grid'">
+            <div class="row g-4">
+                <template x-for="prod in paginatedProducts" :key="prod.id">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="product-card">
+                            <div>
+                                <div class="product-header">
+                                    <div class="product-icon" :style="'background:' + prod.iconBg + ';color:' + prod.iconColor + ';'">
+                                        <i :class="prod.icon"></i>
+                                    </div>
+                                    <span class="badge" :class="prod.status === 'Aktif' ? 'badge-soft-success' : 'badge-soft-danger'" x-text="prod.status"></span>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-dark" style="font-size: 15.5px;" x-text="prod.nama"></h6>
+                                    <div class="d-flex align-items-center gap-1 mb-2 text-muted" style="font-size: 12.5px;">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <span x-text="prod.lokir"></span>
+                                        <span class="mx-1">•</span>
+                                        <span x-text="prod.kendaraan"></span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <span class="product-price" x-text="prod.harga"></span>
+                                        <span class="product-unit" x-text="'/' + prod.satuan"></span>
+                                    </div>
+                                    <p class="mb-0 text-muted" style="font-size: 13px; line-height: 1.4;" x-text="prod.deskripsi"></p>
+                                </div>
+                            </div>
+                            <div class="product-footer">
+                                <span class="badge badge-soft-info" style="font-size: 11.5px;" x-text="prod.durasi"></span>
+                                <div class="d-flex gap-1">
+                                    <button class="btn btn-sm btn-light text-primary" title="Edit Produk" @click="openEditModal(prod)">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-light text-danger" title="Hapus Produk" @click="deleteProduct(prod)">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <template x-if="paginatedProducts.length === 0">
+                    <div class="col-12 text-center py-5 text-muted">
+                        <i class="fa-solid fa-boxes-stacked fa-2x mb-2 d-block text-muted" style="opacity: 0.3;"></i>
+                        Tidak ada produk yang sesuai dengan kriteria pencarian.
+                    </div>
+                </template>
             </div>
-        </template>
+        </div>
+
+        <!-- --- Table Footer Pagination --- -->
+        <div class="table-footer p-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-muted small">
+            <div>
+                Menampilkan <strong x-text="filteredProducts.length === 0 ? 0 : ((currentPage - 1) * pageSize + 1)"></strong> - <strong x-text="Math.min(currentPage * pageSize, filteredProducts.length)"></strong> dari <strong x-text="filteredProducts.length"></strong> produk
+            </div>
+            <nav x-show="totalPages > 1">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item" :class="{ 'disabled': currentPage === 1 }">
+                        <a class="page-link" href="javascript:void(0)" @click="prevPage()"><i class="fa-solid fa-chevron-left" style="font-size: 11px;"></i></a>
+                    </li>
+                    <template x-for="p in totalPages" :key="p">
+                        <li class="page-item" :class="{ 'active': currentPage === p }">
+                            <a class="page-link" href="javascript:void(0)" @click="setPage(p)" x-text="p"></a>
+                        </li>
+                    </template>
+                    <li class="page-item" :class="{ 'disabled': currentPage === totalPages }">
+                        <a class="page-link" href="javascript:void(0)" @click="nextPage()"><i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </div>
 
     <!-- --- Modal Form (Tambah / Edit Produk) --- -->
@@ -178,8 +359,8 @@
                                 <input type="text" class="form-control" x-model="formData.nama" required placeholder="Contoh: Member Bulanan Motor">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Lokir</label>
-                                <input type="text" class="form-control" x-model="formData.lokir" required>
+                                <label class="form-label small fw-semibold">Lokir Cabang</label>
+                                <input type="text" class="form-control" x-model="formData.lokir" required placeholder="Lokir Kemang">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Jenis Kendaraan</label>
@@ -194,18 +375,22 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Satuan / Durasi</label>
-                                <input type="text" class="form-control" x-model="formData.satuan" required placeholder="bulan / jam / hari">
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label small fw-semibold">Deskripsi Singkat</label>
-                                <input type="text" class="form-control" x-model="formData.deskripsi" placeholder="Akses parkir unlimited selama 30 hari kalender.">
+                                <input type="text" class="form-control" x-model="formData.satuan" required placeholder="bulan / jam / malam">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Status</label>
+                                <label class="form-label small fw-semibold">Keterangan Durasi</label>
+                                <input type="text" class="form-control" x-model="formData.durasi" required placeholder="30 Hari / Maks. 24 Jam">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Status Produk</label>
                                 <select class="form-select" x-model="formData.status">
                                     <option value="Aktif">Aktif</option>
                                     <option value="Nonaktif">Nonaktif</option>
                                 </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Deskripsi Singkat</label>
+                                <textarea class="form-control" rows="2" x-model="formData.deskripsi" placeholder="Akses parkir unlimited selama 30 hari kalender."></textarea>
                             </div>
                         </div>
                     </form>
@@ -231,10 +416,13 @@
     <script>
         function produkApp() {
             return {
+                viewMode: 'table',
                 search: '',
                 filterKendaraan: '',
                 filterStatus: '',
                 selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
+                currentPage: 1,
+                pageSize: 6,
                 modalOpen: false,
                 isEdit: false,
                 toast: { show: false, message: '', type: 'success' },
@@ -245,23 +433,23 @@
                     kendaraan: 'Motor',
                     harga: 'Rp 150.000',
                     satuan: 'bulan',
-                    durasi: '1 Bulan',
+                    durasi: '30 Hari',
                     deskripsi: '',
                     status: 'Aktif'
                 },
-                products: [
-                    { id: 1, nama: 'Parkir Harian Motor', lokir: 'Lokir Kemang', kendaraan: 'Motor', harga: 'Rp 3.000', satuan: 'jam', durasi: 'Maks. 24 Jam', deskripsi: 'Tarif parkir motor per jam dengan batas maksimal harian Rp 15.000.', status: 'Aktif', icon: 'fas fa-motorcycle', iconBg: 'var(--sp-warning-bg)', iconColor: 'var(--sp-warning)' },
-                    { id: 2, nama: 'Parkir Harian Mobil', lokir: 'Lokir Kemang', kendaraan: 'Mobil', harga: 'Rp 5.000', satuan: 'jam', durasi: 'Maks. 24 Jam', deskripsi: 'Tarif parkir mobil per jam pertama, Rp 4.000 per jam berikutnya.', status: 'Aktif', icon: 'fas fa-car', iconBg: 'var(--sp-info-bg)', iconColor: 'var(--sp-info)' },
-                    { id: 3, nama: 'Member Bulanan Motor', lokir: 'Lokir Senopati', kendaraan: 'Motor', harga: 'Rp 150.000', satuan: 'bulan', durasi: '30 Hari', deskripsi: 'Akses parkir tak terbatas untuk 1 motor terdaftar selama 1 bulan.', status: 'Aktif', icon: 'fas fa-id-card', iconBg: 'var(--sp-purple-bg)', iconColor: 'var(--sp-purple)' },
-                    { id: 4, nama: 'Member Bulanan Mobil', lokir: 'Lokir Blok M', kendaraan: 'Mobil', harga: 'Rp 450.000', satuan: 'bulan', durasi: '30 Hari', deskripsi: 'Akses parkir khusus mobil dengan slot prioritas selama 1 bulan.', status: 'Aktif', icon: 'fas fa-shield-alt', iconBg: 'var(--sp-success-bg)', iconColor: 'var(--sp-success)' },
-                    { id: 5, nama: 'Member Tahunan Mobil', lokir: 'Lokir Menteng', kendaraan: 'Mobil', harga: 'Rp 4.800.000', satuan: 'tahun', durasi: '365 Hari', deskripsi: 'Paket hemat tahunan mobil, hemat 2 bulan dibanding bayar bulanan.', status: 'Aktif', icon: 'fas fa-crown', iconBg: 'var(--sp-warning-bg)', iconColor: 'var(--sp-warning)' },
-                    { id: 6, nama: 'Parkir Inap (Overnight)', lokir: 'Lokir Sudirman', kendaraan: 'Mobil', harga: 'Rp 50.000', satuan: 'malam', durasi: '22:00 - 07:00', deskripsi: 'Tarif khusus menginapkan kendaraan pada malam hari dengan pengawasan CCTV 24 jam.', status: 'Nonaktif', icon: 'fas fa-moon', iconBg: 'var(--sp-danger-bg)', iconColor: 'var(--sp-danger)' }
-                ],
+                stats: {
+                    totalProduk: { value: 12, footer: "Tersedia di sistem" },
+                    paketMember: { value: 7, footer: "Bulanan & Tahunan" },
+                    parkirReguler: { value: 5, footer: "Harian & Overnight" },
+                    produkAktif: { value: 11, footer: "Dapat dipesan user" }
+                },
+                products: [],
                 async init() {
                     try {
                         const res = await fetch('../data/produk.json');
                         if (res.ok) {
                             const json = await res.json();
+                            if (json.stats) this.stats = json.stats;
                             if (json.data) this.products = json.data;
                         }
                     } catch (e) {
@@ -271,12 +459,22 @@
                     window.addEventListener('message', (event) => {
                         if (event.data && event.data.type === 'SP_LOKIR_CHANGED') {
                             this.selectedLokir = event.data.lokir;
+                            this.currentPage = 1;
                         }
                     });
                 },
                 showToast(message, type = 'success') {
                     this.toast = { show: true, message, type };
                     setTimeout(() => { this.toast.show = false; }, 3000);
+                },
+                setPage(p) {
+                    if (p >= 1 && p <= this.totalPages) this.currentPage = p;
+                },
+                prevPage() {
+                    if (this.currentPage > 1) this.currentPage--;
+                },
+                nextPage() {
+                    if (this.currentPage < this.totalPages) this.currentPage++;
                 },
                 openAddModal() {
                     this.isEdit = false;
@@ -299,7 +497,7 @@
                     this.formData = JSON.parse(JSON.stringify(prod));
                     this.modalOpen = true;
                 },
-                saveProduct() {
+                async saveProduct() {
                     if (!this.formData.nama || !this.formData.harga) {
                         this.showToast('Lengkapi nama dan tarif produk!', 'danger');
                         return;
@@ -339,11 +537,20 @@
                     return this.filteredByLokir.filter(p => {
                         const matchSearch = !this.search ||
                             p.nama.toLowerCase().includes(this.search.toLowerCase()) ||
-                            p.deskripsi.toLowerCase().includes(this.search.toLowerCase());
+                            p.deskripsi.toLowerCase().includes(this.search.toLowerCase()) ||
+                            p.lokir.toLowerCase().includes(this.search.toLowerCase());
                         const matchKendaraan = !this.filterKendaraan || p.kendaraan === this.filterKendaraan;
                         const matchStatus = !this.filterStatus || p.status === this.filterStatus;
                         return matchSearch && matchKendaraan && matchStatus;
                     });
+                },
+                get totalPages() {
+                    return Math.ceil(this.filteredProducts.length / this.pageSize) || 1;
+                },
+                get paginatedProducts() {
+                    if (this.currentPage > this.totalPages) this.currentPage = 1;
+                    const start = (this.currentPage - 1) * this.pageSize;
+                    return this.filteredProducts.slice(start, start + this.pageSize);
                 }
             }
         }

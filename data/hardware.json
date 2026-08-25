@@ -1,19 +1,19 @@
 {
   "stats": {
     "totalPerangkat": {
-      "value": 42,
-      "footer": "Terpasang di 6 lokir"
+      "value": 16,
+      "footer": "Terpasang di 8 cabang"
     },
     "online": {
-      "value": 36,
-      "footer": "90% operasional normal"
+      "value": 13,
+      "footer": "Operasional normal"
     },
     "offline": {
-      "value": 4,
-      "footer": "Perlu pengecekan teknis"
+      "value": 2,
+      "footer": "Perlu perbaikan"
     },
     "maintenance": {
-      "value": 2,
+      "value": 1,
       "footer": "Jadwal servis berkala"
     }
   },
@@ -147,6 +147,84 @@
       "statusClass": "badge badge-soft-danger",
       "uptime": "0%",
       "terakhirMt": "20 Agu 2026"
+    },
+    {
+      "id": 11,
+      "kode": "HW-IOT-011",
+      "nama": "Cisco Industrial Gateway Switch",
+      "tipe": "Display LED",
+      "tipeClass": "badge bg-light text-muted border",
+      "lokir": "Lokir Sudirman",
+      "posisi": "Server Rack B",
+      "status": "Online",
+      "statusClass": "badge badge-soft-success",
+      "uptime": "100%",
+      "terakhirMt": "01 Agu 2026"
+    },
+    {
+      "id": 12,
+      "kode": "HW-CAM-012",
+      "nama": "Hikvision ANPR 4K Bullet",
+      "tipe": "Kamera CCTV",
+      "tipeClass": "badge badge-soft-info",
+      "lokir": "Lokir Kuningan",
+      "posisi": "Gate G1",
+      "status": "Online",
+      "statusClass": "badge badge-soft-success",
+      "uptime": "99.6%",
+      "terakhirMt": "16 Agu 2026"
+    },
+    {
+      "id": 13,
+      "kode": "HW-GATE-013",
+      "nama": "MX-80 High Speed Barrier",
+      "tipe": "Gate Barrier",
+      "tipeClass": "badge badge-soft-purple",
+      "lokir": "Lokir Kuningan",
+      "posisi": "Gate G2",
+      "status": "Online",
+      "statusClass": "badge badge-soft-success",
+      "uptime": "99.4%",
+      "terakhirMt": "16 Agu 2026"
+    },
+    {
+      "id": 14,
+      "kode": "HW-SCN-014",
+      "nama": "Datalogic Fixed QR Reader",
+      "tipe": "Scanner QR",
+      "tipeClass": "badge badge-soft-success",
+      "lokir": "Lokir Tanjung Duren",
+      "posisi": "Gate H1",
+      "status": "Online",
+      "statusClass": "badge badge-soft-success",
+      "uptime": "98.9%",
+      "terakhirMt": "11 Agu 2026"
+    },
+    {
+      "id": 15,
+      "kode": "HW-PRT-015",
+      "nama": "Epson TM-T88VI High Speed",
+      "tipe": "Printer Struk",
+      "tipeClass": "badge badge-soft-warning",
+      "lokir": "Lokir Tanjung Duren",
+      "posisi": "Pos Kasir Utama",
+      "status": "Online",
+      "statusClass": "badge badge-soft-success",
+      "uptime": "99.0%",
+      "terakhirMt": "11 Agu 2026"
+    },
+    {
+      "id": 16,
+      "kode": "HW-LED-016",
+      "nama": "P10 Slot Counter Display",
+      "tipe": "Display LED",
+      "tipeClass": "badge bg-light text-muted border",
+      "lokir": "Lokir Kemang",
+      "posisi": "Gerbang Depan",
+      "status": "Online",
+      "statusClass": "badge badge-soft-success",
+      "uptime": "99.9%",
+      "terakhirMt": "04 Agu 2026"
     }
   ]
 }

@@ -11,64 +11,166 @@
     <script src="swal-helper.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="shared.css">
+    <style>
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+    </style>
 </head>
 <body x-data="pengaturanPenggunaData()" x-cloak>
-    <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <!-- --- Page Header --- -->
+    <div class="page-header d-flex justify-content-between align-items-center animate-in">
         <div>
-            <div class="page-eyebrow text-uppercase text-muted fw-bold small tracking-wide">Pengaturan Lokasi</div>
+            <div class="page-eyebrow">Pengaturan Lokasi</div>
             <div class="d-flex align-items-center gap-2">
-                <h1 class="page-title h3 fw-bold mb-0 text-dark">Pengaturan Pengguna Lokir</h1>
+                <h1 class="page-title">Staf & Petugas Lokir</h1>
                 <span class="badge bg-warning-soft text-warning fw-semibold px-2 py-1 rounded" x-show="selectedLokir && selectedLokir !== 'Semua Lokir'">
                     <i class="fa-solid fa-location-dot me-1"></i> <span x-text="selectedLokir"></span>
                 </span>
             </div>
         </div>
         <div>
-            <button class="btn btn-brand btn-sm d-flex align-items-center gap-2" @click="openAddModal()">
-                <i class="fa-solid fa-user-plus"></i> Tambah Pengguna
+            <button class="btn btn-brand btn-sm" @click="openAddModal()">
+                <i class="fa-solid fa-user-plus me-1"></i> Tambah Petugas
             </button>
         </div>
     </div>
 
-    <!-- --- Table Card --- -->
-    <div class="content-card overflow-hidden">
-        <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div class="input-group" style="max-width: 280px;">
-                <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
-                <input type="text" class="form-control border-start-0 ps-0" placeholder="Cari Nama / Email..." x-model="search" @input="currentPage = 1">
+    <!-- --- Stat Cards --- -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 animate-in animate-in-delay-1">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Total Petugas</div>
+                        <div class="stat-value" style="color: var(--sp-dark);" x-text="filteredByLokir.length">16</div>
+                    </div>
+                    <div class="stat-icon" style="color: var(--sp-accent);"><i class="fa-solid fa-users"></i></div>
+                </div>
+                <div class="stat-footer" style="background: var(--sp-accent-bg); color: var(--sp-accent);">
+                    <i class="fa-solid fa-id-card-clip me-1"></i> Staf operasional cabang
+                </div>
             </div>
-            <div class="d-flex gap-2">
-                <select class="form-select form-select-sm" style="width: 140px;" x-model="filterPeran" @change="currentPage = 1">
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-2">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Supervisor / Admin</div>
+                        <div class="stat-value text-sp-info" x-text="filteredByLokir.filter(u => u.peran === 'Admin Lokir').length">5</div>
+                    </div>
+                    <div class="stat-icon text-sp-info"><i class="fa-solid fa-user-tie"></i></div>
+                </div>
+                <div class="stat-footer bg-info-soft">
+                    <i class="fa-solid fa-warehouse me-1"></i> Penanggung jawab lokir
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-3">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Operator Lapangan</div>
+                        <div class="stat-value text-sp-warning" x-text="filteredByLokir.filter(u => u.peran === 'Operator Lapangan').length">8</div>
+                    </div>
+                    <div class="stat-icon text-sp-warning"><i class="fa-solid fa-person-military-pointing"></i></div>
+                </div>
+                <div class="stat-footer bg-warning-soft">
+                    <i class="fa-solid fa-clipboard-user me-1"></i> Petugas gate & floating
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-in animate-in-delay-4">
+            <div class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Petugas Kasir</div>
+                        <div class="stat-value text-sp-purple" x-text="filteredByLokir.filter(u => u.peran === 'Kasir').length">3</div>
+                    </div>
+                    <div class="stat-icon text-sp-purple"><i class="fa-solid fa-cash-register"></i></div>
+                </div>
+                <div class="stat-footer bg-purple-soft">
+                    <i class="fa-solid fa-money-check me-1"></i> Pos pembayaran
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Content Card with Polished Table --- -->
+    <div class="content-card animate-in animate-in-delay-4" style="padding: 0;">
+        <!-- --- Toolbar --- -->
+        <div class="toolbar">
+            <div class="d-flex gap-2 flex-wrap">
+                <div class="input-group" style="max-width: 260px;">
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" class="form-control" placeholder="Cari nama, email, HP..." x-model="search" @input="currentPage = 1">
+                </div>
+                <select class="form-select" style="max-width: 170px;" x-model="filterPeran" @change="currentPage = 1">
                     <option value="">Semua Peran</option>
                     <option value="Admin Lokir">Admin Lokir</option>
                     <option value="Operator Lapangan">Operator Lapangan</option>
                     <option value="Kasir">Kasir</option>
                 </select>
+                <select class="form-select" style="max-width: 150px;" x-model="filterStatus" @change="currentPage = 1">
+                    <option value="">Semua Status</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Nonaktif">Nonaktif</option>
+                </select>
+            </div>
+            <div class="text-muted" style="font-size: 13px;">
+                Menampilkan <strong x-text="filteredUsers.length"></strong> staf
             </div>
         </div>
+
+        <!-- --- Table --- -->
         <div class="table-responsive">
-            <table class="table table-hover mb-0 align-middle">
-                <thead class="table-light text-muted small text-uppercase">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
                     <tr>
-                        <th class="ps-4 fw-semibold py-3">Nama</th>
-                        <th class="fw-semibold py-3">Email</th>
-                        <th class="fw-semibold py-3">Peran</th>
-                        <th class="fw-semibold py-3">Lokir Penugasan</th>
-                        <th class="fw-semibold py-3">Status</th>
-                        <th class="pe-4 fw-semibold py-3 text-end">Aksi</th>
+                        <th class="ps-4" style="width: 50px;">No</th>
+                        <th>Nama Staf</th>
+                        <th>Kontak & Email</th>
+                        <th>Peran / Tugas</th>
+                        <th>Lokir Penugasan</th>
+                        <th>Status</th>
+                        <th class="pe-4 text-end">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <template x-for="(user, index) in paginatedUsers" :key="index">
+                    <template x-for="(user, index) in paginatedUsers" :key="user.id || index">
                         <tr>
-                            <td class="ps-4 fw-medium text-dark" x-text="user.nama"></td>
-                            <td class="text-muted" x-text="user.email"></td>
+                            <td class="ps-4 fw-medium text-muted" x-text="(currentPage - 1) * pageSize + index + 1"></td>
                             <td>
-                                <span class="badge badge-soft-info" x-text="user.peran"></span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="user-avatar" :style="'background:' + (user.avatarBg || 'var(--sp-info-bg)') + '; color:' + (user.avatarColor || 'var(--sp-info)') + ';'" x-text="user.inisial || getInitials(user.nama)"></div>
+                                    <div>
+                                        <div class="fw-semibold text-dark" x-text="user.nama"></div>
+                                        <div class="text-muted" style="font-size: 12px;" x-text="user.phone || '-'"></div>
+                                    </div>
+                                </div>
                             </td>
-                            <td class="text-muted" x-text="user.lokir"></td>
                             <td>
-                                <span class="badge badge-soft-success" x-text="user.status"></span>
+                                <span class="text-muted" style="font-size: 13px;" x-text="user.email"></span>
+                            </td>
+                            <td>
+                                <span class="badge" :class="getPeranBadgeClass(user.peran)" x-text="user.peran"></span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1 text-dark fw-medium">
+                                    <i class="fa-solid fa-location-dot text-muted" style="font-size: 12px;"></i>
+                                    <span x-text="user.lokir"></span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge" :class="user.status === 'Aktif' ? 'badge-soft-success' : 'badge-soft-danger'" x-text="user.status"></span>
                             </td>
                             <td class="pe-4 text-end">
                                 <div class="d-flex gap-1 justify-content-end">
@@ -84,8 +186,9 @@
                     </template>
                     <template x-if="paginatedUsers.length === 0">
                         <tr>
-                            <td colspan="6" class="text-center py-4 text-muted">
-                                Tidak ada staf/pengguna untuk lokasi ini.
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-users-gear fa-2x mb-2 d-block text-muted" style="opacity: 0.3;"></i>
+                                Tidak ada staf yang sesuai dengan filter pencarian.
                             </td>
                         </tr>
                     </template>
@@ -96,7 +199,7 @@
         <!-- --- Table Footer Pagination --- -->
         <div class="table-footer p-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-muted small">
             <div>
-                Menampilkan <strong x-text="filteredUsers.length === 0 ? 0 : ((currentPage - 1) * pageSize + 1)"></strong> - <strong x-text="Math.min(currentPage * pageSize, filteredUsers.length)"></strong> dari <strong x-text="filteredUsers.length"></strong> pengguna
+                Menampilkan <strong x-text="filteredUsers.length === 0 ? 0 : ((currentPage - 1) * pageSize + 1)"></strong> - <strong x-text="Math.min(currentPage * pageSize, filteredUsers.length)"></strong> dari <strong x-text="filteredUsers.length"></strong> staf
             </div>
             <nav x-show="totalPages > 1">
                 <ul class="pagination pagination-sm mb-0">
@@ -123,7 +226,7 @@
                 <div class="sp-modal-header">
                     <h5 class="sp-modal-title">
                         <i :class="isEdit ? 'fa-solid fa-pen-to-square text-primary' : 'fa-solid fa-user-plus text-sp-accent'"></i>
-                        <span x-text="isEdit ? 'Edit Pengguna Lokir' : 'Tambah Pengguna Lokir'"></span>
+                        <span x-text="isEdit ? 'Edit Petugas Lokir' : 'Tambah Petugas Lokir Baru'"></span>
                     </h5>
                     <button class="sp-modal-close" @click="modalOpen = false"><i class="fa-solid fa-xmark"></i></button>
                 </div>
@@ -139,7 +242,11 @@
                                 <input type="email" class="form-control" x-model="formData.email" required placeholder="budi@soulparking.id">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Peran</label>
+                                <label class="form-label small fw-semibold">Nomor Telepon / HP</label>
+                                <input type="text" class="form-control" x-model="formData.phone" placeholder="+62 812-xxxx-xxxx">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Peran / Tugas</label>
                                 <select class="form-select" x-model="formData.peran">
                                     <option value="Admin Lokir">Admin Lokir</option>
                                     <option value="Operator Lapangan">Operator Lapangan</option>
@@ -148,10 +255,10 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Lokir Penugasan</label>
-                                <input type="text" class="form-control" x-model="formData.lokir" required>
+                                <input type="text" class="form-control" x-model="formData.lokir" required placeholder="Lokir Kemang">
                             </div>
-                            <div class="col-12">
-                                <label class="form-label small fw-semibold">Status</label>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Status Petugas</label>
                                 <select class="form-select" x-model="formData.status">
                                     <option value="Aktif">Aktif</option>
                                     <option value="Nonaktif">Nonaktif</option>
@@ -163,7 +270,7 @@
                 <div class="sp-modal-footer">
                     <button type="button" class="btn btn-sm btn-light" @click="modalOpen = false">Batal</button>
                     <button type="button" class="btn btn-sm btn-brand" @click="saveUser()">
-                        <i class="fa-solid fa-check me-1"></i> <span x-text="isEdit ? 'Simpan Perubahan' : 'Tambah Pengguna'"></span>
+                        <i class="fa-solid fa-check me-1"></i> <span x-text="isEdit ? 'Simpan Perubahan' : 'Tambah Petugas'"></span>
                     </button>
                 </div>
             </div>
@@ -183,6 +290,7 @@
             return {
                 search: '',
                 filterPeran: '',
+                filterStatus: '',
                 selectedLokir: localStorage.getItem('sp_selected_lokir') || 'Semua Lokir',
                 currentPage: 1,
                 pageSize: 5,
@@ -190,8 +298,10 @@
                 isEdit: false,
                 toast: { show: false, message: '', type: 'success' },
                 formData: {
+                    id: null,
                     nama: '',
                     email: '',
+                    phone: '',
                     peran: 'Operator Lapangan',
                     lokir: 'Lokir Kemang',
                     status: 'Aktif'
@@ -215,6 +325,16 @@
                         }
                     });
                 },
+                getInitials(name) {
+                    if (!name) return 'SP';
+                    const parts = name.trim().split(' ');
+                    return parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].substring(0, 2).toUpperCase();
+                },
+                getPeranBadgeClass(peran) {
+                    if (peran === 'Admin Lokir') return 'badge-soft-info';
+                    if (peran === 'Operator Lapangan') return 'badge-soft-warning';
+                    return 'badge-soft-purple';
+                },
                 showToast(message, type = 'success') {
                     this.toast = { show: true, message, type };
                     setTimeout(() => { this.toast.show = false; }, 3000);
@@ -232,8 +352,10 @@
                     this.isEdit = false;
                     const defaultLokir = this.selectedLokir && this.selectedLokir !== 'Semua Lokir' ? this.selectedLokir : 'Lokir Kemang';
                     this.formData = {
+                        id: Date.now(),
                         nama: '',
                         email: '',
+                        phone: '',
                         peran: 'Operator Lapangan',
                         lokir: defaultLokir,
                         status: 'Aktif'
@@ -245,16 +367,20 @@
                     this.formData = JSON.parse(JSON.stringify(user));
                     this.modalOpen = true;
                 },
-                saveUser() {
+                async saveUser() {
                     if (!this.formData.nama || !this.formData.email) {
                         this.showToast('Lengkapi nama dan email!', 'danger');
                         return;
                     }
+                    this.formData.inisial = this.getInitials(this.formData.nama);
+                    this.formData.avatarBg = this.formData.peran === 'Admin Lokir' ? 'var(--sp-info-bg)' : this.formData.peran === 'Kasir' ? 'var(--sp-purple-bg)' : 'var(--sp-warning-bg)';
+                    this.formData.avatarColor = this.formData.peran === 'Admin Lokir' ? 'var(--sp-info)' : this.formData.peran === 'Kasir' ? 'var(--sp-purple)' : 'var(--sp-warning)';
+
                     if (this.isEdit) {
                         const res = await SPAlert.confirmSave('Simpan Perubahan Pengguna?', `Apakah Anda yakin ingin menyimpan perubahan pada akun "${this.formData.nama}"?`);
                         if (!res.isConfirmed) return;
 
-                        const idx = this.users.findIndex(u => u.email === this.formData.email);
+                        const idx = this.users.findIndex(u => (u.id && u.id === this.formData.id) || u.email === this.formData.email);
                         if (idx !== -1) {
                             this.users[idx] = { ...this.formData };
                             this.showToast(`Pengguna ${this.formData.nama} berhasil diperbarui!`, 'success');
@@ -266,10 +392,10 @@
                     this.modalOpen = false;
                 },
                 async deleteUser(user) {
-                    const res = await SPAlert.confirmDelete('Hapus Pengguna Lokir?', `Apakah Anda yakin ingin menghapus pengguna "${user.nama}" (${user.email})?`);
+                    const res = await SPAlert.confirmDelete('Hapus Petugas Lokir?', `Apakah Anda yakin ingin menghapus petugas "${user.nama}" (${user.email})?`);
                     if (res.isConfirmed) {
-                        this.users = this.users.filter(u => u !== user);
-                        this.showToast(`Pengguna ${user.nama} telah dihapus.`, 'danger');
+                        this.users = this.users.filter(u => u !== user && u.id !== user.id);
+                        this.showToast(`Petugas ${user.nama} telah dihapus.`, 'danger');
                     }
                 },
                 get filteredByLokir() {
@@ -281,9 +407,11 @@
                     return this.filteredByLokir.filter(u => {
                         const matchSearch = this.search === '' ||
                             u.nama.toLowerCase().includes(this.search.toLowerCase()) ||
-                            u.email.toLowerCase().includes(this.search.toLowerCase());
+                            u.email.toLowerCase().includes(this.search.toLowerCase()) ||
+                            (u.phone && u.phone.includes(this.search));
                         const matchPeran = this.filterPeran === '' || u.peran === this.filterPeran;
-                        return matchSearch && matchPeran;
+                        const matchStatus = this.filterStatus === '' || u.status === this.filterStatus;
+                        return matchSearch && matchPeran && matchStatus;
                     });
                 },
                 get totalPages() {
